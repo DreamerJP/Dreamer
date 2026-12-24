@@ -41,7 +41,6 @@
 
       --serif: "EB Garamond", Georgia, serif;
       --mono: "IBM Plex Mono", ui-monospace, monospace;
-      /* Usada so pela legenda, para nao se confundir com o texto dos fragmentos. */
       --canto: "Cormorant Garamond", "EB Garamond", Georgia, serif;
 
       --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -61,7 +60,6 @@
       background: var(--bg);
     }
 
-    /* Trava a rolagem enquanto o leitor esta aberto. */
     html.held {
       overflow: hidden;
     }
@@ -148,7 +146,6 @@
       will-change: transform;
     }
 
-    /* Brilho sobre a lampada da arte, repetido junto com a peca. */
     .layer .lampada {
       position: absolute;
       border-radius: 50%;
@@ -162,7 +159,6 @@
       animation: tremeluz 5.7s linear infinite;
     }
 
-    /* Passos irregulares: contato ruim tem tremor, nao pulso. */
     @keyframes tremeluz {
       0% {
         opacity: 0.92;
@@ -250,7 +246,6 @@
       pointer-events: none;
     }
 
-    /* Marcas riscadas no reboco: vivem na cena, entre a parede e o entulho. */
     .marca {
       position: absolute;
       inset: 0;
@@ -316,7 +311,6 @@
         box-shadow 280ms var(--ease);
     }
 
-    /* Sobre um fragmento alcancavel a mira assume a forma dele. */
     .ponta.achou i {
       width: 13px;
       height: 13px;
@@ -1408,6 +1402,7 @@
         p: 0,                   // progresso amortecido
         alvo: 0,                // progresso cru da rolagem
         open: null,
+        peloTeclado: false,
         ready: false,
         entrou: false,
         queimando: false,
@@ -1525,8 +1520,6 @@
               const x = p.x + Math.sin(p.fase) * p.amp - desloc;
               const px = ((x % w) + w) % w;
 
-              // Um grao so e visivel porque espalha luz: dentro do facho ele
-              // existe, fora dele fica no limite do percebido.
               let alfa = p.a * FORA;
               if (facho) {
                 const g = 1 - Math.hypot(px - facho.x, p.y - facho.y) / alcance;
@@ -1553,7 +1546,6 @@
           if (e.pointerType === "touch") return;
           alvoX = e.clientX;
           alvoY = e.clientY;
-          // A mira acompanha o ponteiro sem atraso; so o halo tem peso.
           el.ponta.style.transform = "translate3d(" + alvoX + "px," + alvoY + "px,0)";
           if (viva) return;
           viva = true;
@@ -1580,7 +1572,8 @@
         window.addEventListener("touchstart", seguirToque, { passive: true });
         window.addEventListener("touchmove", seguirToque, { passive: true });
 
-        window.addEventListener("pointerleave", e => {
+        // Na janela este evento nunca dispara; so no elemento raiz.
+        document.documentElement.addEventListener("pointerleave", e => {
           if (e.pointerType === "touch") return;
           viva = false;
           el.lume.classList.remove("on");
@@ -1643,8 +1636,6 @@
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        // Traco a traco, com desvio por caractere: fonte de escrita desenhada
-        // em linha reta ainda parece tipografia, nao mao humana.
         function riscar(c, texto, x, y, corpo) {
           let cx = x;
           for (const ch of texto) {
@@ -1704,8 +1695,6 @@
           return melhor;
         }
 
-        // O que se ve nao e tinta, e o sulco: uma sombra dentro e um fio de luz
-        // no labio de cima. Fora disso viraria legenda colada na parede.
         function compor(versos, util) {
           const h = window.innerHeight;
           const teto = h * 0.3;
@@ -1728,9 +1717,8 @@
           cv.width = Math.ceil((larguraDe() + pad * 2) * dpr);
           cv.height = Math.ceil((alturaLinha * linhas.length + pad * 2) * dpr);
           const c = cv.getContext("2d");
-          // Escrita espelhada: o desenho inteiro inverte, entao cada letra vira
-          // junto e a primeira acaba a direita. Inverter so a ordem dos
-          // caracteres deixava cada letra virada para o lado certo.
+          // Espelha o desenho inteiro, nao a ordem dos caracteres: cada letra
+          // precisa virar junto.
           c.setTransform(-dpr, 0, 0, dpr, cv.width, 0);
           c.font = corpo + "px " + FONTE_RISCO;
           c.textBaseline = "middle";
@@ -1748,8 +1736,6 @@
             c.restore();
           });
 
-          // Reboco velho nao segura traco inteiro: pontos comidos ao acaso
-          // quebram a linha e tiram o ar de fonte impressa.
           c.globalCompositeOperation = "destination-out";
           const furos = Math.round(cv.width * cv.height / (dpr * dpr) / 260);
           for (let i = 0; i < furos; i++) {
@@ -1767,7 +1753,6 @@
 
           mostrar(bloco) {
             arte = compor(bloco.linhas.map(l => l.texto), referencia());
-            // Centrada no pedaco a vista, mas sem encostar nos batentes.
             const meia = arte.width / dpr / 2;
             const z = zona(meia * 2);
             const centro = z.vb > z.va ? (z.va + z.vb) / 2 : (z.a + z.b) / 2;
@@ -1795,7 +1780,6 @@
             ctx.drawImage(arte, x, y, lw, lh);
             ctx.globalAlpha = 1;
 
-            // Sem facho nao ha marca: e a luz de raspao que acha o sulco.
             const facho = luz.onde();
             ctx.globalCompositeOperation = "destination-in";
             if (facho) {
@@ -1824,7 +1808,6 @@
         const pega = document.getElementById("scrubPega");
         let total = 0, amostras = [], alto = 0, puxando = false;
 
-        // Duas frequencias somadas para o traco nao virar um seno regular.
         function onda(w, h) {
           const meio = w / 2, passos = 96;
           let d = "";
@@ -2017,7 +2000,6 @@
           if (vi === versoAtivo) return;
           versoAtivo = vi;
 
-          // Janela deslizante limita a altura do bloco.
           const centro = Math.max(vi, 0);
           [...el.lyric.children].forEach((p, k) => {
             p.classList.toggle("viva", k === vi);
@@ -2100,7 +2082,6 @@
         }
 
 
-        // Pausa: para na hora e deixa legenda e fio onde estao.
         function pausar() {
           if (!tocando) return;
           tocando = false;
@@ -2121,8 +2102,10 @@
           acompanharDeNovo();
         }
 
-        // Falha de carregamento tira tudo de cena; pausa do visitante nao.
-        function falhar() {
+        // Falha de carregamento tira tudo de cena; pausa do visitante nao, mesmo
+        // quando ela interrompe o carregamento e recusa o play().
+        function falhar(motivo) {
+          if (motivo.name === "AbortError") return;
           tocando = false;
           audivel = false;
           el.som.setAttribute("aria-pressed", "false");
@@ -2156,7 +2139,6 @@
 
           temTraducao: () => !!AUDIO.faixas[indice].traducao,
 
-          // Enquanto o leitor esta aberto a legenda sai e a faixa recua.
           recolher(v) {
             el.lyric.classList.toggle("oculta", v);
             if (audivel) esmaecer(v ? AUDIO.volume * AUDIO.recuo : AUDIO.volume, 500);
@@ -2543,6 +2525,7 @@
         }
 
         el.sheet.scrollTop = 0;
+        app.peloTeclado = !!document.activeElement?.matches(":focus-visible");
         el.reader.classList.add("open");
         fundoInerte(true);
         app.open = id;
@@ -2566,14 +2549,17 @@
       }
 
       function hide() {
+        const lido = app.open;
         el.reader.classList.remove("open");
         fundoInerte(false);
+        // So para quem abriu pelo teclado: com o mouse, o objeto focado tomaria
+        // o Espaco que pausa a faixa.
+        if (app.peloTeclado) el.markers.querySelector('[data-id="' + CSS.escape(lido) + '"]')?.focus({ preventScroll: true });
         app.open = null;
         som.recolher(false);
         document.documentElement.classList.remove("held");
       }
 
-      // Seguir um link percorre a cena ate o destino antes de abrir o fragmento.
       function travel(id) {
         const f = app.byId.get(id);
         if (!f) return;
@@ -2620,8 +2606,7 @@
         }
 
         /* ── queima ── */
-        // Ruido de valor somado em oitavas: uma so daria bolhas redondas, as
-        // finas e que dao o recorte de papel.
+        // Ruido de valor somado em oitavas.
         function ruido(pw, ph) {
           const out = new Float32Array(pw * ph);
           let amp = 1, soma = 0;
@@ -2696,15 +2681,12 @@
             const k = clamp((agora - t0) / CURSO, 0, 1);
             const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
             const t = -0.04 + e * 1.18;
-            // Duas senoides sem periodo comum: a brasa nao pulsa em compasso.
             const tremor = 0.74 + 0.26 * Math.sin(agora / 37) * Math.sin(agora / 89);
 
             for (let i = 0, p = 0; i < campo.length; i++, p += 4) {
               const v = campo[i] - t;
               if (v < 0) {
                 bA[p + 3] = 255;
-                // A brasa joga luz para dentro do buraco: sem isso a borda fica
-                // colada, como recorte de papel em vez de fogo.
                 if (v > -LUZ) {
                   const u = 1 + v / LUZ;
                   bB[p] = 255; bB[p + 1] = 176; bB[p + 2] = 96;
@@ -2783,8 +2765,10 @@
         el.som.addEventListener("click", () => som.alternar());
 
         // Espaco pausa e retoma a faixa. Fica de fora com o leitor aberto, onde
-        // a folha rola, e sobre o proprio botao, que ja recebe o clique nativo.
+        // a folha rola, e sobre o que ja responde a ele: o proprio botao, o
+        // titulo e o objeto alcancado pelo teclado.
         document.addEventListener("keydown", e => {
+          if (e.defaultPrevented || e.target.matches?.(".marker:focus-visible")) return;
           if (e.code !== "Space" || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
           if (!app.entrou || app.queimando || app.open || el.som.hidden) return;
           if (e.target && el.som.contains(e.target)) return;

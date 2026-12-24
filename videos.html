@@ -25,27 +25,22 @@
          DESIGN TOKENS
          ============================================================ */
       :root {
-        /* Cores base: paleta dark profunda */
-        --bg-0: #07070d;          /* fundo absoluto */
-        --bg-1: #0c0c14;          /* superfícies elevadas nv1 */
-        --bg-2: #14141f;          /* superfícies elevadas nv2 */
-        --bg-3: #1c1c2a;          /* hover/active */
+        --bg-0: #07070d;
+        --bg-1: #0c0c14;
+        --bg-2: #14141f;
+        --bg-3: #1c1c2a;
 
-        /* Bordas e divisores */
         --border-subtle: rgba(255, 255, 255, 0.06);
         --border-default: rgba(255, 255, 255, 0.10);
         --border-strong: rgba(255, 255, 255, 0.16);
 
-        /* Texto */
-        --text-1: #f4f4f7;        /* títulos */
-        --text-2: #b9b9c6;        /* corpo */
-        --text-3: #6f6f80;        /* meta/legenda */
+        --text-1: #f4f4f7;
+        --text-2: #b9b9c6;
+        --text-3: #6f6f80;
 
-        /* Acento: usado com parcimônia */
-        --accent: #b69cff;        /* roxo holográfico mais suave */
+        --accent: #b69cff;
         --accent-soft: rgba(182, 156, 255, 0.14);
 
-        /* Holographic gradient (reservado pro header e 1-2 detalhes) */
         --holo: conic-gradient(
           from 180deg at 50% 50%,
           #ff6db5 0deg,
@@ -55,17 +50,14 @@
           #ff6db5 360deg
         );
 
-        /* Tipografia */
         --font-display: "Space Grotesk", system-ui, sans-serif;
         --font-ui: "Inter", system-ui, sans-serif;
 
-        /* Forma */
         --radius-sm: 8px;
         --radius-md: 12px;
         --radius-lg: 16px;
         --radius-xl: 24px;
 
-        /* Sombras */
         --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
         --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
         --shadow-3: 0 24px 60px rgba(0, 0, 0, 0.6);
@@ -95,7 +87,7 @@
       }
 
       /* ============================================================
-         STARFIELD: discreto, só ambientação
+         STARFIELD
          ============================================================ */
       .starfield {
         position: fixed;
@@ -217,7 +209,7 @@
       }
 
       /* ============================================================
-         HERO / HEADER UNIFICADO
+         HERO
          ============================================================ */
       .container {
         max-width: 1400px;
@@ -242,7 +234,6 @@
         border: 1px solid var(--border-subtle);
       }
 
-      /* Imagem de fundo */
       .hero-bg {
         position: absolute;
         inset: 0;
@@ -254,7 +245,6 @@
         filter: saturate(0.9);
       }
 
-      /* Overlay escuro com gradiente */
       .hero-overlay {
         position: absolute;
         inset: 0;
@@ -268,7 +258,6 @@
           );
       }
 
-      /* Anel holográfico fino no topo: único uso forte do gradiente holo */
       .hero::before {
         content: "";
         position: absolute;
@@ -279,7 +268,6 @@
         filter: saturate(1.4);
       }
 
-      /* Glow holográfico sutil atrás do título */
       .hero-glow {
         position: absolute;
         top: -100px;
@@ -347,7 +335,7 @@
       }
 
       /* ============================================================
-         CONTROLES: filtros + estatísticas (linha única no hero)
+         CONTROLES
          ============================================================ */
       .controls {
         display: grid;
@@ -430,7 +418,6 @@
         border-color: var(--text-1);
       }
 
-      /* Stats: linha discreta, sem cards */
       .stats {
         display: flex;
         gap: 36px;
@@ -492,7 +479,6 @@
         gap: 28px;
       }
 
-      /* Card de vídeo */
       .card {
         position: relative;
         cursor: pointer;
@@ -521,7 +507,6 @@
         box-shadow: var(--shadow-2);
       }
 
-      /* Gradiente bottom pra integrar */
       .thumb::after {
         content: "";
         position: absolute;
@@ -539,7 +524,6 @@
         opacity: 1;
       }
 
-      /* Play button: minimal, não gira */
       .play {
         position: absolute;
         top: 50%;
@@ -562,7 +546,7 @@
         width: 18px;
         height: 18px;
         fill: var(--bg-0);
-        margin-left: 3px; /* compensar visual do triângulo */
+        margin-left: 3px;
       }
 
       .card:hover .play {
@@ -570,7 +554,6 @@
         transform: translate(-50%, -50%) scale(1);
       }
 
-      /* Duration / category badges no canto */
       .badge {
         position: absolute;
         bottom: 10px;
@@ -604,7 +587,6 @@
         z-index: 2;
       }
 
-      /* Info abaixo do thumb */
       .info {
         padding: 0 2px;
       }
@@ -639,7 +621,6 @@
         overflow: hidden;
       }
 
-      /* Empty state */
       .empty {
         grid-column: 1 / -1;
         text-align: center;
@@ -707,9 +688,9 @@
       }
 
       .modal-close {
-        position: absolute;
-        top: -44px;
-        right: 0;
+        position: fixed;
+        top: 16px;
+        right: 16px;
         width: 32px;
         height: 32px;
         border: 1px solid var(--border-default);
@@ -761,10 +742,9 @@
         }
         .menu-toggle { display: inline-flex; }
         .grid { grid-template-columns: 1fr; gap: 22px; }
-        .modal-close { top: 8px; right: 8px; background: rgba(0,0,0,0.6); }
+        .modal-close { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.6); }
       }
 
-      /* Acessibilidade */
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           animation-duration: 0.01ms !important;
@@ -782,10 +762,8 @@
   </head>
 
   <body>
-    <!-- Starfield -->
     <div class="starfield" id="starfield"></div>
 
-    <!-- Navegação -->
     <nav class="nav">
       <div class="nav-inner">
         <a href="index.html" class="brand">
@@ -810,9 +788,7 @@
       </div>
     </nav>
 
-    <!-- Container -->
     <main class="container">
-      <!-- Hero -->
       <section class="hero">
         <div class="hero-bg"></div>
         <div class="hero-overlay"></div>
@@ -855,17 +831,14 @@
         </div>
       </section>
 
-      <!-- Section heading -->
       <div class="section-head">
         <h2 class="section-title">Coleção</h2>
         <span class="section-meta" id="resultMeta">—</span>
       </div>
 
-      <!-- Grid -->
       <div class="grid" id="videosGrid"></div>
     </main>
 
-    <!-- Modal -->
     <div class="modal" id="videoModal" onclick="modalClickOutside(event)">
       <div class="modal-content">
         <button class="modal-close" onclick="closeVideo()" aria-label="Fechar">
@@ -973,6 +946,10 @@
         }[c]));
       }
 
+      function foldText(s) {
+        return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
+
       /* Endereco dentro de url(): apostrofo e barra invertida do proprio caminho
          precisam de escape, senao a regra inteira e descartada e a miniatura some.
          Em atributo style o retorno ainda passa por escapeHtml. */
@@ -1007,16 +984,14 @@
       }
 
       function applyFilters() {
-        const q = document.getElementById("searchInput").value.toLowerCase().trim();
+        const q = foldText(document.getElementById("searchInput").value.trim());
         let list = videosData;
         if (currentFilter !== "Todos") {
           list = list.filter((v) => v.category === currentFilter);
         }
         if (q) {
           list = list.filter((v) =>
-            (v.title + " " + v.artist + " " + (v.description || ""))
-              .toLowerCase()
-              .includes(q)
+            foldText(`${v.title} ${v.artist} ${v.description || ""}`).includes(q)
           );
         }
         render(list);

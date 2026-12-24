@@ -98,7 +98,6 @@
       height: 100%;
     }
 
-    /* radial vignette */
     .vignette {
       position: fixed;
       inset: 0;
@@ -298,13 +297,20 @@
       cursor: default;
     }
 
+    @media (hover: none) {
+      .hero-title {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+    }
+
     .hero-title em {
       font-style: italic;
       font-weight: 400;
       color: var(--accent);
     }
 
-    /* glitch: only on hover */
     .glitch {
       position: relative;
       display: inline-block;
@@ -883,7 +889,6 @@
       font-style: italic;
     }
 
-    /* A palavra e o caminho para o diario. Nao se anuncia; so responde ao toque. */
     a.footer-quote {
       display: block;
       color: inherit;
@@ -1047,7 +1052,6 @@
       opacity: 0.35;
     }
 
-    /* long-press feedback (mobile easter egg) */
     .hero-title.konami-loading {
       animation: konami-pulse 1.5s ease-out;
     }
@@ -1066,7 +1070,6 @@
 
 <body>
 
-  <!-- Icon defs -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
     <symbol id="i-anime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
       stroke-linejoin="round">
@@ -1124,7 +1127,6 @@
   <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
 
-  <!-- Nav -->
   <nav class="nav">
     <div class="nav-mark">DREAMER / JP</div>
     <div class="nav-meta">
@@ -1136,7 +1138,6 @@
 
   <main>
 
-    <!-- HERO -->
     <section class="hero" id="home" data-screen-label="01 Hero">
       <header class="hero-meta">
         <div>
@@ -1175,7 +1176,6 @@
       </div>
     </section>
 
-    <!-- QUOTE -->
     <section class="quote-section" data-screen-label="02 Manifesto">
       <video class="quote-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
         <source src="./Assets/Home/HSIN.mp4" type="video/mp4" />
@@ -1200,7 +1200,6 @@
       </div>
     </section>
 
-    <!-- PORTFOLIO -->
     <section class="portfolio" id="portfolio" data-screen-label="03 Universo Criativo">
       <div class="section-num portfolio-num"><span>[ Index ]</span><span class="value">002 / Universo Criativo</span>
       </div>
@@ -1289,7 +1288,6 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="footer" data-screen-label="04 Footer">
       <div class="container">
         <a href="dreamer.html" class="footer-quote">
@@ -1310,7 +1308,6 @@
 
   </main>
 
-  <!-- Scroll rail -->
   <aside class="scroll-rail" aria-hidden="true">
     <div class="label">Navegação</div>
     <div class="scroll-dot active" data-target="#home" data-label="Início"></div>
@@ -1322,12 +1319,10 @@
   <script>
     /* ───────── Starfield (canvas particle system) ───────── */
     (function starfield() {
-      // ── Tweakable constants ──
-      const STAR_COUNT_DESKTOP = 160;   // total stars on desktop
-      const STAR_COUNT_MOBILE = 70;    // total stars on mobile (≤768px)
-      const TRAVEL_BASE_SPEED = 0.55;  // outward speed multiplier (higher = faster hyperspace)
+      const STAR_COUNT_DESKTOP = 160;
+      const STAR_COUNT_MOBILE = 70;
+      const TRAVEL_BASE_SPEED = 0.55;
       const WARM_UP_FRAMES = 180;   // simulated frames before first paint (no center pile-up)
-      // ─────────────────────────
 
       const canvas = document.getElementById('starfield');
       const ctx = canvas.getContext('2d');
@@ -1360,7 +1355,6 @@
           else if (tint < 0.14) color = 'rgba(255,240,210,';
           else if (tint < 0.16) color = 'rgba(220,210,255,';
 
-          // distribute in polar coords from camera center
           const angle = Math.random() * Math.PI * 2;
           // sqrt for area-uniform distribution; minimum radius keeps center clear
           const maxR = Math.hypot(W, H) * 0.55;
@@ -1377,7 +1371,6 @@
             baseAlpha: 0.15 + depth * 0.7,
             twinkleSpeed: 0.0006 + Math.random() * 0.0018,
             twinklePhase: Math.random() * Math.PI * 2,
-            // outward speed: far stars almost still, near stars zoom past
             speed: 0.015 + Math.pow(depth, 2.2) * TRAVEL_BASE_SPEED
           });
         }
@@ -1407,24 +1400,19 @@
       function frame(t) {
         ctx.clearRect(0, 0, W, H);
 
-        // stars, hyperspace travel: each one moves outward from center, faster the closer it is
         const cx = W / 2, cy = H / 2;
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
-          // advance radially outward; speed scales with current radius (perspective acceleration)
-          // a star far from center moves much faster across screen than one near center
           const radialBoost = 1 + s.radius * 0.006;
           s.radius += s.speed * radialBoost;
           s.x = cx + Math.cos(s.angle) * s.radius;
           s.y = cy + Math.sin(s.angle) * s.radius;
 
-          // recycle when off-screen: respawn at minimum radius (just past center exclusion zone)
           const offscreen =
             s.x < -10 || s.x > W + 10 || s.y < -10 || s.y > H + 10;
           if (offscreen) {
             s.angle = Math.random() * Math.PI * 2;
             s.radius = 80 + Math.random() * 20;
-            // re-randomize depth for variety
             const depth = Math.pow(Math.random(), 1.4);
             s.depth = depth;
             s.r = 0.3 + depth * 1.5;
@@ -1435,11 +1423,9 @@
             continue;
           }
 
-          // twinkle
           const tw = (Math.sin(t * s.twinkleSpeed + s.twinklePhase) + 1) / 2;
           const alpha = s.baseAlpha * (0.4 + tw * 0.6);
 
-          // crisp dot (no streak)
           ctx.beginPath();
           ctx.fillStyle = s.color + alpha.toFixed(3) + ')';
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -1456,7 +1442,6 @@
       });
 
       if (prefersReduced) {
-        // single static draw
         frame(performance.now());
       } else {
         requestAnimationFrame(frame);
@@ -1470,7 +1455,6 @@
       let timer;
       function pulse() {
         if (title.matches(':hover')) {
-          // skip if user is already hovering, let their interaction take over
           schedule();
           return;
         }
@@ -1482,7 +1466,6 @@
         clearTimeout(timer);
         timer = setTimeout(pulse, 4000 + Math.random() * 5000);
       }
-      // first pulse shortly after load
       setTimeout(pulse, 1200);
     })();
 
@@ -1545,7 +1528,6 @@
       window.addEventListener('scroll', update, { passive: true });
       update();
 
-      // Proximity detection: enlarge dot when cursor is near
       const rail = document.querySelector('.scroll-rail');
       if (rail && window.matchMedia('(hover: hover)').matches) {
         document.addEventListener('mousemove', e => {
@@ -1575,7 +1557,6 @@
         drops = Array(cols).fill(0).map(() => Math.random() * canvas.height / fontSize);
       }
       function draw() {
-        // softer trail
         ctx.fillStyle = 'rgba(0,0,0,0.08)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = 'rgba(0,255,65,0.85)';
@@ -1602,7 +1583,6 @@
         }
       }
 
-      // Desktop: Konami code
       document.addEventListener('keydown', e => {
         const k = e.key;
         if (k === seq[idx] || k.toLowerCase() === seq[idx]) {
@@ -1611,14 +1591,17 @@
         } else { idx = 0; }
       });
 
-      // Mobile: long-press the hero title
       const heroTitle = document.querySelector('.hero-title');
       if (heroTitle) {
         const HOLD_MS = 1500;
+        const MOVE_TOLERANCE = 10;
         let holdTimer = null;
+        let startX = 0, startY = 0;
         function start(e) {
-          if (e.touches && e.touches.length > 1) return;
-          e.preventDefault();
+          cancel();
+          if (e.touches.length > 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
           heroTitle.classList.add('konami-loading');
           holdTimer = setTimeout(() => {
             heroTitle.classList.remove('konami-loading');
@@ -1630,7 +1613,11 @@
           if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
           heroTitle.classList.remove('konami-loading');
         }
-        heroTitle.addEventListener('touchstart', start, { passive: false });
+        heroTitle.addEventListener('touchstart', start, { passive: true });
+        heroTitle.addEventListener('touchmove', e => {
+          const t = e.touches[0];
+          if (Math.hypot(t.clientX - startX, t.clientY - startY) > MOVE_TOLERANCE) cancel();
+        }, { passive: true });
         heroTitle.addEventListener('touchend', cancel);
         heroTitle.addEventListener('touchcancel', cancel);
         heroTitle.addEventListener('contextmenu', e => e.preventDefault());

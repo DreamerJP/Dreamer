@@ -322,7 +322,6 @@
       min-width: 0;
     }
 
-    /* Breadcrumb */
     .breadcrumb {
       display: flex;
       align-items: center;
@@ -336,6 +335,8 @@
       border-radius: 10px;
       backdrop-filter: blur(10px);
     }
+
+    .breadcrumb:empty { display: none; }
 
     .breadcrumb-item {
       display: inline-flex;
@@ -370,7 +371,6 @@
       padding: 0 2px;
     }
 
-    /* Input row */
     .input-row {
       display: flex;
       gap: 10px;
@@ -432,7 +432,6 @@
       color: var(--text-1);
     }
 
-    /* Size segment control */
     .size-segment {
       display: inline-flex;
       background: rgba(255, 255, 255, 0.05);
@@ -467,7 +466,6 @@
       color: var(--bg-0);
     }
 
-    /* Stats */
     .stats {
       display: flex;
       gap: 32px;
@@ -1068,9 +1066,6 @@
 </head>
 
 <body>
-  <!-- ============================================================
-       SVG DEFS: apenas ícones usados
-       ============================================================ -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
     <symbol id="i-anime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" /><circle cx="12" cy="12" r="2.5" />
@@ -1149,10 +1144,8 @@
     </symbol>
   </svg>
 
-  <!-- Starfield -->
   <div class="starfield" id="starfield" aria-hidden="true"></div>
 
-  <!-- Navegação -->
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand">
@@ -1174,7 +1167,6 @@
   </nav>
 
   <main class="container">
-    <!-- Hero -->
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="hero-overlay"></div>
@@ -1228,13 +1220,11 @@
       </div>
     </section>
 
-    <!-- Section heading -->
     <div class="section-head">
       <h2 class="section-title" id="sectionTitle">Coleção</h2>
       <span class="section-meta" id="sectionMeta">—</span>
     </div>
 
-    <!-- Conteúdo da galeria -->
     <div id="galleryContent">
       <div class="loading">
         <div class="loading-spinner"></div>
@@ -1242,11 +1232,9 @@
       </div>
     </div>
 
-    <!-- Paginação -->
     <div class="pagination hidden" id="pagination" aria-label="Paginação"></div>
   </main>
 
-  <!-- Visualizador (Lightbox) -->
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
     <div class="viewer-counter" id="viewerCounter">1 / 1</div>
 
@@ -1296,6 +1284,7 @@
     const state = {
       rawIndex: null,
       pathMap: { "/": null },
+      names: {},
       cache: {},
       currentFolder: "/",
       currentImages: [],
@@ -1314,20 +1303,16 @@
       rotation: 0,
       offsetX: 0,
       offsetY: 0,
-      // drag
       dragging: false,
       dragStartX: 0,
       dragStartY: 0,
       dragBaseX: 0,
       dragBaseY: 0,
-      // pinch
       pinchActive: false,
       lastPinchDist: 0,
-      // swipe
       swipeStartX: 0,
       swipeStartY: 0,
       swipeActive: false,
-      // ui
       hideTimer: null,
       mouseLastX: -1,
       mouseLastY: -1,
@@ -1355,11 +1340,6 @@
     function joinPath(parent, key) {
       return parent === "/" ? `/${slug(key)}` : `${parent}/${slug(key)}`;
     }
-
-    function prettifySegment(seg) {
-      return seg.replace(/-/g, " ").replace(/\b\w/g, l => l.toUpperCase());
-    }
-
 
     /* ============================================================
        GOOGLE DRIVE LINKS
@@ -1420,6 +1400,7 @@
         currentPath = joinPath(currentPath, realKey);
         data = data[realKey];
         state.pathMap[currentPath] = data;
+        state.names[currentPath] = realKey;
       }
     }
 
@@ -1446,6 +1427,7 @@
         if (key === "_files" || key === "_cover" || !value || typeof value !== "object") continue;
         const childPath = joinPath(path, key);
         state.pathMap[childPath] = value;
+        state.names[childPath] = key;
         const cover = firstImageUrl(value);
         folders.push({
           name: key,
@@ -1477,33 +1459,12 @@
         state.rawIndex = data.imagens || data;
         state.pathMap["/"] = state.rawIndex;
 
-        // Estatísticas globais
         let total = 0;
         Object.values(state.rawIndex).forEach(folder => total += countImages(folder));
         state.totalImages = total;
         state.totalFolders = Object.keys(state.rawIndex).length;
 
-        // Restaurar localização do URL
-        const params = new URLSearchParams(window.location.search);
-        const folderParam = params.get("folder") || "/";
-        const pageParam = parseInt(params.get("page"), 10);
-        state.currentFolder = folderParam;
-        if (Number.isFinite(pageParam) && pageParam > 0) state.currentPage = pageParam;
-
-        if (state.currentFolder !== "/") ensurePathMapped(state.currentFolder);
-
-        render();
-
-        window.addEventListener("popstate", e => {
-          if (e.state) {
-            state.currentFolder = e.state.folder || "/";
-            state.currentPage = e.state.page || 1;
-            const si = document.getElementById("searchInput");
-            if (si) si.value = "";
-            state.searchQuery = "";
-            render();
-          }
-        });
+        openFromUrl();
       } catch (err) {
         console.error("Erro ao carregar índice:", err);
         renderError();
@@ -1513,6 +1474,16 @@
     /* ============================================================
        NAVEGAÇÃO + URL STATE
        ============================================================ */
+    function openFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      state.currentFolder = params.get("folder") || "/";
+      state.currentPage = Math.max(1, parseInt(params.get("page"), 10) || 1);
+      state.searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      if (VIEWER.open) closeViewer();
+      render();
+    }
+
     function navigateTo(path, page = 1, pushState = true) {
       state.currentFolder = path;
       state.currentPage = page;
@@ -1547,11 +1518,10 @@
     function render() {
       const folder = getFolderData(state.currentFolder);
       if (!folder) {
-        renderError();
+        renderMissingFolder();
         return;
       }
 
-      // Aplica busca
       let images = folder.images;
       if (state.searchQuery) {
         const q = state.searchQuery.toLowerCase();
@@ -1559,7 +1529,6 @@
       }
       state.currentImages = images;
 
-      // Clamp da página atual
       const totalPages = Math.max(1, Math.ceil(images.length / state.itemsPerPage));
       if (state.currentPage > totalPages) state.currentPage = 1;
 
@@ -1584,7 +1553,7 @@
         cumulative += "/" + seg;
         const isCurrent = i === parts.length - 1;
         html += `<span class="breadcrumb-sep">›</span>`;
-        html += `<button class="breadcrumb-item${isCurrent ? " current" : ""}" data-path="${escapeAttr(cumulative)}" type="button">${escapeHtml(prettifySegment(seg))}</button>`;
+        html += `<button class="breadcrumb-item${isCurrent ? " current" : ""}" data-path="${escapeAttr(cumulative)}" type="button">${escapeHtml(state.names[cumulative] || seg)}</button>`;
       });
 
       el.innerHTML = html;
@@ -1638,13 +1607,15 @@
       });
 
       grid.querySelectorAll(".image-card").forEach(card => {
-        card.addEventListener("click", () => {
-          const idx = parseInt(card.dataset.index, 10);
-          if (Number.isFinite(idx)) openViewer(idx);
+        const open = () => openViewer(parseInt(card.dataset.index, 10));
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", e => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          if (!VIEWER.open) open();
         });
       });
 
-      // Prefetch oportuno
       prefetchSubfolders(folder);
     }
 
@@ -1689,6 +1660,21 @@
       </div>`;
       const btn = document.getElementById("retryBtn");
       if (btn) btn.addEventListener("click", loadIndex);
+    }
+
+    function renderMissingFolder() {
+      state.currentFolder = "";
+      state.currentImages = [];
+      renderBreadcrumb();
+      document.getElementById("imageControls").classList.add("hidden");
+      renderPagination(0);
+      document.getElementById("sectionTitle").textContent = "Pasta não encontrada";
+      document.getElementById("sectionMeta").textContent = "—";
+      document.getElementById("galleryContent").innerHTML = `<div class="empty">
+        <div class="empty-title">Esta pasta não existe</div>
+        <div>Ela pode ter mudado de nome ou saído da coleção.</div>
+        <button class="error-action" type="button" onclick="navigateTo('/')">Ver todas as pastas</button>
+      </div>`;
     }
 
     function renderPagination(totalImages) {
@@ -1756,10 +1742,7 @@
       }
       document.getElementById("currentCount").textContent = here.toLocaleString("pt-BR");
 
-      // Section meta
-      const parts = state.currentFolder.split("/").filter(Boolean);
-      const title = parts.length === 0 ? "Coleção" : prettifySegment(parts[parts.length - 1]);
-      document.getElementById("sectionTitle").textContent = title;
+      document.getElementById("sectionTitle").textContent = state.names[state.currentFolder] || "Coleção";
 
       const meta = document.getElementById("sectionMeta");
       const folderCount = folder.folders.length;
@@ -1839,8 +1822,10 @@
       loader.style.display = "block";
 
       const probe = new Image();
+      const isCurrent = () => state.currentImages[VIEWER.index] === img;
       probe.referrerPolicy = "no-referrer";
       probe.onload = () => {
+        if (!isCurrent()) return;
         el.src = probe.src;
         el.alt = img.name;
         loader.style.display = "none";
@@ -1849,6 +1834,7 @@
         preloadAdjacent();
       };
       probe.onerror = () => {
+        if (!isCurrent()) return;
         loader.style.display = "none";
         el.alt = "Imagem indisponível";
         el.removeAttribute("src");
@@ -1856,7 +1842,6 @@
       };
       probe.src = img.full;
 
-      // Counter
       document.getElementById("viewerCounter").textContent =
         `${VIEWER.index + 1} / ${state.currentImages.length}`;
     }
@@ -1993,7 +1978,6 @@
       const stage = document.getElementById("viewerStage");
       const imgEl = document.getElementById("viewerImage");
 
-      // Botões
       document.getElementById("viewerClose").addEventListener("click", closeViewer);
       document.getElementById("viewerPrev").addEventListener("click", prevImage);
       document.getElementById("viewerNext").addEventListener("click", nextImage);
@@ -2004,12 +1988,10 @@
       document.getElementById("vbDownload").addEventListener("click", downloadImage);
       document.getElementById("vbFullscreen").addEventListener("click", toggleFullscreen);
 
-      // Click no fundo (fora da imagem) fecha
       viewer.addEventListener("click", e => {
         if (e.target === viewer || e.target === stage) closeViewer();
       });
 
-      // Mostrar UI ao mexer o mouse / clicar / tocar
       viewer.addEventListener("mousemove", e => {
         const dx = Math.abs(e.clientX - VIEWER.mouseLastX);
         const dy = Math.abs(e.clientY - VIEWER.mouseLastY);
@@ -2021,7 +2003,6 @@
       });
       viewer.addEventListener("touchstart", flashViewerUI, { passive: true });
 
-      // Wheel zoom
       viewer.addEventListener("wheel", e => {
         if (!VIEWER.open) return;
         e.preventDefault();
@@ -2034,13 +2015,11 @@
         flashViewerUI();
       }, { passive: false });
 
-      // Double click reseta
       imgEl.addEventListener("dblclick", e => {
         e.preventDefault();
         resetTransform();
       });
 
-      // Drag (mouse)
       imgEl.addEventListener("mousedown", e => {
         if (VIEWER.zoom <= 1) return;
         VIEWER.dragging = true;
@@ -2064,7 +2043,6 @@
         }
       });
 
-      // Touch: swipe + pinch + drag
       stage.addEventListener("touchstart", e => {
         if (!VIEWER.open) return;
         if (e.touches.length === 1) {
@@ -2124,7 +2102,6 @@
         }
       });
 
-      // Teclas
       window.addEventListener("keydown", e => {
         if (!VIEWER.open) return;
         switch (e.key) {
@@ -2195,7 +2172,6 @@
           if (!SIZE_KEYS.includes(size) || size === state.imageSize) return;
           state.imageSize = size;
           document.querySelectorAll(".size-btn").forEach(b => b.classList.toggle("active", b === btn));
-          // Atualiza só a classe do grid sem re-render completo
           const grid = document.querySelector(".image-grid");
           if (grid) grid.className = `image-grid size-${size}`;
         });
@@ -2252,6 +2228,7 @@
       setupControls();
       setupViewerEvents();
       setupSearchShortcut();
+      window.addEventListener("popstate", () => { if (state.rawIndex) openFromUrl(); });
       loadIndex();
     });
 

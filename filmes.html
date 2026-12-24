@@ -86,7 +86,6 @@
       line-height: 1.5;
     }
 
-    /* SVG Icon System */
     .icon {
       display: inline-block;
       width: 1em;
@@ -423,7 +422,6 @@
       color: var(--text-1);
     }
 
-    /* Stats */
     .stats {
       display: flex;
       gap: 32px;
@@ -591,7 +589,6 @@
       white-space: nowrap;
     }
 
-    /* Skeleton */
     .skeleton {
       position: relative;
       overflow: hidden;
@@ -1123,9 +1120,9 @@
     }
 
     .trailer-close {
-      position: absolute;
-      top: -44px;
-      right: 0;
+      position: fixed;
+      top: 16px;
+      right: 16px;
       width: 32px;
       height: 32px;
       border: 1px solid var(--border-default);
@@ -1163,10 +1160,10 @@
 
       .stats {
         width: 100%;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
         gap: 12px;
         padding: 14px 16px;
-        overflow-x: auto;
       }
 
       .stat-value { font-size: 22px; }
@@ -1220,13 +1217,12 @@
 
       .info-grid { grid-template-columns: 1fr; gap: 14px; }
 
-      .trailer-close { top: 8px; right: 8px; }
+      .trailer-close { position: absolute; top: 8px; right: 8px; }
 
       .cinema-btn { display: none !important; }
       .cinema-hint { display: none !important; }
     }
 
-    /* Acessibilidade */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1272,9 +1268,6 @@
 </head>
 
 <body>
-  <!-- ============================================================
-       SVG ICON SYSTEM
-       ============================================================ -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
     <symbol id="i-anime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" /><circle cx="12" cy="12" r="2.5" />
@@ -1377,10 +1370,8 @@
     </symbol>
   </svg>
 
-  <!-- Starfield -->
   <div class="starfield" id="starfield"></div>
 
-  <!-- Navegação -->
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand">
@@ -1402,7 +1393,6 @@
   </nav>
 
   <main class="container">
-    <!-- Hero -->
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="hero-overlay"></div>
@@ -1469,7 +1459,6 @@
       </div>
     </section>
 
-    <!-- Section heading -->
     <div class="section-head">
       <h2 class="section-title">Coleção</h2>
       <span class="section-meta">
@@ -1480,17 +1469,14 @@
       </span>
     </div>
 
-    <!-- Loading inicial -->
     <div class="loading" id="loading">
       <div class="loading-spinner"></div>
       <p>Carregando filmes…</p>
     </div>
 
-    <!-- Grid -->
     <div class="grid" id="moviesGrid"></div>
   </main>
 
-  <!-- Modal de detalhes -->
   <div class="modal" id="movieModal" onclick="modalClickOutside(event)">
     <div class="modal-content" id="modalContent">
       <div class="modal-backdrop" id="modalBackdrop"></div>
@@ -1514,7 +1500,6 @@
     </div>
   </div>
 
-  <!-- Modal de trailer -->
   <div class="trailer-modal" id="trailerModal" onclick="trailerClickOutside(event)">
     <div class="trailer-content">
       <button class="trailer-close" onclick="closeTrailerModal()" aria-label="Fechar trailer">
@@ -1542,7 +1527,7 @@
        CACHE: localStorage com TTL de 3 dias
        ============================================================ */
     const CACHE_PREFIX = "dreamer_movie_v2_";
-    const CACHE_TTL = 3 * 24 * 60 * 60 * 1000; // 3 dias
+    const CACHE_TTL = 3 * 24 * 60 * 60 * 1000;
 
     function cacheGet(slug) {
       try {
@@ -1561,7 +1546,6 @@
       try {
         localStorage.setItem(CACHE_PREFIX + slug, JSON.stringify({ t: Date.now(), d: data }));
       } catch (e) {
-        // Quota cheio: limpar entradas antigas e tentar de novo
         cachePrune(true);
         try { localStorage.setItem(CACHE_PREFIX + slug, JSON.stringify({ t: Date.now(), d: data })); }
         catch { /* desistir silenciosamente */ }
@@ -1569,7 +1553,6 @@
     }
 
     function cachePrune(force = false) {
-      // Remove entradas expiradas (e, se force, também as mais antigas para liberar espaço)
       const entries = [];
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
@@ -1600,6 +1583,10 @@
       return String(s ?? "").replace(/[&<>"']/g, c => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[c]));
+    }
+
+    function foldText(s) {
+      return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     }
 
     /* Endereco dentro de url(): apostrofo e barra invertida do proprio caminho
@@ -1642,10 +1629,9 @@
       }, 500);
     }
 
-    /* Mini stars HTML (5 estrelas baseado em 0-10) */
     function starsHtml(rating, size = "") {
       const r = parseFloat(rating) || 0;
-      const full = Math.round(r / 2); // 0-5
+      const full = Math.round(r / 2);
       const empty = 5 - full;
       let h = "";
       for (let i = 0; i < full; i++) h += `<svg class="icon"${size ? ` style="${size}"` : ""}><use href="#i-star"/></svg>`;
@@ -1668,7 +1654,6 @@
         const cleanTitle = (title || "").replace(/\(.*?\)/g, "").trim();
         const year = hintYear || (yearMatch ? yearMatch[1] : null);
 
-        // Busca primária: título + ano como parâmetro
         const url1 = `${TMDB_BASE}/search/movie?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}&query=${encodeURIComponent(cleanTitle)}${year ? `&year=${year}` : ""}`;
         let res = await fetch(url1);
         let data = await res.json();
@@ -1676,7 +1661,6 @@
 
         if (data.results?.length) {
           if (year) {
-            // Tentar match exato do ano
             pick = data.results.find(r => (r.release_date || "").startsWith(year));
             // Se o primeiro resultado divergir muito do ano, refazer busca incluindo o ano na query
             if (!pick) {
@@ -1698,7 +1682,6 @@
 
         if (!pick) return getDefaultData();
 
-        // Buscar detalhes completos + créditos
         const detailUrl = `${TMDB_BASE}/movie/${pick.id}?api_key=${TMDB_API_KEY}&language=${TMDB_LANG}&append_to_response=credits`;
         const dRes = await fetch(detailUrl);
         const d = await dRes.json();
@@ -1738,7 +1721,6 @@
       };
     }
 
-    /** Decide se o JSON local já tem dados suficientes pra pular o fetch */
     function isSelfContained(movie) {
       return movie.plot && movie.poster
         && movie.plot !== "Informações não disponíveis."
@@ -1755,7 +1737,6 @@
         const data = await res.json();
         allMovies = data.films || (Array.isArray(data) ? data : []);
 
-        // Limpar entradas expiradas do cache
         cachePrune();
 
         await filterByCategory("all");
@@ -1787,14 +1768,12 @@
         await Promise.allSettled(batch.map(async movie => {
           if (moviesWithDetails.has(movie.slug)) return;
 
-          // 0. JSON já vem completo (do Editor)
           if (isSelfContained(movie)) {
             moviesWithDetails.set(movie.slug, { ...movie });
             updateMovieCard(movie.slug, movie);
             return;
           }
 
-          // 1. Cache
           const cached = cacheGet(movie.slug);
           if (cached) {
             const merged = { ...movie, ...cached };
@@ -1803,11 +1782,9 @@
             return;
           }
 
-          // 2. TMDb
           hadFetch = true;
           const details = await fetchTMDb(movie.title, movie.year);
           const merged = { ...details, ...movie, ...stripEmpty(details, movie) };
-          // (movie tem prioridade sobre details quando movie já tem o campo preenchido)
           moviesWithDetails.set(movie.slug, merged);
           cacheSet(movie.slug, details);
           updateMovieCard(movie.slug, merged);
@@ -1870,7 +1847,6 @@
           </article>`;
       }
 
-      // Skeleton
       return `
         <article class="movie-card" data-slug="${slug}" role="button" tabindex="0"
                  onclick="openMovieModal('${slug}')">
@@ -1905,7 +1881,6 @@
 
       let html = pageMovies.map(cardHTML).join("");
 
-      // Paginação visual só fora de "all" (em "all" usamos lazy load infinito)
       if (currentCategory !== "all" && totalPages > 1) {
         html += paginationHTML(page, totalPages, movies.length);
       }
@@ -1913,7 +1888,6 @@
       grid.innerHTML = html;
       updateResultMeta(movies.length);
 
-      // Lazy load infinito apenas em "all"
       if (currentCategory === "all" && totalPages > 1) {
         setupInfinite();
       } else {
@@ -1975,7 +1949,6 @@
       teardownInfinite();
       const grid = document.getElementById("moviesGrid");
 
-      // Sentinela invisível no fim do grid
       const sentinel = document.createElement("div");
       sentinel.className = "infinite-loader";
       sentinel.id = "infiniteSentinel";
@@ -2013,7 +1986,6 @@
 
       const tmp = document.createElement("div");
       tmp.innerHTML = pageMovies.map(cardHTML).join("");
-      // Inserir antes da sentinela
       while (tmp.firstChild) grid.insertBefore(tmp.firstChild, sentinel);
 
       currentPage = nextPage;
@@ -2059,7 +2031,6 @@
       if (btn) btn.classList.add("active");
       else document.querySelector(`.chip[data-cat="${category}"]`)?.classList.add("active");
 
-      // Reset filtros secundários
       document.getElementById("searchInput").value = "";
       document.getElementById("genreFilter").value = "";
       document.getElementById("yearFilter").value = "";
@@ -2087,14 +2058,13 @@
     }
 
     function applyFilters() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const q = foldText(document.getElementById("searchInput").value.trim());
       const genre = document.getElementById("genreFilter").value;
       const year = document.getElementById("yearFilter").value;
       const rating = document.getElementById("ratingFilter").value;
 
       const noFilters = !q && !genre && !year && !rating;
       if (noFilters && currentCategory === "filtered") {
-        // Volta pra "Todos"
         currentCategory = "all";
         document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
         document.querySelector('.chip[data-cat="all"]')?.classList.add("active");
@@ -2105,15 +2075,11 @@
 
       const filtered = allMovies.filter(movie => {
         const d = moviesWithDetails.get(movie.slug) || movie;
-        const title = (d.title || "").toLowerCase();
-        const director = (d.director || "").toLowerCase();
-        const actors = (d.actors || "").toLowerCase();
-        const dGenre = (d.genre || "").toLowerCase();
         const dYear = d.year || "";
         const dRating = parseFloat(d.imdbRating) || 0;
 
-        const mq = !q || title.includes(q) || director.includes(q) || actors.includes(q);
-        const mg = !genre || dGenre.includes(genre.toLowerCase());
+        const mq = !q || [d.title, d.director, d.actors].some(t => foldText(t).includes(q));
+        const mg = !genre || (d.genre || "").split(",").some(g => g.trim() === genre);
         const my = !year || dYear === year;
         const mr = !rating || dRating >= parseFloat(rating);
         return mq && mg && my && mr;
@@ -2121,7 +2087,6 @@
 
       displayedMovies = filtered;
       currentCategory = "filtered";
-      // Tirar destaque dos chips de categoria quando há filtro ativo
       document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
       renderGrid(filtered, 1);
     }
@@ -2269,7 +2234,6 @@
       const poster = document.getElementById("modalPoster");
       const details = document.getElementById("modalDetails");
 
-      // Backdrop full-bleed
       if (d.backdrop && d.backdrop !== "N/A") {
         backdrop.style.backgroundImage = cssUrl(d.backdrop);
       } else if (d.poster) {
@@ -2288,7 +2252,7 @@
         { cond: showRating, label: "Avaliação", icon: "i-star", value: `${rating.toFixed(1)} / 10` },
         { cond: d.year && d.year !== "N/A", label: "Ano", icon: "i-calendar", value: escapeHtml(d.year) },
         { cond: d.runtime && d.runtime !== "N/A", label: "Duração", icon: "i-clock", value: escapeHtml(d.runtime) },
-        { cond: d.released && d.released !== "N/A", label: "Lançamento", icon: "i-calendar", value: escapeHtml(d.released) },
+        { cond: d.released && d.released !== "N/A", label: "Lançamento", icon: "i-calendar", value: escapeHtml(String(d.released).replace(/^(\d{4})-(\d\d)-(\d\d)$/, "$3/$2/$1")) },
         { cond: d.genre && d.genre !== "N/A", label: "Gênero", icon: "i-masks", value: escapeHtml(d.genre) },
         { cond: d.director && d.director !== "N/A", label: "Direção", icon: "i-clapperboard", value: escapeHtml(d.director) },
         { cond: d.writer && d.writer !== "N/A", label: "Roteiro", icon: "i-pen", value: escapeHtml(d.writer) },
@@ -2344,12 +2308,19 @@
       document.getElementById("modalContent").classList.toggle("cinema-mode");
     }
 
-    function closeModal() {
+    function closeModal(keepHistory = false) {
       document.getElementById("modalContent")?.classList.remove("cinema-mode");
       const modal = document.getElementById("movieModal");
       modal.classList.remove("open");
       document.body.style.overflow = "";
       releaseFocus(modal);
+      if (!keepHistory) leaveModalEntry();
+    }
+
+    /* No celular a ficha ocupa uma entrada do histórico; fechar pelo botão
+       precisa consumi-la, senão o endereço e o "voltar" ficam uma etapa atrás. */
+    function leaveModalEntry() {
+      if (history.state?.modalOpen) history.back();
     }
 
     function modalClickOutside(e) {
@@ -2374,20 +2345,21 @@
       const sep = embed.includes("?") ? "&" : "?";
       embed += `${sep}autoplay=1&rel=0&modestbranding=1`;
 
-      closeModal(); // fechar o modal de detalhes pra não sobrepor
+      closeModal(true); // o trailer herda a entrada do histórico da ficha
       video.src = embed;
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
       trapFocus(modal);
     }
 
-    function closeTrailerModal() {
+    function closeTrailerModal(keepHistory = false) {
       const modal = document.getElementById("trailerModal");
       const video = document.getElementById("trailerVideo");
       modal.classList.remove("open");
       video.src = "";
       document.body.style.overflow = "";
       releaseFocus(modal);
+      if (!keepHistory) leaveModalEntry();
     }
 
     function trailerClickOutside(e) {
@@ -2430,8 +2402,8 @@
     });
 
     window.addEventListener("popstate", () => {
-      const modal = document.getElementById("movieModal");
-      if (modal.classList.contains("open")) closeModal();
+      if (document.getElementById("movieModal").classList.contains("open")) closeModal(true);
+      if (document.getElementById("trailerModal").classList.contains("open")) closeTrailerModal(true);
     });
 
     /* ============================================================

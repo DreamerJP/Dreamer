@@ -406,7 +406,6 @@
 
     .field select option { background: var(--bg-1); color: var(--text-1); }
 
-    /* Stats */
     .stats {
       display: flex;
       gap: 32px;
@@ -1023,7 +1022,6 @@
     .np-queue-item:hover .np-q-menu-btn,
     .np-q-menu-btn.is-open { opacity: 1; }
 
-    /* Adapta tabela quando coluna do menu é adicionada */
     @media (max-width: 768px) {
       .track-list-head,
       .track-item {
@@ -1031,7 +1029,7 @@
       }
       .track-list-head .col-album,
       .track-album { display: none; }
-      .track-menu-btn { opacity: 1; }  /* sempre visível em touch */
+      .track-menu-btn { opacity: 1; }
     }
 
     /* ============================================================
@@ -1110,7 +1108,6 @@
 
     .player.hidden { transform: translateY(100%); }
 
-    /* Left: Now Playing info */
     .np-mini {
       position: relative;
       display: flex;
@@ -1131,7 +1128,6 @@
     .np-mini:hover { background: rgba(255,255,255,0.05); }
     .player.np-open .np-mini { background: rgba(255,255,255,0.06); }
 
-    /* Indicador "Fila de reprodução": chevron à direita */
     .np-mini-expand {
       position: absolute;
       right: 10px;
@@ -1159,7 +1155,6 @@
 
     .player.np-open .np-mini-expand { opacity: 1; color: var(--text-1); }
 
-    /* Pulse de descoberta: toca uma vez quando carrega nova faixa */
     .np-mini.is-cued {
       box-shadow: 0 0 32px var(--accent-glow);
       animation: cue-pulse 1.4s var(--ease-out) 1;
@@ -1170,7 +1165,6 @@
       50%      { box-shadow: 0 0 40px var(--accent-glow); }
     }
 
-    /* Tooltip "Abrir" no hover */
     .np-mini::after {
       content: "Fila de reprodução";
       position: absolute;
@@ -1199,7 +1193,6 @@
 
     .player.np-open .np-mini::after { content: "Fechar fila"; }
 
-    /* Chevron gira pra baixo quando NP está aberto */
     .player.np-open .np-mini-expand { transform: translateY(-50%) rotate(180deg); }
 
     .np-mini-cover {
@@ -1242,7 +1235,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Center: Controls + Progress */
     .player-center {
       display: flex;
       flex-direction: column;
@@ -1394,7 +1386,6 @@
     .progress:hover .progress-tooltip,
     .progress.is-scrubbing .progress-tooltip { opacity: 1; }
 
-    /* Right: Volume */
     .player-right {
       display: flex;
       align-items: center;
@@ -1860,7 +1851,6 @@
       .np-mini-counter { display: none; }
     }
 
-    /* Acessibilidade */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1886,9 +1876,6 @@
 </head>
 
 <body class="player-hidden">
-  <!-- ============================================================
-       SVG DEFS
-       ============================================================ -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
@@ -2014,7 +2001,6 @@
     </symbol>
   </svg>
 
-  <!-- Navegação -->
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand">
@@ -2036,7 +2022,6 @@
   </nav>
 
   <main class="container" id="mainContainer">
-    <!-- Hero -->
     <section class="hero" id="heroSection">
       <div class="hero-bg"></div>
       <div class="hero-overlay"></div>
@@ -2085,7 +2070,6 @@
       </div>
     </section>
 
-    <!-- Section heading -->
     <div class="section-head" id="sectionHead">
       <div class="section-head-left">
         <h2 class="section-title" id="sectionTitle">Coleção</h2>
@@ -2094,7 +2078,6 @@
       <div id="sectionActions"></div>
     </div>
 
-    <!-- Content -->
     <div id="content">
       <div class="loading">
         <div class="loading-spinner"></div>
@@ -2103,9 +2086,6 @@
     </div>
   </main>
 
-  <!-- ============================================================
-       PLAYER BAR
-       ============================================================ -->
   <div class="player hidden" id="player" role="region" aria-label="Player de música">
     <button class="np-mini" id="npMini" aria-label="Fila de reprodução">
       <img class="np-mini-cover" id="miniCover" alt="" />
@@ -2170,9 +2150,6 @@
     </div>
   </div>
 
-  <!-- ============================================================
-       NOW PLAYING OVERLAY
-       ============================================================ -->
   <div class="np-overlay" id="npOverlay" aria-hidden="true">
     <div class="np-bg" id="npBg"></div>
     <button class="np-close" id="npClose" aria-label="Fechar">
@@ -2205,13 +2182,10 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Context menu (reaproveitado por track items, queue items, mini player) -->
   <div class="context-menu" id="contextMenu" role="menu" aria-hidden="true"></div>
 
-  <!-- Audio elements -->
   <audio id="audio" preload="none" crossorigin="anonymous"></audio>
   <audio id="preload" preload="none" crossorigin="anonymous"></audio>
 
@@ -2228,6 +2202,8 @@
 
     const escapeAttr = (s) => escapeHtml(s).replace(/`/g, '&#96;');
 
+    const foldText = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
     const formatTime = (sec) => {
       if (!isFinite(sec) || sec < 0) return '0:00';
       const m = Math.floor(sec / 60);
@@ -2236,7 +2212,6 @@
     };
 
 
-    /** Decodifica e limpa o nome do arquivo de música. Retorna { name, format, album }. */
     const parseTrackUrl = (url) => {
       let raw = '';
       try { raw = decodeURIComponent(url.split('/').pop() || ''); } catch { raw = url.split('/').pop() || ''; }
@@ -2244,7 +2219,6 @@
       const format = formatMatch ? formatMatch[1].toLowerCase() : '';
       const name = raw.replace(/\.[a-z0-9]+$/i, '').trim();
 
-      // Tentativa de extrair álbum quando há subpasta no path do arquivo
       let album = '';
       const parts = url.split('/');
       // ['https:', '', 'cdn...', 'gh', 'user', 'repo@branch', 'Musicas', 'Artist', 'Album', 'file.mp3']
@@ -2271,7 +2245,6 @@
       return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
     };
 
-    /** Substitui imagem que falhou por placeholder visual coerente. */
     window.onCoverFail = (img) => {
       const ph = document.createElement('div');
       ph.className = 'artist-cover-placeholder';
@@ -2279,7 +2252,6 @@
       img.replaceWith(ph);
     };
 
-    /** Estima duração total da biblioteca a partir de tamanhos médios por formato. */
     const estimateLibraryHours = (artists) => {
       let mp3 = 0, flac = 0;
       for (const a of artists) {
@@ -2312,10 +2284,9 @@
        ESTADO
        ============================================================ */
     const State = {
-      raw: {},                  // dado bruto do JSON
-      artists: [],              // [{ key, name, slug, cover, files, category, count }]
-      view: 'home',             // 'home' | 'artist' | 'search'
-      currentArtistKey: null,
+      raw: {},
+      artists: [],
+      currentArtistKey: null,   // null = lista de artistas
       currentCategory: 'todos',
       currentSort: 'default',
       searchQuery: '',
@@ -2326,24 +2297,24 @@
        já está pré-carregada no inativo, basta SWAP de referências,
        sem nenhum download/decode novo, ainda que momentâneo, no ativo. */
     const Player = {
-      audio: $('audio'),         // ref ao elemento atualmente em uso
-      preloadEl: $('preload'),   // ref ao elemento que está pré-carregando
-      queue: [],                 // [{ url, title, artist, artwork, album, format }]
+      audio: $('audio'),
+      preloadEl: $('preload'),
+      queue: [],
       index: -1,
       isPlaying: false,
       isLoading: false,
       volume: 1,
       muted: false,
       shuffle: false,
-      shuffleOrder: [],          // posicoes da fila na ordem sorteada da rodada
+      upcoming: null,            // faixas que faltam na rodada sorteada (null = ainda não sorteada)
       repeat: 0,                 // 0 off, 1 all, 2 one
       preloadIndex: -1,
       history: [],
       audioCtx: null,
       analyser: null,
       dataArray: null,
-      sourceA: null,             // MediaElementSource do <audio>
-      sourceB: null,             // MediaElementSource do <preload>
+      sourceA: null,
+      sourceB: null,
       visRunning: false,
       visTickActive: false,
     };
@@ -2362,7 +2333,7 @@
         buildArtistsModel();
         renderCategoryChips();
         renderStats();
-        applyView();
+        openFromUrl();
       } catch (err) {
         console.error('Falha ao carregar biblioteca:', err);
         content.innerHTML = `
@@ -2434,8 +2405,19 @@
        ============================================================ */
     function applyView() {
       if (State.searchQuery) renderSearch();
-      else if (State.view === 'artist' && State.currentArtistKey) renderArtistDetail(State.currentArtistKey);
+      else if (State.currentArtistKey) renderArtistDetail(State.currentArtistKey);
       else renderHome();
+    }
+
+    const isHome = () => !State.searchQuery && !State.currentArtistKey;
+
+    function openFromUrl() {
+      let key = null;
+      try { key = decodeURIComponent(location.hash.match(/#artist=([^&]+)/)?.[1] ?? ''); } catch { /* endereço malformado: abre a lista */ }
+      State.currentArtistKey = State.artists.some(a => a.key === key) ? key : null;
+      State.searchQuery = '';
+      $('searchInput').value = '';
+      applyView();
     }
 
     function renderStats() {
@@ -2449,7 +2431,6 @@
     }
 
     function renderHome() {
-      State.view = 'home';
       State.currentArtistKey = null;
 
       const list = getFilteredArtists();
@@ -2512,8 +2493,6 @@
     }
 
     function openArtist(key) {
-      State.view = 'artist';
-      State.currentArtistKey = key;
       history.pushState({ artist: key }, '', `#artist=${encodeURIComponent(key)}`);
       window.scrollTo({ top: 0, behavior: 'instant' });
       renderArtistDetail(key);
@@ -2529,7 +2508,6 @@
       $('sectionMeta').textContent  = '';
       $('sectionActions').innerHTML = '';
 
-      // Calcular álbuns inferidos a partir dos paths
       const tracks = artist.files.map((url, i) => {
         const { name, format, album } = parseTrackUrl(url);
         return { url, title: name, artist: artist.name, artwork: artist.cover, album: album && album !== artist.key ? album : '', format, index: i };
@@ -2615,8 +2593,6 @@
     }
 
     function goHome() {
-      State.view = 'home';
-      State.currentArtistKey = null;
       State.searchQuery = '';
       $('searchInput').value = '';
       history.pushState({}, '', location.pathname);
@@ -2628,14 +2604,13 @@
        SEARCH
        ============================================================ */
     function renderSearch() {
-      const q = State.searchQuery.toLowerCase();
-      State.view = 'search';
+      const q = foldText(State.searchQuery);
 
       const all = [];
       for (const a of State.artists) {
         for (const url of a.files) {
           const { name, format, album } = parseTrackUrl(url);
-          if (name.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || (album && album.toLowerCase().includes(q))) {
+          if ([name, a.name, album].some(t => foldText(t).includes(q))) {
             all.push({ url, title: name, artist: a.name, artwork: a.cover, album: album && album !== a.key ? album : '', format });
           }
         }
@@ -2682,7 +2657,7 @@
           `).join('')}
         </div>`;
 
-      $('playSearchBtn')?.addEventListener('click', () => loadQueue(all, 0, false));
+      $('playSearchBtn')?.addEventListener('click', () => loadQueue(all));
       $('queueSearchBtn')?.addEventListener('click', () => addToQueue(all));
       $('searchList').addEventListener('click', (e) => onTrackListClick(e, all));
 
@@ -2705,7 +2680,7 @@
       let queue = buildQueueFromArtist(key);
       if (!queue.length) return;
       if (shuffle) queue = shuffleArr(queue);
-      loadQueue(queue, 0, false);
+      loadQueue(queue);
     }
 
     function shuffleAll() {
@@ -2717,7 +2692,7 @@
         }
       }
       if (!all.length) return;
-      loadQueue(shuffleArr(all), 0, false);
+      loadQueue(shuffleArr(all));
       toast('Tocando tudo em ordem aleatória');
     }
 
@@ -2733,45 +2708,58 @@
     /* Sorteio por rodada: a fila inteira e embaralhada uma vez e percorrida ate
        o fim antes de um novo embaralhamento. Sortear a cada troca repetiria
        faixa e deixaria outras de fora. */
-    function buildShuffleOrder(startIndex) {
-      const order = shuffleArr(Player.queue.map((_, i) => i));
-      if (startIndex >= 0) {
-        const at = order.indexOf(startIndex);
-        if (at > 0) { order.splice(at, 1); order.unshift(startIndex); }
-      }
-      Player.shuffleOrder = order;
+    function getUpcoming() {
+      Player.upcoming ??= shuffleArr(Player.queue.filter((_, i) => i !== Player.index));
+      return Player.upcoming;
     }
 
-    function loadQueue(queue, startIndex, append) {
-      // Se mesma faixa: toggle
-      const startUrl = queue[startIndex]?.url;
-      if (Player.queue[Player.index]?.url === startUrl) {
-        togglePlay();
-        return;
-      }
+    function placeInRound(tracks, where) {
+      if (!Player.shuffle) return;
+      const rest = getUpcoming().filter(t => !tracks.includes(t));
+      if (where === 'next') rest.unshift(...tracks);
+      else if (where === 'end') rest.push(...tracks);
+      else for (const t of tracks) rest.splice(Math.floor(Math.random() * (rest.length + 1)), 0, t);
+      Player.upcoming = rest;
+    }
 
-      Player.queue = append ? [...Player.queue, ...queue] : queue;
-      Player.index = append ? Player.queue.length - queue.length + startIndex : startIndex;
+    function updateCounter() {
+      $('miniCounter').textContent = ` · ${Player.index + 1}/${Player.queue.length}`;
+    }
+
+    function setQueue(queue) {
+      const current = Player.queue[Player.index];
+      const inQueue = t => queue.includes(t);
+      Player.queue = queue;
+      Player.index = queue.indexOf(current);
+      Player.history = Player.history.filter(inQueue);
+      if (Player.upcoming) Player.upcoming = Player.upcoming.filter(inQueue);
       Player.preloadIndex = -1;
-      Player.shuffleOrder = [];
+      updateCounter();
+      renderQueue();
+      syncTrackUI();
+    }
+
+    function loadQueue(queue, startIndex = 0) {
+      Player.queue = [...queue];
+      Player.index = startIndex;
+      Player.preloadIndex = -1;
+      Player.upcoming = null;
       Player.history = [];
       $('player').classList.remove('hidden');
       document.body.classList.remove('player-hidden');
       loadTrack(Player.index);
     }
 
-    /** Filtra itens já presentes na fila (compara por URL). */
     function dedupeAgainstQueue(items) {
       const known = new Set(Player.queue.map(t => t.url));
       const fresh = items.filter(t => !known.has(t.url));
       return { fresh, skipped: items.length - fresh.length };
     }
 
-    /** Insere itens logo após a faixa atual (vão tocar em seguida). */
     function playNext(items) {
       const arr = Array.isArray(items) ? items : [items];
       if (!arr.length) return;
-      if (Player.index < 0) return loadQueue(arr, 0, false);
+      if (Player.index < 0) return loadQueue(arr);
 
       const { fresh, skipped } = dedupeAgainstQueue(arr);
       if (!fresh.length) {
@@ -2779,10 +2767,8 @@
         return;
       }
 
-      Player.queue.splice(Player.index + 1, 0, ...fresh);
-      Player.preloadIndex = -1;
-      $('miniCounter').textContent = ` · ${Player.index + 1}/${Player.queue.length}`;
-      if ($('npOverlay').classList.contains('is-open')) renderQueue();
+      setQueue(Player.queue.toSpliced(Player.index + 1, 0, ...fresh));
+      placeInRound(fresh, 'next');
 
       const msg = fresh.length === 1
         ? `"${fresh[0].title}" tocará em seguida`
@@ -2790,11 +2776,10 @@
       toast(msg);
     }
 
-    /** Adiciona itens ao fim da fila. */
     function addToQueue(items) {
       const arr = Array.isArray(items) ? items : [items];
       if (!arr.length) return;
-      if (Player.index < 0) return loadQueue(arr, 0, false);
+      if (Player.index < 0) return loadQueue(arr);
 
       const { fresh, skipped } = dedupeAgainstQueue(arr);
       if (!fresh.length) {
@@ -2802,9 +2787,8 @@
         return;
       }
 
-      Player.queue.push(...fresh);
-      $('miniCounter').textContent = ` · ${Player.index + 1}/${Player.queue.length}`;
-      if ($('npOverlay').classList.contains('is-open')) renderQueue();
+      setQueue([...Player.queue, ...fresh]);
+      placeInRound(fresh);
 
       const msg = fresh.length === 1
         ? `"${fresh[0].title}" adicionada à fila`
@@ -2812,20 +2796,6 @@
       toast(msg);
     }
 
-    /** Remove todas as próximas, mantém só a atual. */
-    function clearUpcoming() {
-      if (Player.index < 0) return;
-      const removed = Player.queue.length - (Player.index + 1);
-      if (removed <= 0) { toast('Não há próximas faixas'); return; }
-      Player.queue = Player.queue.slice(0, Player.index + 1);
-      Player.preloadIndex = -1;
-      $('miniCounter').textContent = ` · ${Player.index + 1}/${Player.queue.length}`;
-      renderQueue();
-      toast(`${removed} próxima${removed === 1 ? '' : 's'} removida${removed === 1 ? '' : 's'}`);
-    }
-
-    /** Click handler unificado para listas de tracks (artist + search).
-        Distingue entre clique no item (toca agora, substitui fila) e clique no menu (...) */
     function onTrackListClick(e, sourceList) {
       const menuBtn = e.target.closest('[data-action="menu"]');
       const item = e.target.closest('.track-item');
@@ -2839,34 +2809,34 @@
         // playNext/addToQueue caem pra loadQueue quando ainda não há fila,
         // por isso nenhuma opção é disabled.
         openContextMenu(menuBtn, [
-          { label: 'Tocar agora', icon: 'i-play', onClick: () => loadQueue(sourceList, idx, false) },
+          { label: 'Tocar agora', icon: 'i-play', onClick: () => loadQueue(sourceList, idx) },
           { label: 'Tocar em seguida', icon: 'i-corner-up-right', onClick: () => playNext(track) },
           { label: 'Adicionar à fila', icon: 'i-list-plus', onClick: () => addToQueue(track) },
         ]);
+      } else if (track.url === Player.queue[Player.index]?.url) {
+        togglePlay();
       } else {
-        loadQueue(sourceList, idx, false);
+        loadQueue(sourceList, idx);
       }
     }
 
     function loadTrack(index) {
       if (index < 0 || index >= Player.queue.length) return;
       const track = Player.queue[index];
+      if (Player.upcoming) Player.upcoming = Player.upcoming.filter(t => t !== track);
 
-      // Atualiza UI de mini-player
       $('miniTitle').textContent  = track.title;
       $('miniArtist').textContent = track.artist;
-      $('miniCounter').textContent = ` · ${index + 1}/${Player.queue.length}`;
+      updateCounter();
       const cover = track.artwork || './Assets/Home/favicon.ico';
       $('miniCover').src = cover;
       cueMiniPlayer();
 
-      // Atualiza Now Playing
       $('npTitle').textContent  = track.title;
       $('npArtist').textContent = track.artist;
       $('npArt').src = cover;
       $('npBg').style.backgroundImage = `url('${cover.replace(/'/g, "\\'")}')`;
 
-      // Media Session
       if ('mediaSession' in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: track.title,
@@ -2881,16 +2851,12 @@
       renderQueue();
       updateArtistCardCurrent();
 
-      // Hot path: faixa já está pré-carregada no elemento "preloadEl".
-      // SWAP real: pausa o atual e troca as referências. O elemento que
-      // já tem o áudio em buffer vira o ativo, sem nenhum download novo.
       if (index === Player.preloadIndex && Player.preloadEl.readyState >= 3) {
         const oldActive = Player.audio;
         oldActive.pause();
         oldActive.removeAttribute('src');
         oldActive.load();
 
-        // O preloadEl já tem o áudio carregado, vira o ativo
         Player.audio = Player.preloadEl;
         Player.preloadEl = oldActive;
         Player.preloadIndex = -1;
@@ -2934,17 +2900,13 @@
       if (Player.repeat === 2) return Player.index;
 
       if (Player.shuffle) {
-        if (Player.shuffleOrder.length !== Player.queue.length) buildShuffleOrder(Player.index);
-        const at = Player.shuffleOrder.indexOf(Player.index);
-        if (at + 1 < Player.shuffleOrder.length) return Player.shuffleOrder[at + 1];
-        if (Player.repeat === 1) {
-          buildShuffleOrder(-1);
+        if (!getUpcoming().length && Player.repeat === 1) {
+          const round = shuffleArr(Player.queue);
           // A rodada nova nao comeca pela faixa que acabou de tocar.
-          const o = Player.shuffleOrder;
-          if (o.length > 1 && o[0] === Player.index) { [o[0], o[1]] = [o[1], o[0]]; }
-          return o[0];
+          if (round[0] === Player.queue[Player.index]) round.push(round.shift());
+          Player.upcoming = round;
         }
-        return -1;
+        return Player.queue.indexOf(Player.upcoming[0]);
       }
 
       if (Player.index < Player.queue.length - 1) return Player.index + 1;
@@ -2952,29 +2914,28 @@
       return -1;
     }
 
+    function playAt(index) {
+      if (index !== Player.index) Player.history.push(Player.queue[Player.index]);
+      Player.index = index;
+      loadTrack(index);
+    }
+
     function nextTrack() {
       if (!Player.queue.length) return;
-      if (Player.index !== -1) Player.history.push(Player.index);
 
-      // Se já temos uma próxima pré-carregada (e realçada), usamos ela.
-      // Caso contrário (ex: trocas muito rápidas), sorteamos uma nova.
       const next = (Player.preloadIndex !== -1) ? Player.preloadIndex : getNextIndex();
 
       if (next === -1) { Player.audio.pause(); return; }
-      Player.index = next;
-      loadTrack(next);
+      playAt(next);
     }
 
     function prevTrack() {
       if (!Player.queue.length) return;
       if (Player.audio.currentTime > 3) { Player.audio.currentTime = 0; return; }
-      if (Player.history.length) {
-        Player.index = Player.history.pop();
-      } else if (Player.index > 0) {
-        Player.index--;
-      } else {
-        return;
-      }
+      const previous = Player.history.pop() ?? Player.queue[Player.index - 1];
+      if (!previous) return;
+      placeInRound([Player.queue[Player.index]], 'next');
+      Player.index = Player.queue.indexOf(previous);
       Player.preloadIndex = -1;
       loadTrack(Player.index);
     }
@@ -3045,7 +3006,6 @@
           Player.audio.load();
           Player.audio.play().catch(() => {});
         } else if (cur) {
-          // Fallback também falhou, avisa o usuário e pula
           toast('Falha ao reproduzir esta faixa');
           Player.isLoading = false;
           updatePlayUI();
@@ -3147,7 +3107,6 @@
     ];
 
     function startVisualizer() {
-      // Se já há um tick rodando, não inicia outro
       if (Player.visTickActive) return;
       Player.visRunning = true;
       Player.visTickActive = true;
@@ -3216,13 +3175,11 @@
       document.addEventListener('mouseup',  onUp);
       document.addEventListener('touchend', onUp);
 
-      // Hover-preview reset ao sair (o preview no hover já é coberto pelo `onMove` global)
       barEl.addEventListener('mouseleave', () => {
         if (dragging) return;
         if (onPreview) onPreview(getValueFn ? getValueFn() : 0, null, true);
       });
 
-      // Keyboard
       barEl.addEventListener('keydown', (e) => {
         const cur = getValueFn ? getValueFn() : 0;
         const step = 0.05;
@@ -3252,7 +3209,6 @@
           const t = pct * dur;
           tip.textContent = formatTime(t);
           tip.style.left = `${pct * 100}%`;
-          // Atualiza fill durante scrub
           if (bar.classList.contains('is-scrubbing')) {
             $('progressFill').style.width = (pct * 100) + '%';
             $('progressThumb').style.left = (pct * 100) + '%';
@@ -3358,7 +3314,6 @@
       document.body.style.overflow = 'hidden';
       trapFocus(overlay);
       renderQueue();
-      // Scrolla pra atual
       requestAnimationFrame(() => {
         const cur = $('npQueueList').querySelector('.is-current');
         cur?.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -3421,7 +3376,6 @@
       const cur = Player.queue[Player.index];
       const sections = [];
 
-      // TOCANDO AGORA no topo
       if (cur) {
         sections.push(`
           <div class="np-queue-section">
@@ -3433,7 +3387,6 @@
         `);
       }
 
-      // FILA COMPLETA
       sections.push(`
         <div class="np-queue-section">
           <span class="np-queue-section-title">
@@ -3443,10 +3396,8 @@
       `);
 
       sections.push(Player.queue.map((t, i) => {
-        // Pula a música que já está no destaque "TOCANDO AGORA" para não repetir
         if (i === Player.index) return '';
-        // Histórico real: músicas que estão no array Player.history
-        const isHistory = Player.history.includes(i);
+        const isHistory = Player.history.includes(t);
         return queueItemHTML(t, i, { current: false, history: isHistory });
       }).join(''));
 
@@ -3465,10 +3416,9 @@
         item.addEventListener('click', (e) => {
           if (e.target.closest('.np-q-actions')) return;
           if (itemIdx === Player.index) togglePlay();
-          else { Player.index = itemIdx; Player.preloadIndex = -1; loadTrack(itemIdx); }
+          else playAt(itemIdx);
         });
 
-        // Menu contextual
         const menuBtn = item.querySelector('[data-action="menu"]');
         menuBtn?.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -3478,7 +3428,7 @@
           if (!track) return;
 
           const items = [];
-          if (!isCur) items.push({ label: 'Tocar agora', icon: 'i-play', onClick: () => { Player.index = itemIdx; Player.preloadIndex = -1; loadTrack(itemIdx); } });
+          if (!isCur) items.push({ label: 'Tocar agora', icon: 'i-play', onClick: () => playAt(itemIdx) });
           if (!isCur && !isHistory) items.push({ label: 'Tocar em seguida', icon: 'i-corner-up-right', onClick: () => moveToNext(itemIdx) });
           if (!isCur) items.push({ label: 'Adicionar ao fim da fila', icon: 'i-list-plus', onClick: () => moveToEnd(itemIdx) });
           if (items.length) items.push({ divider: true });
@@ -3518,88 +3468,47 @@
       });
     }
 
-    /** Move item da fila pra logo após a faixa atual. */
     function moveToNext(idx) {
       if (idx === Player.index) return;
-      const [moved] = Player.queue.splice(idx, 1);
+      const moved = Player.queue[idx];
       const insertAt = idx < Player.index ? Player.index : Player.index + 1;
-      Player.queue.splice(insertAt, 0, moved);
-      if (idx < Player.index) Player.index--;
-      Player.preloadIndex = -1;
-      renderQueue();
-      syncTrackUI();
+      setQueue(Player.queue.toSpliced(idx, 1).toSpliced(insertAt, 0, moved));
+      placeInRound([moved], 'next');
       toast(`"${moved.title}" tocará em seguida`);
     }
 
-    /** Move item da fila pro final. */
     function moveToEnd(idx) {
-      if (idx === Player.queue.length - 1) return;
-      const [moved] = Player.queue.splice(idx, 1);
-      Player.queue.push(moved);
-      if (idx < Player.index) Player.index--;
-      else if (idx === Player.index) Player.index = Player.queue.length - 1;
-      Player.preloadIndex = -1;
-      renderQueue();
-      syncTrackUI();
+      const moved = Player.queue[idx];
+      setQueue([...Player.queue.toSpliced(idx, 1), moved]);
+      placeInRound([moved], 'end');
       toast(`"${moved.title}" movida para o fim`);
     }
 
-    /** Remapeia um índice quando o item em `from` foi movido para `to`. */
-    function remapAfterMove(idx, from, to) {
-      if (idx === from) return to;
-      if (from < idx && to >= idx) return idx - 1;
-      if (from > idx && to <= idx) return idx + 1;
-      return idx;
-    }
-
     function reorderQueue(from, to) {
-      const [moved] = Player.queue.splice(from, 1);
-      Player.queue.splice(to, 0, moved);
-      Player.index = remapAfterMove(Player.index, from, to);
-      Player.history = Player.history.map(i => remapAfterMove(i, from, to));
-      Player.preloadIndex = -1;
-      renderQueue();
-      syncTrackUI();
-      $('miniCounter').textContent = ` · ${Player.index + 1}/${Player.queue.length}`;
-    }
-
-    /** Remapeia índice depois que o item em `removed` foi excluído. */
-    function remapAfterRemove(idx, removed) {
-      if (idx === removed) return -1;
-      if (idx > removed) return idx - 1;
-      return idx;
+      setQueue(Player.queue.toSpliced(from, 1).toSpliced(to, 0, Player.queue[from]));
     }
 
     function removeFromQueue(idx) {
-      if (idx === Player.index) {
-        if (Player.queue.length === 1) {
-          Player.audio.pause();
-          Player.queue = [];
-          Player.index = -1;
-          Player.history = [];
-          $('player').classList.add('hidden');
-          document.body.classList.add('player-hidden');
-          closeNowPlaying();
-          return;
-        }
-        Player.queue.splice(idx, 1);
-        if (Player.index >= Player.queue.length) Player.index = 0;
-        // history pode conter o índice removido, limpa
-        Player.history = Player.history
-          .map(i => remapAfterRemove(i, idx))
-          .filter(i => i !== -1);
-        Player.preloadIndex = -1;
-        loadTrack(Player.index);
-      } else {
-        Player.queue.splice(idx, 1);
-        if (idx < Player.index) Player.index--;
-        Player.history = Player.history
-          .map(i => remapAfterRemove(i, idx))
-          .filter(i => i !== -1);
-        Player.preloadIndex = -1;
-        renderQueue();
-        $('miniCounter').textContent = ` · ${Player.index + 1}/${Player.queue.length}`;
+      if (Player.queue.length === 1) {
+        Player.audio.pause();
+        Player.queue = [];
+        Player.index = -1;
+        Player.history = [];
+        Player.upcoming = null;
+        $('player').classList.add('hidden');
+        document.body.classList.add('player-hidden');
+        closeNowPlaying();
+        return;
       }
+
+      const wasCurrent = idx === Player.index;
+      const following = Player.shuffle ? getUpcoming()[0] : Player.queue[idx + 1];
+      setQueue(Player.queue.toSpliced(idx, 1));
+      if (!wasCurrent) return;
+
+      if (!following) Player.upcoming = null;
+      Player.index = Math.max(0, Player.queue.indexOf(following));
+      loadTrack(Player.index);
     }
 
     /* ============================================================
@@ -3613,7 +3522,7 @@
       $('btnShuffle').addEventListener('click', () => {
         Player.shuffle = !Player.shuffle;
         Player.preloadIndex = -1;
-        Player.shuffleOrder = [];
+        Player.upcoming = null;
         $('btnShuffle').classList.toggle('is-active', Player.shuffle);
         Prefs.save({ shuffle: Player.shuffle });
         toast(Player.shuffle ? 'Aleatório ativado' : 'Aleatório desativado');
@@ -3622,6 +3531,8 @@
       $('btnRepeat').addEventListener('click', () => {
         Player.repeat = (Player.repeat + 1) % 3;
         Player.preloadIndex = -1;
+        // Rodada seguinte já sorteada mas não iniciada: só vale com "repetir tudo".
+        if (Player.upcoming?.length === Player.queue.length) Player.upcoming = [];
         const btn = $('btnRepeat');
         const icon = $('btnRepeatIcon').firstElementChild;
         btn.classList.toggle('is-active', Player.repeat !== 0);
@@ -3641,7 +3552,6 @@
       $('npMini').addEventListener('click', toggleNowPlaying);
       $('npClose').addEventListener('click', closeNowPlaying);
 
-      // Search
       const searchHandler = debounce(() => {
         State.searchQuery = $('searchInput').value.trim();
         applyView();
@@ -3651,25 +3561,22 @@
         if (e.key === 'Escape') { $('searchInput').value = ''; State.searchQuery = ''; applyView(); }
       });
 
-      // Sort
       $('sortSelect').addEventListener('change', () => {
         State.currentSort = $('sortSelect').value;
         Prefs.save({ sort: State.currentSort });
-        if (State.view === 'home') renderHome();
+        if (isHome()) renderHome();
       });
 
-      // Chips
       $('categoryChips').addEventListener('click', (e) => {
         const chip = e.target.closest('.chip');
         if (!chip) return;
         State.currentCategory = chip.dataset.cat;
         Prefs.save({ category: State.currentCategory });
         $$('.chip', $('categoryChips')).forEach(c => c.classList.toggle('active', c === chip));
-        if (State.view !== 'home') goHome();
-        else renderHome();
+        if (isHome()) renderHome();
+        else goHome();
       });
 
-      // Menu mobile
       $('menuToggle').addEventListener('click', () => {
         const open = $('navLinks').classList.toggle('open');
         $('menuToggle').setAttribute('aria-expanded', open);
@@ -3678,7 +3585,6 @@
         if (!e.target.closest('.nav')) $('navLinks').classList.remove('open');
       });
 
-      // Atalhos
       document.addEventListener('keydown', (e) => {
         const tag = (e.target.tagName || '').toLowerCase();
         const inEditable = tag === 'input' || tag === 'textarea' || tag === 'select';
@@ -3731,7 +3637,6 @@
         }
       });
 
-      // Media Session
       if ('mediaSession' in navigator) {
         navigator.mediaSession.setActionHandler('play',  togglePlay);
         navigator.mediaSession.setActionHandler('pause', togglePlay);
@@ -3747,23 +3652,13 @@
           Player.visRunning = false;
         } else if (Player.audioCtx) {
           Player.visRunning = true;
-          Player.visTickActive = false;     // força startVisualizer a iniciar um tick novo
+          Player.visTickActive = false;
           startVisualizer();
           if (Player.audioCtx.state === 'suspended') Player.audioCtx.resume();
         }
       });
 
-      // Browser back
-      window.addEventListener('popstate', (e) => {
-        const m = location.hash.match(/#artist=([^&]+)/);
-        if (m) {
-          try { renderArtistDetail(decodeURIComponent(m[1])); } catch { renderHome(); }
-        } else {
-          State.view = 'home';
-          State.currentArtistKey = null;
-          renderHome();
-        }
-      });
+      window.addEventListener('popstate', () => { if (State.artists.length) openFromUrl(); });
     }
 
     /* ============================================================
@@ -3791,11 +3686,9 @@
       activeMenuAnchor = null;
     }
 
-    /** Abre o menu posicionado relativo ao botão âncora. items: [{label, icon, onClick, disabled, danger}, ...] */
     function openContextMenu(anchor, items) {
       const menu = $('contextMenu');
 
-      // Toggle se mesmo âncora
       if (activeMenuAnchor === anchor && menu.classList.contains('is-open')) {
         closeContextMenu();
         return;
@@ -3811,13 +3704,11 @@
           </button>`;
       }).join('');
 
-      // Posiciona após renderização
       menu.classList.add('is-open');
       menu.setAttribute('aria-hidden', 'false');
       anchor.classList.add('is-open');
       activeMenuAnchor = anchor;
 
-      // Posicionamento inteligente: prefere abaixo, fallback acima
       const a = anchor.getBoundingClientRect();
       const m = menu.getBoundingClientRect();
       const margin = 6;
@@ -3832,7 +3723,6 @@
       menu.style.top = top + 'px';
       menu.style.left = left + 'px';
 
-      // Bind item clicks
       menu.querySelectorAll('.ctx-item').forEach(btn => {
         btn.addEventListener('click', () => {
           const it = items[Number(btn.dataset.i)];
@@ -3842,7 +3732,6 @@
       });
     }
 
-    // Fecha ao clicar fora ou pressionar Esc / scroll / resize
     document.addEventListener('mousedown', (e) => {
       const menu = $('contextMenu');
       if (!menu.classList.contains('is-open')) return;

@@ -22,7 +22,7 @@
     rel="stylesheet" />
   <style>
     /* ============================================================
-         DESIGN TOKENS: Dreamer Collection
+         DESIGN TOKENS
          ============================================================ */
     :root {
       --bg-0: #07070d;
@@ -84,7 +84,6 @@
       line-height: 1.5;
     }
 
-    /* SVG Icon System (mantido do original) */
     .icon {
       display: inline-block;
       width: 1em;
@@ -401,7 +400,6 @@
       gap: 14px;
     }
 
-    /* Categoria: chips (Favoritos/Todos/Recentes) */
     .chips {
       display: flex;
       gap: 8px;
@@ -432,7 +430,6 @@
       border-color: var(--text-1);
     }
 
-    /* Linha de inputs/selects */
     .input-row {
       display: flex;
       gap: 10px;
@@ -503,7 +500,6 @@
       color: var(--text-1);
     }
 
-    /* Stats: linha discreta com 4 colunas */
     .stats {
       display: flex;
       gap: 32px;
@@ -656,7 +652,6 @@
       white-space: nowrap;
     }
 
-    /* Skeleton shimmer enquanto detalhes não chegaram */
     .skeleton {
       position: relative;
       overflow: hidden;
@@ -744,7 +739,7 @@
     }
 
     /* ============================================================
-         PAGINAÇÃO: limpa, sem gradiente
+         PAGINAÇÃO
          ============================================================ */
     .pagination {
       grid-column: 1 / -1;
@@ -1168,9 +1163,9 @@
     }
 
     .trailer-close {
-      position: absolute;
-      top: -44px;
-      right: 0;
+      position: fixed;
+      top: 16px;
+      right: 16px;
       width: 32px;
       height: 32px;
       border: 1px solid var(--border-default);
@@ -1229,10 +1224,10 @@
 
       .stats {
         width: 100%;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
         gap: 12px;
         padding: 14px 16px;
-        overflow-x: auto;
       }
 
       .stat-value {
@@ -1306,6 +1301,7 @@
       }
 
       .trailer-close {
+        position: absolute;
         top: 8px;
         right: 8px;
       }
@@ -1314,7 +1310,6 @@
       .cinema-hint { display: none !important; }
     }
 
-    /* Acessibilidade */
     @media (prefers-reduced-motion: reduce) {
 
       *,
@@ -1363,9 +1358,6 @@
 </head>
 
 <body>
-  <!-- ============================================================
-         SVG ICON SYSTEM (preservado do original)
-         ============================================================ -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
     <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
       stroke-linejoin="round">
@@ -1496,10 +1488,8 @@
     </symbol>
   </svg>
 
-  <!-- Starfield -->
   <div class="starfield" id="starfield"></div>
 
-  <!-- Navegação -->
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand">
@@ -1522,9 +1512,7 @@
     </div>
   </nav>
 
-  <!-- Container -->
   <main class="container">
-    <!-- Hero -->
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="hero-overlay"></div>
@@ -1548,7 +1536,7 @@
 
           <div class="input-row">
             <div class="field">
-              <input type="text" id="searchInput" placeholder="Título, desenvolvedora, gênero…" oninput="searchGames()"
+              <input type="text" id="searchInput" placeholder="Título, desenvolvedora, gênero…" oninput="filterGames()"
                 aria-label="Buscar jogos" />
             </div>
             <div class="field">
@@ -1594,25 +1582,19 @@
       </div>
     </section>
 
-    <!-- Section heading -->
     <div class="section-head">
       <h2 class="section-title">Coleção</h2>
       <span class="section-meta" id="resultMeta">—</span>
     </div>
 
-    <!-- Loading inicial -->
     <div class="loading" id="loading">
       <div class="loading-spinner"></div>
       <p>Carregando jogos…</p>
     </div>
 
-    <!-- Grid -->
     <div class="grid" id="gamesGrid"></div>
   </main>
 
-  <!-- ============================================================
-         MODAL: detalhes do jogo
-         ============================================================ -->
   <div class="modal" id="gameModal" onclick="modalClickOutside(event)">
     <div class="modal-content" id="modalContent">
       <div class="modal-backdrop" id="modalBackdrop"></div>
@@ -1638,9 +1620,6 @@
     </div>
   </div>
 
-  <!-- ============================================================
-         MODAL: trailer (secundário)
-         ============================================================ -->
   <div class="trailer-modal" id="trailerModal" onclick="trailerClickOutside(event)">
     <div class="trailer-content">
       <button class="trailer-close" onclick="closeTrailerModal()" aria-label="Fechar trailer">
@@ -1673,6 +1652,10 @@
       }[c]));
     }
 
+    function foldText(s) {
+      return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
     /* Endereco dentro de url(): apostrofo e barra invertida do proprio caminho
        precisam de escape, senao a regra inteira e descartada e a capa some.
        Em atributo style o retorno ainda passa por escapeHtml. */
@@ -1686,21 +1669,9 @@
       return Math.round((n / 10) * 10) / 10;
     }
 
-    // ============================================================
-    // IGDB COVER: alta resolução com fallback automático
-    //
-    // O IGDB fornece capas em t_cover_big (264x374px), que fica
-    // abaixo do ideal em telas Retina. Aqui trocamos por
-    // t_cover_big_2x (528x748px) para dobrar a nitidez.
-    //
-    // Se a URL 2x falhar (404 ou erro de rede), o onerror do
-    // elemento dispara upgradeCoverFallback(), que restaura
-    // silenciosamente a URL original sem quebrar nada.
-    //
-    // Para desativar o upgrade e usar sempre t_cover_big,
-    // basta setar IGDB_COVER_UPGRADE = false abaixo.
-    // ============================================================
-    const IGDB_COVER_UPGRADE = true; // ← altere para false para desativar
+    // t_cover_big (264x374) perde nitidez em telas de alta densidade. Se a 2x
+    // falhar, upgradeCoverFallback() restaura a original.
+    const IGDB_COVER_UPGRADE = true;
 
     function upgradeCoverUrl(url) {
       if (!IGDB_COVER_UPGRADE) return url;
@@ -1709,7 +1680,6 @@
     }
 
     function upgradeCoverFallback(el, originalUrl) {
-      // Chamado via onerror quando a URL 2x não carrega
       el.onerror = null; // evita loop infinito
       if (el.tagName === "IMG") {
         el.src = originalUrl;
@@ -1718,20 +1688,8 @@
       }
     }
 
-    // ============================================================
-    // IGDB BACKGROUND: resolução original para monitores wide
-    //
-    // O JSON armazena backgrounds em t_1080p (1920x1080px).
-    // Em monitores ultrawide ou com DPI alto, essa resolução
-    // pode ficar aquém. Trocamos por t_original, que entrega
-    // a imagem na resolução nativa sem nenhum resize pelo IGDB.
-    // O CSS background-size:cover se encarrega de escalar
-    // corretamente para qualquer tamanho de tela, para cima
-    // ou para baixo.
-    //
-    // Para reverter, setar IGDB_BG_UPGRADE = false abaixo.
-    // ============================================================
-    const IGDB_BG_UPGRADE = true; // ← altere para false para desativar
+    // t_1080p perde nitidez em monitores ultrawide ou de alta densidade.
+    const IGDB_BG_UPGRADE = true;
 
     function upgradeBackgroundUrl(url) {
       if (!IGDB_BG_UPGRADE) return url;
@@ -1772,12 +1730,9 @@
         const data = await res.json();
         allGames = data.games || (Array.isArray(data) ? data : []);
 
-        // O JSON ja traz capa, nome, ano e ficha de cada jogo. Indexando antes
-        // do primeiro desenho, o card nasce completo em vez de nascer cinza e
-        // ser reescrito logo depois.
+        // Indexa antes do primeiro desenho para o card ja nascer completo.
         allGames.forEach((game) => gamesWithDetails.set(game.slug, game));
 
-        // categoria padrão = "all"
         filterByCategory("all");
         populateFilters();
         updateStats();
@@ -1828,7 +1783,6 @@
             </article>`;
       }
 
-      // Skeleton (detalhes ainda não chegaram)
       return `
           <article class="game-card" onclick="openGameModal('${slug}')" data-slug="${slug}"
                    role="button" tabindex="0">
@@ -1863,7 +1817,6 @@
 
       let html = pageGames.map(cardHTML).join("");
 
-      // Paginação só quando não está no modo "all" com lazy load infinito
       if (currentCategory !== "all" && totalPages > 1) {
         html += paginationHTML(page, totalPages, games.length);
       }
@@ -1937,7 +1890,6 @@
       if (btn) btn.classList.add("active");
       else document.querySelector(`.chip[data-cat="${category}"]`)?.classList.add("active");
 
-      // Limpa filtros secundários ao mudar categoria
       document.getElementById("searchInput").value = "";
       document.getElementById("genreFilter").value = "";
       document.getElementById("yearFilter").value = "";
@@ -1955,46 +1907,21 @@
       renderGrid(displayedGames, 1);
     }
 
-    function searchGames() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    function filterGames() {
+      const genre = document.getElementById("genreFilter").value;
+      const year = document.getElementById("yearFilter").value;
+      const rating = document.getElementById("ratingFilter").value;
+      const q = foldText(document.getElementById("searchInput").value.trim());
 
-      if (q === "") {
-        displayedGames = allGames;
-        currentCategory = "all";
-        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-        document.querySelector('.chip[data-cat="all"]')?.classList.add("active");
-        renderGrid(displayedGames, 1);
+      if (!q && !genre && !year && !rating) {
+        if (currentCategory === "filtered") filterByCategory("all");
         return;
       }
 
       const filtered = allGames.filter((game) => {
         const d = gamesWithDetails.get(game.slug) || game;
-        return (
-          (d.title || "").toLowerCase().includes(q) ||
-          (d.developer || "").toLowerCase().includes(q) ||
-          (d.genre || "").toLowerCase().includes(q)
-        );
-      });
-
-      displayedGames = filtered;
-      currentCategory = "search";
-      renderGrid(filtered, 1);
-    }
-
-    function filterGames() {
-      const genre = document.getElementById("genreFilter").value;
-      const year = document.getElementById("yearFilter").value;
-      const rating = document.getElementById("ratingFilter").value;
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
-
-      const filtered = allGames.filter((game) => {
-        const d = gamesWithDetails.get(game.slug) || game;
-        const matchesQ = q === "" ||
-          (d.title || "").toLowerCase().includes(q) ||
-          (d.developer || "").toLowerCase().includes(q) ||
-          (d.genre || "").toLowerCase().includes(q);
-        const matchesGenre = genre === "" ||
-          ((d.genre || "").toLowerCase().includes(genre.toLowerCase()));
+        const matchesQ = !q || [d.title, d.developer, d.genre].some((t) => foldText(t).includes(q));
+        const matchesGenre = !genre || (d.genre || "").split(",").some((g) => g.trim() === genre);
         const matchesYear = year === "" || d.year === year;
         const matchesRate = rating === "" || normalizeRating(d.rating) >= parseFloat(rating);
         return matchesQ && matchesGenre && matchesYear && matchesRate;
@@ -2002,6 +1929,7 @@
 
       displayedGames = filtered;
       currentCategory = "filtered";
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
       renderGrid(filtered, 1);
     }
 
@@ -2069,7 +1997,6 @@
       const total = allGames.length;
       const meta = document.getElementById("resultMeta");
       meta.textContent = (count === total) ? `${total} jogos` : `${count} de ${total}`;
-      // mantém stat "Exibindo" sincronizado
       document.getElementById("currentGames").textContent = count;
     }
 
@@ -2135,7 +2062,6 @@
       const poster = document.getElementById("modalPoster");
       const detailsBox = document.getElementById("modalDetails");
 
-      // Backdrop full-bleed
       if (details.background && details.background !== "N/A") {
         backdrop.style.backgroundImage = cssUrl(upgradeBackgroundUrl(details.background));
       } else if (details.cover) {
@@ -2213,18 +2139,24 @@
       document.body.style.overflow = "hidden";
       trapFocus(modal);
 
-      // Histórico só no mobile (back fecha modal)
       if (window.innerWidth <= 768) {
         history.pushState({ modalOpen: true }, "", "#game-modal");
       }
     }
 
-    function closeModal() {
+    function closeModal(keepHistory = false) {
       document.getElementById("modalContent")?.classList.remove("cinema-mode");
       const modal = document.getElementById("gameModal");
       modal.classList.remove("open");
       document.body.style.overflow = "";
       releaseFocus(modal);
+      if (!keepHistory) leaveModalEntry();
+    }
+
+    /* No celular a ficha ocupa uma entrada do histórico; fechar pelo botão
+       precisa consumi-la, senão o endereço e o "voltar" ficam uma etapa atrás. */
+    function leaveModalEntry() {
+      if (history.state?.modalOpen) history.back();
     }
 
     function toggleCinema() {
@@ -2251,8 +2183,7 @@
       const sep = embed.includes("?") ? "&" : "?";
       embed += `${sep}autoplay=1&rel=0&modestbranding=1`;
 
-      // fecha o modal de detalhes para não sobrepor
-      closeModal();
+      closeModal(true); // o trailer herda a entrada do histórico da ficha
 
       video.src = embed;
       modal.classList.add("open");
@@ -2260,13 +2191,14 @@
       trapFocus(modal);
     }
 
-    function closeTrailerModal() {
+    function closeTrailerModal(keepHistory = false) {
       const modal = document.getElementById("trailerModal");
       const video = document.getElementById("trailerVideo");
       modal.classList.remove("open");
       video.src = "";
       document.body.style.overflow = "";
       releaseFocus(modal);
+      if (!keepHistory) leaveModalEntry();
     }
 
     function trailerClickOutside(e) {
@@ -2307,10 +2239,9 @@
       }
     });
 
-    // Botão voltar fecha modal (mobile)
     window.addEventListener("popstate", () => {
-      const modal = document.getElementById("gameModal");
-      if (modal.classList.contains("open")) closeModal();
+      if (document.getElementById("gameModal").classList.contains("open")) closeModal(true);
+      if (document.getElementById("trailerModal").classList.contains("open")) closeTrailerModal(true);
     });
 
     /* ============================================================
@@ -2320,7 +2251,6 @@
       teardownInfinite();
       const grid = document.getElementById("gamesGrid");
 
-      // Sentinela invisível no fim do grid
       const sentinel = document.createElement("div");
       sentinel.className = "infinite-loader";
       sentinel.id = "infiniteSentinel";
@@ -2358,7 +2288,6 @@
 
       const tmp = document.createElement("div");
       tmp.innerHTML = pageGames.map(cardHTML).join("");
-      // Inserir antes da sentinela
       while (tmp.firstChild) grid.insertBefore(tmp.firstChild, sentinel);
 
       currentPage = nextPage;

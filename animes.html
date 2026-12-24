@@ -443,7 +443,6 @@
       color: var(--text-1);
     }
 
-    /* Stats */
     .stats {
       display: flex;
       gap: 32px;
@@ -524,7 +523,6 @@
       box-shadow: var(--shadow-2);
     }
 
-    /* Cover (carousel), 16:9 */
     .anime-cover {
       position: relative;
       aspect-ratio: 16 / 9;
@@ -637,7 +635,6 @@
       z-index: 1;
     }
 
-    /* Body */
     .anime-body {
       display: flex;
       flex-direction: column;
@@ -678,7 +675,6 @@
     .anime-rating .icon { width: 13px; height: 13px; fill: var(--gold); }
     .anime-rating .icon.empty { display: none; }
 
-    /* 5★: brilho especial */
     .anime-rating.is-perfect {
       animation: perfect-glow 1.2s infinite alternate;
       color: var(--gold);
@@ -1066,10 +1062,10 @@
 
       .stats {
         width: 100%;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
         gap: 12px;
         padding: 14px 16px;
-        overflow-x: auto;
       }
 
       .stat-value { font-size: 22px; }
@@ -1096,7 +1092,7 @@
         gap: 22px;
       }
 
-      .slide-nav { opacity: 1; } /* sempre visível em touch */
+      .slide-nav { opacity: 1; }
 
       .sheet {
         width: 100vw;
@@ -1112,7 +1108,6 @@
       .tl-item { grid-template-columns: 38px 18px 1fr auto; column-gap: 8px; }
     }
 
-    /* Acessibilidade */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1131,9 +1126,6 @@
 </head>
 
 <body>
-  <!-- ============================================================
-       SVG DEFS: icons + holo gradient para 5★
-       ============================================================ -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
     <defs>
       <linearGradient id="holo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1191,10 +1183,8 @@
     </symbol>
   </svg>
 
-  <!-- Starfield -->
   <div class="starfield" id="starfield"></div>
 
-  <!-- Navegação -->
   <nav class="nav">
     <div class="nav-inner">
       <a href="index.html" class="brand">
@@ -1216,7 +1206,6 @@
   </nav>
 
   <main class="container">
-    <!-- Hero -->
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="hero-overlay"></div>
@@ -1231,7 +1220,6 @@
       <div class="controls">
         <div class="filters">
           <div class="chips" id="categoryChips">
-            <!-- gerados dinamicamente -->
           </div>
 
           <div class="input-row">
@@ -1271,13 +1259,11 @@
       </div>
     </section>
 
-    <!-- Section heading -->
     <div class="section-head">
       <h2 class="section-title">Coleção</h2>
       <span class="section-meta" id="resultMeta">—</span>
     </div>
 
-    <!-- Grid -->
     <div class="grid" id="animesGrid">
       <div class="loading">
         <div class="loading-spinner"></div>
@@ -1305,7 +1291,7 @@
     const SLIDE_INTERVAL = 4000;
 
     let searchDebounceTimer;
-    let visibilityObserver = null; // pausa carrossel off-screen
+    let visibilityObserver = null;
 
     /* ============================================================
        HELPERS
@@ -1318,6 +1304,10 @@
 
     function escapeAttr(s) {
       return escapeHtml(s).replace(/`/g, "&#96;");
+    }
+
+    function foldText(s) {
+      return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     }
 
     function toggleSynopsis(btn) {
@@ -1339,9 +1329,7 @@
         const res = await fetch("./Assets/Animes/animes.json");
         if (!res.ok) throw new Error("Falha ao carregar JSON");
         const data = await res.json();
-        // Compatibilidade: aceita lista direta ou objeto com chave "animes"
         allAnimes = (Array.isArray(data) ? data : (data.animes || [])).map(a => ({ ...a, parts: Array.isArray(a.parts) ? a.parts : [] }));
-        // maior nota primeiro; sem nota no fim; empate em ordem alfabética
         const byTitle = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
         allAnimes.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0) || byTitle.compare(a.title || "", b.title || ""));
 
@@ -1396,7 +1384,7 @@
     function onSearchInput() {
       clearTimeout(searchDebounceTimer);
       searchDebounceTimer = setTimeout(() => {
-        searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
+        searchQuery = foldText(document.getElementById("searchInput").value.trim());
         applyFilters();
       }, 200);
     }
@@ -1417,9 +1405,7 @@
 
       if (searchQuery) {
         list = list.filter(a =>
-          (a.title || "").toLowerCase().includes(searchQuery) ||
-          (a.synopsis || "").toLowerCase().includes(searchQuery) ||
-          a.parts.some(p => (p.title || "").toLowerCase().includes(searchQuery))
+          [a.title, a.synopsis, ...a.parts.map(p => p.title)].some(t => foldText(t).includes(searchQuery))
         );
       }
 
@@ -1460,7 +1446,6 @@
     }
 
     function starsHTML(rating) {
-      // Estrelas: 5 totais (preenchidas até rating, vazias o resto). Sem nota, nada aparece.
       if (!rating) return "";
       return `<span class="anime-rating${rating === 5 ? " is-perfect" : ""}" aria-label="Nota: ${rating} de 5">${Array.from({ length: 5 }).map((_, i) =>
         `<svg class="icon${i < rating ? "" : " empty"}"><use href="#i-star"/></svg>`).join("")}</span>`;
@@ -1521,7 +1506,6 @@
     function renderGrid(list) {
       const grid = document.getElementById("animesGrid");
 
-      // Limpa carrosseis ativos antes de re-renderizar
       teardownAllCarousels();
 
       if (!list.length) {
@@ -1546,7 +1530,6 @@
         }
       });
 
-      // Setup dos carrosseis (lazy load + auto-slide controlado por viewport)
       setupAllCarousels(list);
     }
 
@@ -1554,7 +1537,6 @@
        CARROSSEL: lazy load + auto-slide via IntersectionObserver
        ============================================================ */
     function setupAllCarousels(list) {
-      // Reset visibility observer
       if (visibilityObserver) visibilityObserver.disconnect();
       visibilityObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -1574,7 +1556,6 @@
         const card = document.querySelector(`.anime-card[data-id="${CSS.escape(id)}"]`);
         if (!card) return;
 
-        // Estado inicial
         carouselState.set(id, {
           index: 0,
           intervalId: null,
@@ -1582,17 +1563,13 @@
           anime
         });
 
-        // Render dots iniciais (mesmo antes do lazy load, quantidade já é conhecida)
         renderDots(id);
 
-        // Touch swipe
         attachSwipe(card, id);
 
-        // Pausa em hover
         card.addEventListener("mouseenter", () => stopAutoSlide(id));
         card.addEventListener("mouseleave", () => startAutoSlide(id));
 
-        // Observar visibilidade
         visibilityObserver.observe(card);
       });
     }
@@ -1649,7 +1626,7 @@
       if (!state) return;
       const total = state.anime.images?.length || 0;
       if (total <= 1) return;
-      if (state.intervalId) return; // já rodando
+      if (state.intervalId) return;
 
       state.intervalId = setInterval(() => {
         ensureLazyLoaded(id);
@@ -1724,7 +1701,6 @@
       cover.addEventListener("touchend", () => {
         if (!active) return;
         active = false;
-        // só horizontal e suficientemente longo
         if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
           if (dx < 0) nextSlide(id);
           else prevSlide(id);
@@ -1747,7 +1723,6 @@
       document.getElementById("totalCount").textContent = allAnimes.length;
       document.getElementById("seasonCount").textContent = seasons;
       document.getElementById("extraCount").textContent = extras;
-      // média só das famílias que já têm nota
       document.getElementById("avgRating").textContent = n > 0 ? (sum / n).toFixed(1) : "–";
     }
 
@@ -1814,7 +1789,6 @@
       document.getElementById("sheet").close();
     }
 
-    // clique fora do painel fecha
     document.getElementById("sheet").addEventListener("click", e => {
       if (e.target === e.currentTarget) closeFamily();
     });
@@ -1894,7 +1868,6 @@
       resizeTimer = setTimeout(createStarfield, 200);
     });
 
-    // Pausa todos os carrosseis quando aba fica em background
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         carouselState.forEach((_, id) => stopAutoSlide(id));
