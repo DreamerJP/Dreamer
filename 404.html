@@ -2,291 +2,145 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>404 · Dreamer</title>
-  <meta name="robots" content="noindex" />
-  <!-- Caminhos absolutos a partir da raiz do site: o GitHub entrega esta pagina
-       no endereco errado que o visitante digitou, entao caminho relativo quebra. -->
-  <link rel="icon" type="image/x-icon" href="/Dreamer/Assets/Home/favicon.ico" />
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <!-- Caminhos a partir da raiz do site: o GitHub entrega esta página no endereço errado que o visitante digitou, e caminho relativo quebraria. -->
+  <link rel="icon" href="/Dreamer/Assets/Home/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@300;400;500&display=swap"
-    rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300&family=Inter:wght@400;500&display=swap">
   <style>
-    :root {
-      --bg: #08070c;
-      --ink: #edeae3;
-      --ink-dim: #a8a59c;
-      --ink-faint: #65635c;
-      --accent: oklch(0.82 0.13 195);
-      --serif: "Fraunces", "Times New Roman", serif;
-      --sans: "Space Grotesk", system-ui, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, monospace;
+    :root { --margem: clamp(20px, 3vw, 48px); --claro: #f3efe8; }
+    * { margin: 0; box-sizing: border-box; }
+    html { background: #000; color: var(--claro); font: 400 17px/1.5 Inter, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    body { position: relative; min-height: 100svh; background: url('/Dreamer/Assets/Home/background.jpg') center / cover; display: flex; flex-direction: column; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    header, main { position: relative; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px var(--margem); font-size: 15px; }
+    header > a { white-space: nowrap; }
+    nav { display: flex; gap: clamp(14px, 2vw, 32px); }
+    nav a { color: #f3efe8c4; transition: color .2s; }
+    nav a:hover { color: #fff; }
+
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 24px 9vh; text-align: center; }
+    h1 { display: flex; align-items: center; gap: .1em; font: 300 clamp(150px, min(31vw, 52vh), 460px)/1 Fraunces, serif; }
+    h1 span { color: transparent; background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #fff 0, #ece6dd .45em, #8d867f .95em, #45413e 1.6em); -webkit-background-clip: text; background-clip: text; }
+    /* Sem a placa de vídeo, o planeta é este círculo. */
+    h1 i { width: .7em; height: .7em; border-radius: 50%; background: #000; box-shadow: .012em -.012em .02em .004em #fff, .03em -.03em .14em #9dbdff88; }
+    .viva h1 i { background: none; box-shadow: none; }
+    p { max-width: 25em; margin: 1.2vh 0 28px; text-shadow: 0 0 14px #000; }
+    .botao { padding: 13px 24px; border-radius: 99px; background: var(--claro); color: #0b0a09; font-weight: 500; transition: background .2s; }
+    .botao:hover { background: #fff; }
+
+    @media (max-width: 767px) {
+      header { flex-wrap: wrap; gap: 8px; padding: 14px 20px; font-size: min(13.5px, 3.75vw); }
+      nav { width: 100%; justify-content: space-between; gap: 0; }
+      nav a { padding: 6px 0; }
+      h1 { font-size: min(39vw, 46vh); }
+      p { margin-top: 5vh; }
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      cursor:
-        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><path d="M2 2l20 10-8 2-2 8z" fill="%23e0e0e0" stroke="%23666666"/><path d="M2 2l18 9-7 1.8-1.8 7z" fill="%23ffffff" stroke="%23999999" stroke-width="0.5"/></svg>'),
-        auto;
-    }
-
-    @media (max-width: 768px),
-    (hover: none) {
-      body {
-        cursor: auto;
-      }
-    }
-
-    /* ─── grain ─────────────────────── */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 200;
-      opacity: 0.04;
-      mix-blend-mode: overlay;
-      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/></filter><rect width="200" height="200" filter="url(%23n)"/></svg>');
-    }
-
-    .bg-image {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: url('/Dreamer/Assets/Home/background.jpg') center center / cover no-repeat;
-      pointer-events: none;
-    }
-
-    .vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 20% 30%, oklch(0.82 0.13 195 / 0.06) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 70%, oklch(0.74 0.17 28 / 0.04) 0%, transparent 50%),
-        radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.7) 100%);
-    }
-
-    /* ─── nav ──────────────────────── */
-    .nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 24px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      mix-blend-mode: difference;
-    }
-
-    .nav-mark {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink);
-    }
-
-    .nav-mark::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      box-shadow: 0 0 12px var(--accent);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-
-      0%,
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      50% {
-        opacity: 0.4;
-        transform: scale(0.8);
-      }
-    }
-
-    /* ─── conteudo ─────────────────── */
-    main {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 120px 24px 80px;
-    }
-
-    .tag {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 28px;
-    }
-
-    .code {
-      font-family: var(--serif);
-      font-weight: 300;
-      font-size: clamp(5rem, 20vw, 15rem);
-      line-height: 0.85;
-      letter-spacing: -0.05em;
-      color: var(--ink);
-    }
-
-    .code em {
-      font-style: italic;
-      font-weight: 400;
-      color: var(--accent);
-    }
-
-    .message {
-      margin-top: 32px;
-      max-width: 46ch;
-      font-size: 15px;
-      font-weight: 300;
-      color: var(--ink-dim);
-    }
-
-    .back {
-      margin-top: 44px;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px 32px;
-      background: var(--ink);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--bg);
-      text-decoration: none;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      transition: gap 0.3s ease, background 0.3s ease, color 0.3s ease, transform 0.3s ease;
-    }
-
-    .back:hover {
-      gap: 22px;
-      background: var(--accent);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    .back:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-    }
-
-    .rooms {
-      margin-top: 56px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px 24px;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .rooms a {
-      color: var(--ink-faint);
-      text-decoration: none;
-      transition: color 0.25s ease;
-    }
-
-    .rooms a:hover,
-    .rooms a:focus-visible {
-      color: var(--ink);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      *,
-      *::before,
-      *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .nav {
-        padding: 18px 20px;
-      }
-
-      .nav-meta {
-        display: none;
-      }
-    }
+    @media (max-height: 500px) and (orientation: landscape) { header { flex-wrap: nowrap; padding: 14px var(--margem); } nav { width: auto; gap: 16px; } main { padding-bottom: 12px; } h1 { font-size: 38vh; } p { margin: 0 0 12px; font-size: 15px; } .botao { padding: 9px 20px; } }
   </style>
 </head>
 
 <body>
-  <div class="bg-image" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
+  <canvas aria-hidden="true"></canvas>
 
-  <nav class="nav">
-    <div class="nav-mark">DREAMER / JP</div>
-    <div class="nav-meta"><span>Sinal perdido</span></div>
-  </nav>
-
-  <main>
-    <div class="tag">[ Fora do mapa ]</div>
-
-    <h1 class="code">4<em>0</em>4</h1>
-
-    <p class="message">
-      Esta página não existe, ou existia e a névoa levou. Volte para o começo e
-      escolha outro caminho.
-    </p>
-
-    <a class="back" href="/Dreamer/">
-      <span>Voltar ao início</span>
-    </a>
-
-    <nav class="rooms" aria-label="Seções do arquivo">
+  <header>
+    <a href="/Dreamer/">Dreamer / JP</a>
+    <nav aria-label="Páginas">
       <a href="/Dreamer/animes.html">Animes</a>
       <a href="/Dreamer/filmes.html">Filmes</a>
       <a href="/Dreamer/jogos.html">Jogos</a>
       <a href="/Dreamer/musicas.html">Músicas</a>
       <a href="/Dreamer/imagens.html">Imagens</a>
       <a href="/Dreamer/videos.html">Vídeos</a>
-      <a href="/Dreamer/dreamer.html">Dreamer</a>
     </nav>
+  </header>
+
+  <main>
+    <h1 role="img" aria-label="404"><span>4</span><i></i><span>4</span></h1>
+    <p>Não há nada nesta órbita. O endereço pode ter mudado ou nunca ter existido.</p>
+    <a class="botao" href="/Dreamer/">Voltar ao início</a>
   </main>
+
+  <script type="module">
+    const tela = document.querySelector('canvas'), zero = document.querySelector('h1 i'), quatros = [...document.querySelectorAll('h1 span')], parado = matchMedia('(prefers-reduced-motion: reduce)');
+    const gl = tela.getContext('webgl2', { antialias: false });
+
+    // planeta: centro e raio em pontos da tela, com y para cima. sol: para que lado do disco a luz aparece.
+    const DESENHO = `#version 300 es
+    precision highp float;
+    uniform vec2 sol; uniform vec3 planeta; uniform float tempo, acende; out vec4 cor;
+    float h1(vec2 p){ vec3 q = fract(vec3(p.xyx)*.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
+    float ruido(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); vec2 a = i.xy + i.z*vec2(37., 17.), b = a + vec2(37., 17.);
+      #define Q(o) mix(mix(h1(o), h1(o + vec2(1, 0)), f.x), mix(h1(o + vec2(0, 1)), h1(o + 1.), f.x), f.y)
+      return mix(Q(a), Q(b), f.z); }
+    float nuvem(vec3 p){ float s = 0., k = .5; for (int i = 0; i < 5; i++) { s += k*ruido(p); p = p*2.03 + 7.1; k *= .5; } return s; }
+    void main(){
+      vec2 f = gl_FragCoord.xy, q = (f - planeta.xy)/planeta.z; float d = length(q), px = 1./planeta.z; vec2 n = q/max(d, 1e-4);
+      float lado = .5 + .5*dot(n, sol), fora = smoothstep(1. - px, 1. + px, d);
+
+      // Coroa: fios de luz que saem do disco, mais longos do lado do sol.
+      float a = max(d - 1., 0.), fios = nuvem(vec3(n*3.1, d*.55 - tempo*.035)), finos = ruido(vec3(n*15., d*.9 - tempo*.05)), raio = exp(-a*mix(5.2, 1.55, lado*lado))*(.35 + 1.5*fios*fios + .22*finos);
+      vec3 luz = vec3(.60, .74, 1.)*raio*raio*(.022 + .62*pow(lado, 3.));
+      // Atmosfera: o azul alcança mais alto que o vermelho.
+      luz += exp(-a*vec3(92., 62., 40.))*vec3(1., .86, .80)*(.09 + 1.9*pow(lado, 5.)) + exp(-a*vec3(17., 13., 9.5))*vec3(.16, .24, .42)*pow(lado, 4.);
+      // O sol encosta na borda, atrás do disco.
+      vec2 g = q - sol*1.004; float s = dot(g, g); luz += vec3(1., .93, .84)*(.0050/(s + .0010) + .020*exp(-sqrt(s)*2.6)/(sqrt(s) + .06));
+      vec3 c = luz*acende;
+
+      // Disco apagado: resta um fio de superfície iluminada e o clarão que a lente espalha por cima dele.
+      if (fora < 1.) {
+        float z = sqrt(max(1. - d*d, 0.)), dia = smoothstep(0., .30, dot(vec3(q, z), normalize(vec3(sol, -2.6)))), solo = .35 + 1.1*nuvem(vec3(q*5., z*5.));
+        vec3 dentro = vec3(1., .80, .62)*dia*solo*1.3 + vec3(.20, .34, .72)*pow(1. - z, 5.)*pow(lado, 4.)*1.5 + vec3(1., .88, .76)*(.0020/(s + .006) + .010*exp(-sqrt(s)*5.)/(sqrt(s) + .08));
+        c = mix(dentro*acende + vec3(.0002, .0002, .0004), c, fora);
+      }
+      // Fora do disco a opacidade é zero, e a luz se soma à foto do céu que está atrás.
+      c = pow(1. - exp(-c*1.25), vec3(1./2.2)); cor = vec4(max(c + (h1(f + fract(tempo)*91.) - .5)/128., 0.), 1. - fora);
+    }`;
+
+    function prepara() {
+      const p = gl.createProgram();
+      for (const [tipo, texto] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1)*4. - 1., 0., 1.); }'], [gl.FRAGMENT_SHADER, DESENHO]]) { const s = gl.createShader(tipo); gl.shaderSource(s, texto); gl.compileShader(s); gl.attachShader(p, s); }
+      gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p) || gl.getAttachedShaders(p).map(s => gl.getShaderInfoLog(s)).join('\n'));
+      gl.useProgram(p); const u = n => gl.getUniformLocation(p, n);
+      return Object.fromEntries(['sol', 'planeta', 'tempo', 'acende'].map(n => [n, u(n)]));
+    }
+
+    let u, densidade, disco, numeros, angulo = .72, alvo = null, pressa = 0, antes = 0, desde = 0;
+    function mede() {
+      densidade = Math.min(devicePixelRatio, 1.5); tela.width = Math.round(tela.clientWidth * densidade); tela.height = Math.round(tela.clientHeight * densidade); gl.viewport(0, 0, tela.width, tela.height);
+      const onde = e => { const r = e.getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, l: r.width }; }, z = onde(zero); disco = { x: z.x + z.l / 2, y: z.y + z.l / 2, raio: z.l / 2 };
+      numeros = quatros.map(q => ({ q, x: disco.x - onde(q).x, y: disco.y - onde(q).y }));
+      gl.uniform3f(u.planeta, disco.x * densidade, tela.height - disco.y * densidade, disco.raio * densidade);
+    }
+    function desenha(ms) {
+      const dt = Math.min((ms - antes) / 1000, .05), t = (ms - desde) / 1000; antes = ms;
+      // Vai pelo lado mais curto até o mouse, ganhando velocidade no primeiro meio segundo para não saltar quando ele entra; sem mouse, dá a volta em pouco mais de um minuto.
+      pressa = alvo === null ? 0 : Math.min(pressa + dt * 80, 40);
+      if (alvo !== null) angulo += Math.atan2(Math.sin(alvo - angulo), Math.cos(alvo - angulo)) * (1 - Math.exp(-dt * pressa)); else if (!parado.matches) angulo += dt * .09;
+      const x = Math.cos(angulo), y = Math.sin(angulo), nasce = parado.matches ? 1 : Math.min(t / 2.2, 1);
+      gl.uniform2f(u.sol, x, y); gl.uniform1f(u.tempo, parado.matches ? 0 : t); gl.uniform1f(u.acende, nasce * nasce * (3 - 2 * nasce)); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      for (const n of numeros) { n.q.style.setProperty('--x', `${(n.x + x * disco.raio).toFixed(1)}px`); n.q.style.setProperty('--y', `${(n.y - y * disco.raio).toFixed(1)}px`); }
+      if (!parado.matches) requestAnimationFrame(desenha);
+    }
+    const refaz = () => { mede(); if (parado.matches) desenha(performance.now()); };
+
+    try {
+      u = prepara(); document.documentElement.classList.add('viva'); mede(); requestAnimationFrame(ms => { antes = desde = ms; desenha(ms); });
+      addEventListener('resize', refaz); document.fonts.ready.then(refaz);
+      addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && !parado.matches) alvo = Math.atan2(disco.y - e.pageY, e.pageX - disco.x); });
+      document.documentElement.addEventListener('pointerleave', () => { alvo = null; });
+      tela.addEventListener('webglcontextlost', () => { document.documentElement.classList.remove('viva'); tela.hidden = true; });
+    } catch (erro) { console.error('O eclipse não foi desenhado', erro); tela.hidden = true; }
+  </script>
 </body>
 
 </html>
