@@ -45,7 +45,8 @@ varying vec3 vP;
 void main() {
   vec3 d = normalize(vP-cameraPosition)*giro;
   vec2 u = vec2(.5-atan(d.y, d.x)/(2.*PI), asin(d.z)/PI+.5);
-  vec3 c = textureGrad(via, u, vec2(.0003, 0.), vec2(0., .0006)).rgb;
+  vec2 passo = 1./vec2(textureSize(via, 0));
+  vec3 c = textureGrad(via, u, vec2(passo.x, 0.), vec2(0., passo.y)).rgb;
   c = max(c-.035, 0.);
   c = pow(c, vec3(1.45))*vec3(.92, .96, 1.1);
   gl_FragColor = vec4(c*brilho, 1.);

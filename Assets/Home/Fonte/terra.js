@@ -58,7 +58,7 @@ export function atualizaTerra(s, amanhecer, falha) {
 
   const olho = cima.clone().multiplyScalar(RAIO + 12), meiaTela = Math.tan(camera.fov / 2 * RAD);
   nome.scale.setScalar(Math.min(2 * DISTANCIA_NOME * meiaTela * camera.aspect * (emPe ? 1.22 : .80), 78) / 4);
-  nome.position.copy(olho).addScaledVector(direcao(48, emPe ? -23.2 : -22.6), DISTANCIA_NOME);
+  nome.position.copy(olho).addScaledVector(direcao(48, emPe ? -20.2 : -19.6), DISTANCIA_NOME);
   nome.up.copy(cima);
   nome.lookAt(olho);
   nomeU.alfa.value = 1 - suaviza(.22, .46, s);

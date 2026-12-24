@@ -19,7 +19,7 @@
   <link rel="modulepreload" href="Assets/Home/cena.js">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,144,300;1,9..144,300&family=Inter:wght@400;500&family=Space+Grotesk:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..350;1,9..144,300..350&family=Inter:wght@400;500&family=Space+Grotesk:wght@400&display=swap">
   <script>
     // Com a classe "viva" os textos flutuam sobre a cena 3D; sem ela, a página é um documento comum.
     const raiz = document.documentElement;
@@ -65,7 +65,7 @@
     .botao { display: inline-block; padding: 13px 24px; border-radius: 99px; background: var(--claro); color: #0b0a09; font-weight: 500; transition: background .2s; }
     .botao:hover, .mirando .botao { background: #fff; }
 
-    .porta { display: block; margin: 14vh auto; font: 300 clamp(34px, 4.6vw, 76px)/1.12 Fraunces, serif; text-align: center; text-shadow: 0 0 30px #000; }
+    .porta { display: block; margin: 14vh auto; font: 350 clamp(34px, 4.6vw, 76px)/1.12 Fraunces, serif; text-align: center; text-shadow: 0 0 30px #000; }
 
     #cena, #carga, #som, aside, html:not(.viva) .descer { display: none; }
 
@@ -115,7 +115,7 @@
     @media (orientation: portrait) {
       h2 { font-size: clamp(56px, 11vw, 112px); }
       blockquote { font-size: max(min(22px, 5.3vw), 3.7vw); }
-      .porta { font-size: clamp(34px, 6.4vw, 76px); }
+      .porta { font-size: clamp(min(34px, 8.2vw), 6.4vw, 76px); }
       .viva .abertura .miolo { background: linear-gradient(#0000 55%, #000d); }
       .viva .mundo { height: 105vh; }
       .viva .mundo .miolo, .viva .mundo.direita .miolo { justify-content: flex-end; padding: 0 var(--recuo) 9vh; }

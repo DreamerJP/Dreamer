@@ -32,7 +32,7 @@ ORIGENS = {
     "n01.jpg": NUVENS + "-20,-46,-4,-30",
     "n10.jpg": NUVENS + "-36,-62,-20,-46",
     "n11.jpg": NUVENS + "-36,-46,-20,-30",
-    "via4k.exr": "https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/milkyway_2020_4k.exr",
+    "via8k.exr": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004800/a004851/milkyway_2020_8k.exr",
     "bsc5.gz": "http://tdc-www.harvard.edu/catalogs/bsc5.dat.gz",
     "lua_alt.img": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.img",
     "marte_alt.img": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
@@ -113,16 +113,15 @@ def globo():
 
 
 def via_lactea():
-    bruto = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ORIGINAIS / "via4k.exr"), "-f", "rawvideo", "-pix_fmt", "gbrpf32le", "-"], capture_output=True, check=True).stdout
-    a = np.frombuffer(bruto, "<f4").reshape(3, 2048, 4096)[[2, 0, 1]].transpose(1, 2, 0)
+    bruto = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ORIGINAIS / "via8k.exr"), "-f", "rawvideo", "-pix_fmt", "gbrpf32le", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(bruto, "<f4").reshape(3, 4096, 8192)[[2, 0, 1]].transpose(1, 2, 0)
     luz = a.max(2, keepdims=True)
     a = imagem(np.clip(a / luz.clip(1e-6) * (1 - np.exp(-luz / np.percentile(luz, 97) * .75)), 0, 1) ** (1 / 2.2))
     # O grão da foto vira mancha ao comprimir: as áreas escuras saem desfocadas e as claras mantêm o detalhe.
-    a = a.filter(ImageFilter.GaussianBlur(.9))
-    detalhe = a.convert("L").filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(np.clip((v - 45) / 55, 0, 1) * 255))
+    detalhe = a.convert("L").filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(np.clip((v - 30) / 45, 0, 1) * 255))
     a = Image.composite(a, a.filter(ImageFilter.GaussianBlur(9)), detalhe)
-    grava(a, "via_lactea", 84, (3072, 1536))
-    grava(a, "via_lactea_leve", 84, (2048, 1024))
+    grava(a, "via_lactea", 46, (6144, 3072))
+    grava(a, "via_lactea_leve", 50, (4096, 2048))
 
 
 def estrelas():
