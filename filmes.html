@@ -2344,6 +2344,7 @@
       openSlug = slug;
       moveCover(cardCover(), poster, () => {
         modal.classList.add("open");
+        modal.querySelector(".modal-body").scrollTop = 0;
         document.body.style.overflow = "hidden";
         trapFocus(modal);
       });
