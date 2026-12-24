@@ -92,7 +92,8 @@ function quadro(agora) {
   }
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
-  if (tremor) areaDoNome(final.foco.value);
+  if (s >= .5) final.foco.value.set(-9, -9, 1, 1);
+  else if (tremor || final.codigo.value) areaDoNome(final.foco.value);
   atualizaCeu(dt, vel, ceu);
   atualizaPlanetas(dt, s, sobre);
   atualizaVideo(dt, s, saida || cortando());

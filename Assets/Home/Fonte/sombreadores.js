@@ -424,7 +424,7 @@ void main() {
 
 export const corFinal = `
 uniform sampler2D tDiffuse, letras;
-uniform float tempo, vel, escuro, codigo, falha, celula;
+uniform float tempo, vel, escuro, codigo, falha, celula, miudo;
 uniform vec4 foco;
 uniform vec2 res;
 varying vec2 vUv;
@@ -438,6 +438,21 @@ vec3 aces(vec3 c) {
   c = A*c;
   c = (c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);
   return clamp(B*c, 0., 1.);
+}
+float letra(vec2 cel) {
+  vec2 id = floor(gl_FragCoord.xy/cel);
+  float qual = floor(h(id+floor(tempo*(1.5+5.*h(id))))*64.);
+  return texture2D(letras, (vec2(mod(qual, 16.), floor(qual/16.))+fract(gl_FragCoord.xy/cel))/vec2(16., 4.)).a;
+}
+// Parte da célula coberta pelo branco do nome, em 12 pontos: com um só, os traços finos somem.
+float cobertura(vec2 canto, vec2 cel) {
+  float soma = 0.;
+  for (int i = 0; i<12; i++) {
+    vec2 ponto = (vec2(mod(float(i), 3.), floor(float(i)/3.))+.5)/vec2(3., 4.);
+    vec3 p = texture2D(tDiffuse, (canto+ponto)*cel/res).rgb;
+    soma += smoothstep(.3, .7, min(p.r, min(p.g, p.b)));
+  }
+  return smoothstep(.02, .45, soma/12.);
 }
 void main() {
   vec2 d = vUv-.5;
@@ -465,7 +480,7 @@ void main() {
   c = aces(c*1.12);
   c = pow(c, vec3(1./2.2));
   if (codigo>.001) {
-    vec2 cel = vec2(celula*.625, celula), id = floor(gl_FragCoord.xy/cel), f = fract(gl_FragCoord.xy/cel);
+    vec2 cel = vec2(celula*.625, celula), id = floor(gl_FragCoord.xy/cel);
     float col = h(vec2(id.x, 1.));
     float frente = 1.-codigo*1.35+col*.35;
     if (vUv.y>frente) {
@@ -475,11 +490,16 @@ void main() {
       float cauda = fract(y*(1.1+col));
       cauda = pow(cauda, 5.);
       float ponta = smoothstep(.965, 1., fract(y*(1.1+col)));
-      float qual = floor(h(id+floor(tempo*(1.5+5.*h(id))))*64.);
-      vec2 g = (vec2(mod(qual, 16.), floor(qual/16.))+f)/vec2(16., 4.);
-      float m = texture2D(letras, g).a;
       float br = lu*1.25+cauda*(.10+lu*.7)+ponta*.45;
-      c = m*mix(vec3(.05, 1., .32), vec3(.80, 1., .88), clamp(ponta*.8+pow(lu, 3.)*.6, 0., 1.))*br+vec3(.0, .020, .007)+lu*vec3(.0, .11, .035);
+      c = letra(cel)*mix(vec3(.05, 1., .32), vec3(.80, 1., .88), clamp(ponta*.8+pow(lu, 3.)*.6, 0., 1.))*br+vec3(.0, .020, .007)+lu*vec3(.0, .11, .035);
+      vec2 q = abs(vUv-foco.xy)/foco.zw;
+      float noNome = (1.-smoothstep(2., 2.3, q.x))*(1.-smoothstep(1.24, 1.44, q.y));
+      if (noNome>.001) {
+        vec2 fina = cel*miudo, canto = floor(gl_FragCoord.xy/fina);
+        float vivo = .48+.8*h(canto+floor(tempo*1.3+h(canto)*9.));
+        vec3 n = letra(fina)*mix(vec3(.05, 1., .32), vec3(.80, 1., .88), clamp(ponta*.8+cauda*.3, 0., 1.))*(vivo+cauda*.7+ponta*.45)+vec3(.0, .11, .035);
+        c = mix(c, mix(c*.7, n, cobertura(canto, fina)), noNome);
+      }
     }
     else if (vUv.y>frente-.02) c += vec3(.1, .9, .35)*.6;
   }

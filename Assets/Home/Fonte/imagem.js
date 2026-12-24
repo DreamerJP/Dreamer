@@ -11,7 +11,7 @@ gl.outputColorSpace = T.LinearSRGBColorSpace;
 
 export const final = {
   tDiffuse: { value: null }, letras: { value: null }, tempo, vel: { value: 0 }, escuro: { value: 1 }, codigo: { value: 0 }, falha: { value: 0 },
-  foco: { value: new T.Vector4() }, celula: { value: 16 }, res: { value: new T.Vector2() }
+  foco: { value: new T.Vector4() }, celula: { value: 16 }, miudo: { value: leve ? .64 : 1 }, res: { value: new T.Vector2() }
 };
 const compositor = new EffectComposer(gl, new T.WebGLRenderTarget(1, 1, { type: T.HalfFloatType, samples: leve ? 2 : 4 }));
 const brilho = new UnrealBloomPass(new T.Vector2(1, 1), .1, .62, 1);
