@@ -127,6 +127,13 @@ export function medeImagem(w, h, densidade) {
   brilhos.forEach((b, i) => b.forEach(a => a.setSize(Math.max(2, W >> i + 1), Math.max(2, H >> i + 1))));
 }
 
+// Desenha num quadro minúsculo só para a placa receber formas, imagens e materiais antes de eles aparecerem.
+const ensaio = new T.WebGLRenderTarget(48, 48, { type: HF, samples: principal.samples, depthTexture: new T.DepthTexture(48, 48, T.UnsignedIntType) });
+export function ensaia(escondidos) {
+  gl.shadowMap.needsUpdate = true; refleteNoPiso(escondidos);
+  gl.setRenderTarget(ensaio); gl.render(cena, camera); gl.setRenderTarget(null);
+}
+
 export function desenha({ lanterna, lampada, escondidos }) {
   uAr.quadroN.value++;
   gl.shadowMap.needsUpdate = true;

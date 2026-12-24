@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { ALTURA, ATE, DE, FIM, cena, gl, glslComum, leve, maximo, u } from './base.js';
+import { ALTURA, ATE, DE, FIM, cena, gl, glslComum, leve, maximo, u, vazia } from './base.js';
 import { superficie } from './superficie.js';
 
 export { ALTURA, ATE, DE };
@@ -105,8 +105,7 @@ export const LIMPA = `float f1 = lum(foto(lC, uv/2. + .13)), f2 = lum(foto(lC, u
       S.n = nrm(lN, uv/2. + .13)*vec3(.75, .75, 1.) + nrm(lN, uv/.62)*vec3(.30, .30, 0.); S.rug = clamp(.40 + .55*texture2D(lR, uv/2. + .13).g - .35*(f1 - 1.), .3, 1.);`;
 const naParede = 'uniform vec2 uTrecho; vec2 noMapa(vec2 p){ return vec2((p.x - uTrecho.x)/uTrecho.y, p.y/' + ALTURA.toFixed(2) + '); }';
 function trechoDeParede(m, de, ate) {
-  const [cor, nor] = assaRuina(m, de, ate);
-  const texturas = { aC: { value: cor }, aN: { value: nor }, lC: m.liso.c, lN: m.liso.n, lR: m.liso.r, uTrecho: { value: new T.Vector2(de, ate - de) } };
+  const texturas = { aC: { value: vazia }, aN: { value: vazia }, lC: m.liso.c, lN: m.liso.n, lR: m.liso.r, uTrecho: { value: new T.Vector2(de, ate - de) } };
   const mat = superficie({
     chave: 'parede', escreve: true, texturas, extra: naParede,
     verticePars: `uniform sampler2D aC; ${naParede}`,
@@ -120,9 +119,9 @@ function trechoDeParede(m, de, ate) {
   const malha = new T.Mesh(grade(leve ? .035 : .016, de, ate), mat);
   malha.castShadow = malha.receiveShadow = true;
   cena.add(malha);
-  return malha;
+  return { malha, assa() { [texturas.aC.value, texturas.aN.value] = assaRuina(m, de, ate); } };
 }
-export const montaParede = m => TRECHOS.map(([de, ate]) => trechoDeParede(m, de, ate));
+export const montaParede = (m, trecho) => trechoDeParede(m, ...TRECHOS[trecho]);
 
 export function montaPisoETeto(m, espelho) {
   const texturas = { lC: m.piso.c, lN: m.piso.n, lR: m.piso.r, rC: m.pisoRuim.c, rN: m.pisoRuim.n, rR: m.pisoRuim.r, uEspelho: espelho.imagem, uMEspelho: espelho.matriz };

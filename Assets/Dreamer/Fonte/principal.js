@@ -1,14 +1,15 @@
 import * as T from 'three';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
-import { abreLuz, APAGAO, FIM, FIM_DA_MUDANCA, PASTA, PERCURSO, aproxima, assaEscamas, camera, cena, frenteEm, gl, leve, limita, material, opcao, semMovimento, suaviza, tela, u } from './base.js';
-import { desenha, espelho, final, medeImagem } from './imagem.js';
+import { abreLuz, APAGAO, FIM, FIM_DA_MUDANCA, PASTA, PERCURSO, aproxima, assaEscamas, camera, cena, frenteEm, gl, leve, limita, material, opcao, respira, semMovimento, suaviza, tela, u } from './base.js';
+import { desenha, ensaia, espelho, final, medeImagem } from './imagem.js';
 import { apagaEscrita, carregaFontes, escrevePagina, escreveVerso } from './letreiro.js';
-import { espelhoEmbacado, montaObjetos } from './objetos.js';
+import { adiantaObjetos, espelhoEmbacado, montaObjetos } from './objetos.js';
 import { andaPagina, avisaRapido, disponivel, estado, medeCorda, montaPagina, toque } from './pagina.js';
 import { ATE, DE, PORTAS, PORTAS_FUNDO, VENTILADOR, montaParede, montaPisoETeto } from './parede.js';
-import { ARANDELAS, FIXOS, montaPecas } from './pecas.js';
+import { ARANDELAS, FIXOS, abreModelos, adiantaMoveis, completaPecas, montaPecas } from './pecas.js';
 import { montaParticulas, mostraParticulas, particulas } from './particulas.js';
 import { andaSom, faixaDeTeste, retoma, busca } from './som.js';
+import { comInteiras, soLimpo, voltaInteiras } from './superficie.js';
 
 const corpo = document.body, INICIO = innerWidth < innerHeight ? 0 : PERCURSO[0];
 let densidade = Math.min(devicePixelRatio, leve ? 1.25 : 1.5);
@@ -155,7 +156,7 @@ function atualiza(t, dt) {
   const era = porta; porta = aproxima(porta, abre, dt, 1.5);
   pecas.folhas[0].rotation.y = -porta * 1.15; pecas.folhas[1].rotation.y = ruina * .035;
   if (Math.abs(porta - era) > 1e-4 && x < 6) lampadaLuz.shadow.needsUpdate = fundo.shadow.needsUpdate = true;
-  if (!semMovimento) { pecas.helice.rotation.z -= dt * 1.15; if (qualFundo && Math.abs(x - VENTILADOR.x) < meia + 2) fundo.shadow.needsUpdate = true; }
+  if (!semMovimento && pecas.helice) { pecas.helice.rotation.z -= dt * 1.15; if (qualFundo && Math.abs(x - VENTILADOR.x) < meia + 2) fundo.shadow.needsUpdate = true; }
 
   const vapor = objetos.find(o => o.f.id === 'espelho'); if (vapor) espelhoEmbacado.value = aproxima(espelhoEmbacado.value, Math.hypot(alvo.x - vapor.meio.x, alvo.y - vapor.meio.y) < .8 ? 1 : 0, dt, .9);
   andaSom(dt, { x, vai: INICIO + destino, meia, ocupado }, semMovimento);
@@ -165,7 +166,7 @@ function atualiza(t, dt) {
 
   particulas.mLuz.value.copy(lanterna.shadow.matrix); particulas.posL.value.copy(lanterna.position); particulas.corL.value.copy(lanterna.color).multiplyScalar(lanterna.intensity * .04);
   particulas.corLampada.value.copy(lampadaLuz.color).multiplyScalar(lampadaLuz.intensity * .05); particulas.cookie.value = lanterna.map;
-  final.escuro.value = 1 - suaviza(.1, 1.8, t - comeco);
+  final.escuro.value = 1 - suaviza(0, .9, t - comeco);
 }
 let ocupado = [];
 
@@ -186,7 +187,7 @@ function alivia(dt) {
 function quadro(ms) {
   requestAnimationFrame(quadro);
   const dt = Math.min((ms - anterior) / 1000, .05); anterior = ms;
-  if (ms / 1000 - comeco > 3) alivia(dt);
+  if (corpo.classList.contains('dentro')) alivia(dt);
   atualiza(ms / 1000, dt); imagem();
 }
 
@@ -214,31 +215,54 @@ async function abreTextos() {
 }
 try {
   const nomes = { liso: 'painted_plaster_wall', peel: 'peeling_painted_wall', reboco: 'damaged_plaster', mofo: 'worn_mossy_plasterwall', piso: 'concrete_floor_worn_001', pisoRuim: 'concrete_floor_damaged_01', ferro: 'rusty_metal_04', ferrugem: 'rust_coarse_01', lenho: 'wood_peeling_paint_weathered' };
-  const [textos, ceu, , , ...texturas] = await Promise.all([abreTextos().catch(e => { console.error(e); avisaRapido('Os textos não carregaram. O corredor abre sem eles; recarregue a página para tentar de novo.'); return []; }), new HDRLoader().loadAsync(`${PASTA}ambiente.hdr`), abreLuz(), carregaFontes(), ...Object.values(nomes).map(material)]);
-  const m = Object.fromEntries(Object.keys(nomes).map((k, i) => [k, texturas[i]]));
+  const m = Object.fromEntries(Object.entries(nomes).map(([k, nome]) => [k, material(nome)]));
+  // Primeiro só o que a porta fechada mostra; o resto do corredor chega e é montado com ela já na tela.
+  const [ceu] = await Promise.all([new HDRLoader().loadAsync(`${PASTA}ambiente.hdr`), abreModelos(['industrial_caged_sconce']), abreLuz(), m.liso.abre(), m.piso.abre(), m.lenho.abre('n')]);
+  const chegada = Promise.all([abreTextos().catch(e => { console.error(e); avisaRapido('Os textos não carregaram. O corredor abre sem eles; recarregue a página para tentar de novo.'); return []; }).then(async t => { await adiantaObjetos(t).catch(() => {}); return t; }), Promise.all(Object.values(m).map(x => x.abre())), adiantaMoveis(), carregaFontes()]);
+  chegada.catch(() => {});
   ceu.mapping = T.EquirectangularReflectionMapping;
   cena.environment = new T.PMREMGenerator(gl).fromEquirectangular(ceu).texture; ceu.dispose();
-  assaEscamas(); montaParede(m); piso = montaPisoETeto(m, espelho); pecas = await montaPecas(m); objetos = await montaObjetos(textos, m, pecas.modelo); montaParticulas(m);
+  const paredes = [montaParede(m, 0)]; piso = montaPisoETeto(m, espelho); pecas = await montaPecas(m);
+  soLimpo(cena.children);
+  mede(); camera.position.set(INICIO, OLHO, LONGE); camera.updateMatrixWorld(); escolheLuzes(false); await gl.compileAsync(cena, camera);
+  anterior = performance.now(); comeco = anterior / 1000; corpo.classList.add('visivel'); requestAnimationFrame(quadro);
+
+  // Os materiais da ruína não dependem das imagens: a placa os prepara enquanto elas são baixadas.
+  const compila = () => comInteiras(() => { for (const r of [true, false]) { escolheLuzes(r); gl.compile(cena, camera); } });
+  for (let i = 0; i < 3; i++) await respira();
+  compila();
+
+  const [textos, novas] = await chegada;
+  for (const t of novas.flat()) { gl.initTexture(t); await respira(); }
+  assaEscamas(); await respira();
+  for (const k of [0, 1, 2]) { if (k) paredes.push(montaParede(m, k)); paredes[k].assa(); await respira(); }
+  await completaPecas(pecas, m); await respira();
+  objetos = await montaObjetos(textos, m, pecas.modelo); await respira();
+  montaParticulas(m); mostraParticulas(false);
   montaPagina(objetos, vaiAte);
   ocupado = [...FIXOS, [VENTILADOR.x - VENTILADOR.m - .1, VENTILADOR.x + VENTILADOR.m + .1, VENTILADOR.de - .1, VENTILADOR.h + .1], ...[...PORTAS, ...PORTAS_FUNDO].map(p => [p.x - p.m - .12, p.x + p.m + .12, 0, p.h + .12]),
     ...objetos.map(({ alcance: { min, max } }) => [min.x - .06, max.x + .06, min.y - .06, max.y + .06])];
   for (const l of [lampadaLuz, fundo]) l.shadow.autoUpdate = false;
-  mede();
-  // Desenha as três fases e o corredor inteiro com a tela coberta: a estreia de cada material trava o quadro em que acontece.
-  const mostra = v => { for (const o of [...pecas.depois, ...objetos.map(o => o.raiz)]) o.visible = v; };
-  mostra(true); mostraParticulas(true);
-  const olha = x => { camera.position.set(x, OLHO, LONGE); camera.updateMatrixWorld(); lanterna.position.set(x + .7, 1, 8); lanterna.target.position.set(x, 1.3, 0); levaLuzes(x); for (const l of [lampadaLuz, fundo]) l.shadow.needsUpdate = true; };
-  olha(0); await Promise.all([true, false].map(r => { escolheLuzes(r); return gl.compileAsync(cena, camera); }));
-  u.uFase.value = 2; escolheLuzes(true); for (let x = PERCURSO[1]; x > 0; x -= Math.max(meia * 1.6, 2.5)) { olha(x); imagem(); }
-  olha(0); for (const [fase, r] of [[2, true], [1, true], [1, false], [0, false]]) { u.uFase.value = fase; escolheLuzes(r); imagem(); }
-  mostra(false); mostraParticulas(false);
+  // Prepara as três fases e o corredor inteiro fora da tela, um pedaço por quadro: a estreia de cada material trava o quadro em que acontece.
+  compila();
+  while (!gl.info.programs.every(p => p.isReady())) await respira();
+  const mostra = v => { for (const o of [...pecas.depois, ...objetos.map(o => o.raiz)]) o.visible = v; mostraParticulas(v); };
+  const prepara = async (x, fase, ruina) => {
+    comInteiras(() => {
+      mostra(true); u.uFase.value = fase; escolheLuzes(ruina);
+      camera.position.set(x, OLHO, LONGE); camera.updateMatrixWorld(); lanterna.position.set(x + .7, 1, 8); lanterna.target.position.set(x, 1.3, 0); levaLuzes(x); for (const l of [lampadaLuz, fundo]) l.shadow.needsUpdate = true;
+      ensaia([piso]); mostra(false);
+    });
+    await respira();
+  };
+  for (let x = PERCURSO[1]; x > 0; x -= Math.max(meia * 1.6, 2.5)) await prepara(x, 2, true);
+  for (const [fase, r] of [[2, true], [1, true], [1, false], [0, false]]) await prepara(0, fase, r);
+  voltaInteiras();
   for (const l of [lampadaLuz, fundo]) l.shadow.needsUpdate = true;
-  anterior = performance.now(); comeco = anterior / 1000;
   if (opcao('t') !== null) { u.uFase.value = 2; u.uOrigem.value.set(0, 1.1, 0); mostraParticulas(true); inicio = 0; corpo.classList.add('dentro'); comeco = -9; atualiza(0, 0); }
   if (opcao('x') !== null) destino = lugar = limita(opcao('x') - INICIO, ...limites);
   if (opcao('mx') !== null) { mira.set(opcao('mx'), opcao('my') ?? 0); olhar.copy(mira); }
   corpo.classList.add('pronta'); window.abriu = Math.round(performance.now());
-  requestAnimationFrame(quadro);
 } catch (erro) {
   console.error(erro);
   const arquivo = /[\w-]+\.(?:glb|hdr|avif)/.exec(erro.message ?? erro.target?.src ?? '')?.[0];

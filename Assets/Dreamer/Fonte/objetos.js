@@ -129,6 +129,7 @@ const PRECISA = { limiar: ['painted_wooden_nightstand'], corredor: ['korean_publ
 const TOM = { korean_public_payphone_01: ['vec3(.34, .32, .28)', .42], SchoolChair_01: ['vec3(.6, .6, .6)', .4], SchoolDesk_01: ['vec3(.62, .55, .48)', .35], painted_wooden_nightstand: ['vec3(.6, .57, .52)', .22], // O vidro é a parte cinza do modelo; a moldura é dourada.
   ornate_mirror_01: ['vec3(.42, .36, .29)', .25, 'float vidro = smoothstep(.16, .06, texture2D(mC, uv).r - texture2D(mC, uv).b); S.cor = mix(S.cor, vec3(.012, .014, .015)*(.4 + 1.4*texture(uRuido, p*2.4).r), vidro); S.rug = mix(S.rug, .7, vidro); S.metal *= 1. - vidro;'], clipboard: ['vec3(.7)', .15], binder_notebook: ['vec3(.8)', .1], old_bed_frame: ['vec3(.9, .82, .72)', .45] };
 
+export const adiantaObjetos = textos => abreModelos(textos.flatMap(f => PRECISA[f.id] ?? []));
 export async function montaObjetos(textos, m, modelo) {
   return Promise.all(textos.map(async f => {
     const nomes = PRECISA[f.id] ?? [];
@@ -137,7 +138,7 @@ export async function montaObjetos(textos, m, modelo) {
     modelos?.forEach((o, i) => veste(o, `m-${nomes[i]}`, m, { tom: TOM[nomes[i]][0], gasto: TOM[nomes[i]][1], ruina: TOM[nomes[i]][2] }));
     const { g, zoom, foco } = FORMAS[f.id] && modelos ? await FORMAS[f.id](f, m, modelos, modelo) : { g: presoNaParede(f, { w: .28, h: .38, tipo: f.tipo === 'registro' ? 'maquina' : 'carta' }, 1.45), zoom: 2.8 };
     g.traverse(o => { if (o.isMesh) o.receiveShadow = true; if (o.isMesh && !o.material.transparent) o.castShadow = true; });
-    const raiz = new T.Group(); raiz.add(g); raiz.position.x = PERCURSO[0] + f.at * (PERCURSO[1] - PERCURSO[0]); cena.add(raiz); raiz.updateMatrixWorld(true);
+    const raiz = new T.Group(); raiz.visible = false; raiz.add(g); raiz.position.x = PERCURSO[0] + f.at * (PERCURSO[1] - PERCURSO[0]); cena.add(raiz); raiz.updateMatrixWorld(true);
     const alcance = new T.Box3().setFromObject(raiz), nele = new T.Box3().setFromObject(foco ?? raiz), meio = nele.getCenter(new T.Vector3());
     return { f, raiz, alcance, meio, base: nele.min.y, zoom };
   }));

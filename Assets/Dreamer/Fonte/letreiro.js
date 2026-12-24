@@ -33,7 +33,9 @@ void risca(inout vec3 cor, inout float rug, inout vec3 brilho, vec3 p){
 }`;
 
 const FONTES = { carta: '"Covered By Your Grace"', vozes: '"Rock Salt"' }, RESERVA = ', "Segoe Script", cursive';
-export const carregaFontes = () => Promise.all(Object.values(FONTES).map(f => document.fonts.load(`40px ${f}`, 'aãçé'))).catch(() => {});
+// A lista de fontes chega sem segurar a página; pedir uma fonte antes dela não encontra nada.
+const listaDeFontes = () => new Promise(r => { const l = document.querySelector('link[href*="fonts.googleapis.com/css"]'); if (!l || l.sheet) return r(); for (const e of ['load', 'error']) l.addEventListener(e, r); setTimeout(r, 5000); });
+export const carregaFontes = () => listaDeFontes().then(() => Promise.all(Object.values(FONTES).map(f => document.fonts.load(`40px ${f}`, 'aãçé')))).catch(() => {});
 
 // Larguras em centésimos do corpo da letra. Medir texto é lento, e a escolha do lugar mede as mesmas palavras muitas vezes.
 const larguras = {};

@@ -4,10 +4,12 @@ import { glslEscrita, uEscrita } from './letreiro.js';
 
 /* Toda superfície tem dois estados, limpo e ruína, e a mudança passa de um ao outro pelo mesmo campo no espaço.
    `limpo` e `ruina` são trechos que preenchem S.cor, S.n, S.rug, S.metal e S.ao a partir de uv (metros) e p (mundo). */
-export function superficie({ limpo, ruina, texturas = {}, extra = '', depois = '', soDepois = false, vertice = '', verticePars = '', normalVert = '', fases = '', chao = false, nivelLuz = -1, ganhoLuz = 1, escreve = false, chave, ...resto }) {
+const inteiras = new Map();
+export function superficie(partes, soLimpa = false) {
+  const { limpo, ruina, texturas = {}, extra = '', depois = '', soDepois = false, vertice = '', verticePars = '', normalVert = '', fases = '', chao = false, nivelLuz = -1, ganhoLuz = 1, escreve = false, chave, ...resto } = partes;
   const m = new T.MeshStandardMaterial({ envMapIntensity: 1, ...resto });
   const uniformes = { ...u, ...(escreve ? uEscrita : {}), ...texturas };
-  m.customProgramCacheKey = () => chave;
+  m.customProgramCacheKey = () => soLimpa ? `${chave}-limpa` : chave;
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, uniformes);
     const nomes = Object.keys(texturas).filter(k => texturas[k].value?.isTexture).map(k => `uniform sampler2D ${k};`).join('\n');
@@ -48,7 +50,7 @@ export function superficie({ limpo, ruina, texturas = {}, extra = '', depois = '
         Sup ruina(vec2 uv, vec3 p){ Sup S = Sup(vec3(.5), vec3(0,0,1), .8, 0., 1.); ${ruina} return S; }`)
       .replace('#include <map_fragment>', `
         Sup S; vec3 brilho = vec3(0.); float v = -99.;
-        ${fases || `if (uFase == 0) S = limpo(vMetro, vMundo);
+        ${soLimpa ? 'S = limpo(vMetro, vMundo);' : fases || `if (uFase == 0) S = limpo(vMetro, vMundo);
         else if (uFase == 2 || ${soDepois} || vMundo.x > ${ATE.toFixed(2)}) S = ruina(vMetro, vMundo);
         else {
           vec2 id = vec2(0.); float bd = 1.;
@@ -85,8 +87,19 @@ export function superficie({ limpo, ruina, texturas = {}, extra = '', depois = '
         }`)
       .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= S.ao; reflectedLight.indirectSpecular *= S.ao; reflectedLight.directDiffuse *= mix(1., S.ao, .5);');
   };
+  m.userData.partes = partes;
   return m;
 }
+// Enquanto só existe o corredor limpo, a placa compila só essa metade de cada material: a da ruína é a parte demorada.
+export function soLimpo(raizes) {
+  for (const raiz of raizes) raiz.traverse(o => {
+    const { partes } = o.material?.userData ?? {}; if (!partes) return;
+    inteiras.set(o, o.material); o.material = o.material.userData.limpa ??= superficie({ ...partes, ruina: '', vertice: '', escreve: false }, true);
+  });
+}
+const veste = qual => { for (const [o, m] of inteiras) o.material = qual === 'inteira' ? m : m.userData.limpa; };
+export function comInteiras(faz) { veste('inteira'); faz(); veste('limpa'); }
+export function voltaInteiras() { veste('inteira'); for (const m of new Set(inteiras.values())) { m.userData.limpa.dispose(); delete m.userData.limpa; } inteiras.clear(); }
 
 // Coordenadas em metros pela face dominante, para o desenho do material não esticar em nenhuma peça.
 export function metros(g, sorteio = 0) {

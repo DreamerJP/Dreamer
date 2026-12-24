@@ -117,7 +117,11 @@ function folhaDeFerro(M, lado, meio = 0) {
 }
 
 const leitor = new GLTFLoader().setPath(PASTA).setMeshoptDecoder(MeshoptDecoder);
-export const abreModelos = nomes => Promise.all(nomes.map(n => leitor.loadAsync(`${n}.glb`).then(g => g.scene)));
+const pedidos = new Map();
+export const abreModelos = nomes => Promise.all(nomes.map(async n => {
+  if (!pedidos.has(n)) pedidos.set(n, leitor.loadAsync(`${n}.glb`));
+  return (await pedidos.get(n)).scene.clone();
+}));
 // Envelhece um modelo pronto com a mesma ferrugem do corredor.
 export function veste(raiz, chave, m, { tom = 'vec3(1.)', gasto = .45, limpo, ruina = '', soDepois = true } = {}) {
   raiz.traverse(o => {
@@ -135,19 +139,24 @@ export function veste(raiz, chave, m, { tom = 'vec3(1.)', gasto = .45, limpo, ru
 export const ARANDELAS = [-.015, 29.0];
 // O que a fiação e as arandelas deixam à frente da parede na altura dos olhos: x de, x até, y de, y até.
 export const FIXOS = [...ARANDELAS.map(x => [x - .16, x + .16, 2.2, 2.7]), [-3.2, -3.04, 1.24, 2.86], [-1.6, -1.27, 1.24, 3.2], [-1, -.84, 1.26, 3.2], [.8, .94, 1.24, 2.7], [4.94, 5.06, 1.26, 3.2], [5.3, 5.6, 2.55, 3.2], [21.05, 21.35, 1.58, 3.2], [23.32, 23.66, 1.08, 3.2], [31.22, 31.58, 1.4, 1.84]];
-async function modelos(m) {
-  const [arandela, cama, cadeirante, cadeira] = await abreModelos(['industrial_caged_sconce', 'old_bed_frame', 'wheelchair_01', 'painted_wooden_chair_01']);
+async function arandelas(m) {
+  const [arandela] = await abreModelos(['industrial_caged_sconce']);
   veste(arandela, 'arandela', m, { soDepois: false, limpo: 'S.cor = mix(S.cor, vec3(.42, .31, .15), .8*S.metal)*(.7 + .4*texture(uRuido, p*6.).r); S.rug = clamp(S.rug*.8, .22, .5);' });
   arandela.traverse(o => { o.castShadow = false; });
   const peca = arandela.getObjectByName('industrial_caged_sconce_a') ?? arandela; peca.position.set(0, 0, 0);
   // Vira para baixo, com o vidro pendurado como na cena original.
-  const lampadas = ARANDELAS.map(x => { const o = new T.Group(); o.add(arandela.clone()); o.position.set(x, 2.60, 0); o.rotation.z = Math.PI; o.scale.setScalar(1.12); cena.add(o); return o; });
+  return ARANDELAS.map(x => { const o = new T.Group(); o.add(arandela.clone()); o.position.set(x, 2.60, 0); o.rotation.z = Math.PI; o.scale.setScalar(1.12); cena.add(o); return o; });
+}
+const MOVEIS = ['old_bed_frame', 'wheelchair_01', 'painted_wooden_chair_01'];
+export const adiantaMoveis = () => abreModelos(MOVEIS);
+async function moveis(m) {
+  const [cama, cadeirante, cadeira] = await abreModelos(MOVEIS);
   veste(cama, 'cama', m, { tom: 'vec3(.9, .82, .72)' }); veste(cadeirante, 'cadeirante', m, { tom: 'vec3(.7, .62, .55)' }); veste(cadeira, 'cadeira', m, { tom: 'vec3(.17, .145, .12)' });
   const poeEm = (o, x, y, z, ry = 0, rx = 0, rz = 0) => { const c = o.clone(); c.position.set(x, y, z); c.rotation.set(rx, ry, rz, 'YXZ'); cena.add(c); return c; };
-  const depois = [lampadas[1], poeEm(cama, -.62, 0, -2.15, .32), poeEm(cadeirante, .62, 0, -1.55, -.55), poeEm(cadeira, 2.95, .235, .95, .5, -1.45, .35), poeEm(cadeira, -1.38, 0, .42, .5), poeEm(cadeirante, 10.15, 0, -1.7, 2.7), poeEm(cadeirante, 27.3, 0, .55, .9), poeEm(cadeira, 16.9, .235, .6, 2.2, -1.5, .2)];
+  const depois = [poeEm(cama, -.62, 0, -2.15, .32), poeEm(cadeirante, .62, 0, -1.55, -.55), poeEm(cadeira, 2.95, .235, .95, .5, -1.45, .35), poeEm(cadeira, -1.38, 0, .42, .5), poeEm(cadeirante, 10.15, 0, -1.7, 2.7), poeEm(cadeirante, 27.3, 0, .55, .9), poeEm(cadeira, 16.9, .235, .6, 2.2, -1.5, .2)];
   const breu = new T.MeshBasicMaterial({ color: 0x010101 });
   for (const [x, y, z, a, b, c] of [[-3.9, .16, 3.5, -1.3, .9, .5], [5.9, .20, 3.3, -1.5, 2.6, -.4], [14.3, .18, 3.4, -1.4, .3, .4], [24.1, .20, 3.3, -1.5, 1.7, -.3], [32.2, .16, 3.5, -1.3, 2.2, .5]]) { const o = poeEm(cadeira, x, y, z, b, a, c); o.traverse(q => { q.material = breu; q.castShadow = q.receiveShadow = false; }); depois.push(o); }
-  return { lampada: lampadas[0], modelo: { cama, cadeira }, depois };
+  return { modelo: { cama, cadeira }, depois };
 }
 
 function quarto(m, x) {
@@ -187,7 +196,7 @@ function entulho(M, de, ate, montes) {
   return [...grupos, papeis];
 }
 
-function fiacao(M) {
+function fiacaoLimpa(M) {
   const tubos = [], caixas = [], z = .022, presilha = (x, y, vert) => caixas.push(caixa(vert ? .042 : .016, vert ? .016 : .042, .012, x, y, .012, .004)), y0 = 2.80;
   tubos.push(tubo([[-3.12, 1.36, z], [-3.12, y0, z], [ATE, y0, z]], .0115, .09));
   for (let x = -2.4; x < ATE; x += .83) presilha(x, y0, false);
@@ -201,8 +210,10 @@ function fiacao(M) {
   caixas.push(caixa(.24, .29, .11, 5.45, 2.72, .055, .008), caixa(.22, .27, .006, 5.45, 2.72, .112, .003)); [5.38, 5.45, 5.52].forEach(x => tubos.push(tubo([[x, ALTURA, z + .03], [x, 2.85, z + .03]], .013)));
   tubos.push(tubo([[5.0, y0, z], [5.0, 1.36, z]], .0115)); caixas.push(cilindro(.04, .04, 5.0, 1.32, .02, 'z', 28));
   poe(mergeGeometries([...tubos.map((g, i) => metros(g, i * .4)), ...caixas.map((g, i) => metros(g, i * .7))]), M.cinza);
+}
 
-  const canos = [], fios = [];
+function fiacaoDaRuina(M) {
+  const z = .022, y0 = 2.80, canos = [], fios = [];
   canos.push(tubo([[DE, 3.06, .62], [1.55, 3.06, .62], [1.55, 2.72, .70]], .055, .16, 18), tubo([[2.5, 3.04, .62], [FIM, 3.04, .62]], .055, .1, 18), tubo([[DE, 3.10, 1.02], [FIM, 3.10, 1.02]], .034, .1, 14), tubo([[2.5, 3.04, .62], [2.28, 2.90, .66]], .055, .1, 18));
   for (let x = DE + .7; x < FIM; x += 1.45) canos.push(cilindro(.068, .05, x, 3.06, .62, 'x', 20), cilindro(.009, .20, x + .3, 3.15, .62));
   for (let i = 0; i < 72; i++) {
@@ -221,7 +232,7 @@ function fiacao(M) {
   // Conduíte que continua na parede do fundo, interrompido onde a parede cedeu.
   const g = [tubo([[ATE, y0, z], [12.3, y0, z], [12.3, 2.5, z]], .0115, .09), tubo([[14.6, 2.62, z + .05], [14.8, y0, z], [21.2, y0, z], [21.2, 1.9, z]], .0115, .09), tubo([[23.4, ALTURA, z], [23.4, 1.7, z]], .017), tubo([[23.57, ALTURA, z], [23.57, 1.2, z]], .017), tubo([[24.2, y0, z], [28.3, y0, z], [28.3, 2.3, z], [28.86, 2.3, z]], .0115, .09), tubo([[30.6, y0, z], [FIM, y0, z]], .0115)];
   const resto = [caixa(.24, .29, .11, 21.2, 1.75, .055, .008), cilindro(.062, .05, 23.57, 1.16, .025, 'z', 32), caixa(.30, .40, .13, 31.4, 1.62, .065, .01), caixa(.28, .38, .006, 31.4, 1.62, .133, .004)];
-  return [poe(mergeGeometries([...g, ...resto].map((q, i) => metros(q, i * .4))), M.cinza), vulto, poe(junta(canos), M.cano), poe(mergeGeometries(fios.map((g, i) => metros(g, i))), M.borracha)];
+  poe(mergeGeometries([...g, ...resto].map((q, i) => metros(q, i * .4))), M.cinza); poe(junta(canos), M.cano); poe(mergeGeometries(fios.map((g, i) => metros(g, i))), M.borracha);
 }
 
 // Ventilador de parede: aro, grade e pás que giram contra a luz do outro lado.
@@ -230,37 +241,46 @@ function ventilador(M) {
   for (const [w, a, cx, cy] of [[r * 2 + .16, .08, 0, r + .04], [r * 2 + .16, .08, 0, -r - .04], [.08, r * 2, r + .04, 0], [.08, r * 2, -r - .04, 0]]) g.push(caixa(w, a, .06, x + cx, y + cy, .02, .006), caixa(w, a, .34, x + cx * .97, y + cy * .97, -.18, .004));
   for (let i = -4; i <= 4; i++) g.push(cilindro(.0065, r * 2, x + i * r / 5, y, .012, 'y', 8), cilindro(.0065, r * 2, x, y + i * r / 5, .024, 'x', 8));
   g.push(new T.TorusGeometry(r * .93, .03, 10, 48).translate(x, y, -.10));
-  const aro = poe(junta(g), M.cano);
+  poe(junta(g), M.cano);
   const pas = [new T.CylinderGeometry(.10, .10, .16, 24).rotateX(Math.PI / 2)];
   for (let i = 0; i < 5; i++) pas.push(new T.BoxGeometry(.25, r * .80, .008).rotateY(.55).translate(0, r * .48, 0).rotateZ(i / 5 * Math.PI * 2));
   const helice = poe(mergeGeometries(pas.map(q => metros(q))), M.cano, grupo); grupo.position.set(x, y, -.20); cena.add(grupo);
   const fundo = new T.Mesh(new T.PlaneGeometry(r * 2.6, r * 2.6).translate(x, y, -1.15), new T.ShaderMaterial({ uniforms: u, vertexShader: 'varying vec2 q; void main(){ q = uv - .5; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }',
     fragmentShader: `precision highp sampler3D; uniform sampler3D uRuido; uniform float uTempo; varying vec2 q; void main(){ float n = texture(uRuido, vec3(q*.7 + vec2(0., -uTempo*.02), uTempo*.015)).r, d = length(q);
       gl_FragColor = vec4(vec3(.85, .20, .055)*pow(max(1. - d*1.55, 0.), 1.6)*(.25 + 1.1*n)*(.92 + .08*sin(uTempo*9.)*sin(uTempo*3.7))*.42, 1.); }` })); cena.add(fundo);
-  return { helice, pecas: [aro, grupo, fundo] };
+  return helice;
 }
 
+function rodape(M, de, ate, portas) {
+  const vaos = [de, ...portas.flatMap(p => [p.x - p.m - .085, p.x + p.m + .085]), ate], tiras = [];
+  for (let i = 0; i < vaos.length; i += 2) tiras.push(caixa(vaos[i + 1] - vaos[i], .125, .02, (vaos[i] + vaos[i + 1]) / 2, .0625, .008, .005));
+  poe(junta(tiras), M.rodape);
+}
+
+// O que já se vê no corredor limpo. O resto entra em completaPecas, escondido até a mudança.
 export async function montaPecas(m) {
-  const M = materiais(m), [esq, meio, dir] = PORTAS, [sala, carta, laudo] = PORTAS_FUNDO, antes = new Set(cena.children);
+  const lampadas = await arandelas(m), M = materiais(m), [esq, meio, dir] = PORTAS;
   batente(M, esq, M.madeira); batente(M, dir, M.madeira); batente(M, meio, M.branco);
   portaDeMadeira(M, esq, -1); portaDeMadeira(M, dir, -1);
   const folhas = [folhaDeFerro(M, -1), folhaDeFerro(M, 1)];
   const ferrolho = [caixa(.40, .064, .016, .11, 1.0, .0, .005), caixa(.028, .092, .034, -.055, 1.0, .004, .006), caixa(.028, .092, .034, .285, 1.0, .004, .006), new T.TorusGeometry(.030, .0085, 10, 22, Math.PI).rotateZ(Math.PI).translate(-.055, .945, .012), ...rebites([[.02, 1.0, .008], [.2, 1.0, .008]])];
   const trava = junta(ferrolho).translate(-.65, -1.005, .032);
   poe(trava, M.branco, folhas[1]);
-  const rodape = (de, ate, portas) => {
-    const vaos = [de, ...portas.flatMap(p => [p.x - p.m - .085, p.x + p.m + .085]), ate], tiras = [];
-    for (let i = 0; i < vaos.length; i += 2) tiras.push(caixa(vaos[i + 1] - vaos[i], .125, .02, (vaos[i] + vaos[i + 1]) / 2, .0625, .008, .005));
-    poe(junta(tiras), M.rodape);
-  };
-  rodape(DE, ATE, PORTAS);
-  const fios = fiacao(M), limpas = cena.children.filter(o => !antes.has(o) && !fios.includes(o));
+  rodape(M, DE, ATE, PORTAS); fiacaoLimpa(M);
+  lampadas[1].visible = false;
+  return { M, folhas, helice: null, depois: [lampadas[1]] };
+}
+export async function completaPecas(pecas, m) {
+  await adiantaMoveis();
+  const { M } = pecas, [sala, carta, laudo] = PORTAS_FUNDO, antes = new Set(cena.children);
+  fiacaoDaRuina(M);
   batente(M, sala, M.madeira); batente(M, carta, M.madeira); batente(M, laudo, M.branco); portaDeMadeira(M, sala, -1, 1.05); portaDeMadeira(M, carta, 1);
-  folhaDeFerro(M, -1, laudo.x); folhaDeFerro(M, 1, laudo.x); rodape(ATE, FIM, PORTAS_FUNDO);
-  const { helice, pecas } = ventilador(M), fundo = cena.children.filter(o => !antes.has(o) && !limpas.includes(o));
-  const { lampada, modelo, depois } = await modelos(m);
-  return { M, folhas, helice, lampada, modelo, depois: [...new Set([...fundo, ...pecas, ...depois, quarto(m, 0), quarto(m, sala.x),
+  folhaDeFerro(M, -1, laudo.x); folhaDeFerro(M, 1, laudo.x); rodape(M, ATE, FIM, PORTAS_FUNDO);
+  pecas.helice = ventilador(M); for (const o of cena.children) if (!antes.has(o)) o.visible = false;
+  const { modelo, depois } = await moveis(m);
+  pecas.modelo = modelo; pecas.depois.push(...depois, quarto(m, 0), quarto(m, sala.x),
     ...entulho(M, DE + 1, ATE - 1, [[-3.3, .3, 1.], [-1.55, .22, .7], [1.05, .2, .8], [2.4, .3, 1.2], [5.3, .3, 1.1], [-.9, 2.0, .7], [2.9, 1.9, .8], [-3.4, 1.7, 1.]]),
     ...entulho(M, ATE, 21, [[8.9, .3, 1.], [11.0, .25, .8], [13.4, .3, 1.3], [16.4, .3, 1.], [19.7, .3, 1.1], [12.6, 1.9, .8], [17.6, 2., .9]]),
-    ...entulho(M, 21, FIM - 1, [[20.6, .3, 1.], [24.1, .3, 1.1], [26.9, .3, .9], [30.4, .3, 1.2], [32.6, .3, 1.2], [23.0, 2., .9], [28.2, 1.9, .8]])])] };
+    ...entulho(M, 21, FIM - 1, [[20.6, .3, 1.], [24.1, .3, 1.1], [26.9, .3, .9], [30.4, .3, 1.2], [32.6, .3, 1.2], [23.0, 2., .9], [28.2, 1.9, .8]]));
+  pecas.depois = cena.children.filter(o => !antes.has(o) || pecas.depois.includes(o)); for (const o of pecas.depois) o.visible = false;
 }

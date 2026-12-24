@@ -16,7 +16,12 @@
   <link rel="icon" type="image/x-icon" href="./Assets/Home/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Covered+By+Your+Grace&family=Homemade+Apple&family=IBM+Plex+Mono:wght@300;400&family=Rock+Salt&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Covered+By+Your+Grace&family=Homemade+Apple&family=IBM+Plex+Mono:wght@300;400&family=Rock+Salt&display=swap" rel="stylesheet" media="print" onload="this.media = 'all'" />
+  <link rel="modulepreload" href="./Assets/Dreamer/cena.js" />
+  <script>
+    // Adianta as imagens da porta enquanto o programa ainda está chegando.
+    for (const n of ['painted_plaster_wall_c', 'painted_plaster_wall_n', 'painted_plaster_wall_r', 'concrete_floor_worn_001_c', 'concrete_floor_worn_001_n', 'concrete_floor_worn_001_r', 'wood_peeling_paint_weathered_n', '../luz_parede', '../luz_piso']) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', crossOrigin: 'anonymous', href: './Assets/Dreamer/Materiais/' + (n.startsWith('.') ? n.slice(3) : (matchMedia('(hover: none)').matches ? 'leve/' : '') + n) + '.avif' }));
+  </script>
 
   <style>
     :root { --fundo: #020203; --tinta: #d9d3c5; --meia: #a29a8c; --baixa: #6d665b; --brasa: #c2703f; --serifa: "EB Garamond", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --ritmo: cubic-bezier(.22, .61, .36, 1); }
@@ -70,10 +75,11 @@
     .convite { padding: 14px 24px; letter-spacing: .08em; visibility: hidden; }
     .nota { position: fixed; left: 50%; bottom: 84px; z-index: 6; width: max-content; max-width: min(520px, 86vw); transform: translateX(-50%); text-align: center; text-shadow: 0 0 10px #000, 0 0 20px #000; opacity: 0; transition: opacity .5s; pointer-events: none; }
     .nota.on { opacity: 1; }
-    .abrindo { position: fixed; inset: 0; z-index: 7; display: grid; place-items: center; background: var(--fundo); color: var(--baixa); transition: opacity .6s, visibility .6s; }
+    .abrindo { position: fixed; inset: 0; z-index: 7; display: grid; place-items: end center; padding-bottom: calc(3.6vh + 14px); letter-spacing: .08em; background: var(--fundo); color: var(--baixa); transition: opacity .6s, visibility .6s, background-color .6s, color .6s; }
+    .visivel .abrindo { background-color: transparent; color: #c9cdd4; }
 
     .pronta .abrindo { opacity: 0; visibility: hidden; }
-    .pronta:not(.dentro) .convite { opacity: .7; visibility: visible; transition-delay: 1.6s; }
+    .pronta:not(.dentro) .convite { opacity: .7; visibility: visible; transition-delay: .3s; }
     .dentro .topo, .dentro .corda, .dentro .trilho { opacity: 1; transition-delay: 6.5s; }
     .dentro .dica { animation: dica 9s 8s both; }
     @keyframes dica { 12%, 82% { opacity: .9; } }

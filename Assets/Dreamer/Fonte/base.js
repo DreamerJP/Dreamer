@@ -40,19 +40,22 @@ export const sorte = (a = 1, b) => {
 // Volume de ruído que se repete sem emenda; o mesmo dado serve ao sombreador e ao cálculo das partículas.
 const N = 64, dados = new Uint8Array(N ** 3 * 4);
 {
+  // Estica a grade pequena até N, um eixo por vez: o mesmo valor da mistura dos oito cantos, em um terço do tempo.
   const oitava = passo => {
-    const g = Float32Array.from({ length: passo ** 3 }, () => sorte());
-    const s = t => t * t * t * (t * (t * 6 - 15) + 10), em = (x, y, z) => g[(z % passo) * passo * passo + (y % passo) * passo + x % passo];
-    return (x, y, z) => {
-      const f = passo / N, a = x * f, b = y * f, c = z * f, i = a | 0, j = b | 0, k = c | 0, u = s(a - i), v = s(b - j), w = s(c - k);
-      const m = (p, q, t) => p + (q - p) * t;
-      return m(m(m(em(i, j, k), em(i + 1, j, k), u), m(em(i, j + 1, k), em(i + 1, j + 1, k), u), v), m(m(em(i, j, k + 1), em(i + 1, j, k + 1), u), m(em(i, j + 1, k + 1), em(i + 1, j + 1, k + 1), u), v), w);
-    };
+    let v = Float32Array.from({ length: passo ** 3 }, () => sorte()), lados = [passo, passo, passo];
+    for (let eixo = 0; eixo < 3; eixo++) {
+      const novo = lados.with(eixo, N), pulos = ([a, b]) => [1, a, a * b], P = pulos(lados), Q = pulos(novo), [m, n] = [0, 1, 2].filter(e => e !== eixo), r = new Float64Array(novo[0] * novo[1] * novo[2]);
+      for (let t = 0; t < N; t++) {
+        const f = t * passo / N, i = f | 0, w = f - i, k = w * w * w * (w * (w * 6 - 15) + 10), de = i * P[eixo], ate = (i + 1) % passo * P[eixo];
+        for (let y = 0; y < lados[n]; y++) for (let x = 0; x < lados[m]; x++) { const o = x * P[m] + y * P[n], a = v[o + de]; r[x * Q[m] + y * Q[n] + t * Q[eixo]] = a + (v[o + ate] - a) * k; }
+      }
+      v = r; lados = novo;
+    }
+    return v;
   };
   for (let canal = 0; canal < 4; canal++) {
-    const o = [oitava(8), oitava(16), oitava(32)];
-    for (let z = 0, p = canal; z < N; z++) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++, p += 4)
-      dados[p] = limita(((o[0](x, y, z) * .58 + o[1](x, y, z) * .28 + o[2](x, y, z) * .14) - .5) * 1.75 + .5) * 255;
+    const [a, b, c] = [8, 16, 32].map(oitava);
+    for (let i = 0; i < a.length; i++) dados[i * 4 + canal] = limita(((a[i] * .58 + b[i] * .28 + c[i] * .14) - .5) * 1.75 + .5) * 255;
   }
 }
 const ruido = new T.Data3DTexture(dados, N, N, N);
@@ -141,7 +144,15 @@ export async function abreLuz() {
   u.uLuzParede.value = parede; u.uLuzPiso.value = piso;
 }
 export const maximo = gl.capabilities.getMaxAnisotropy();
+// As imagens entram depois, no mesmo lugar: até lá o material usa um ponto cinza, e o que ainda não se vê pode ser montado sem esperar a rede.
+export const vazia = new T.DataTexture(new Uint8Array([128, 128, 255, 255]), 1, 1); vazia.needsUpdate = true;
 export function material(nome) {
-  const abre = (k, cor) => carregador.loadAsync(`${nome}_${k}.avif`).then(t => Object.assign(t, { wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, anisotropy: Math.min(8, maximo), colorSpace: cor ? T.SRGBColorSpace : T.NoColorSpace }));
-  return Promise.all([abre('c', true), abre('n'), abre('r')]).then(([c, n, r]) => ({ c: { value: c }, n: { value: n }, r: { value: r } }));
+  const m = Object.fromEntries(['c', 'n', 'r'].map(k => [k, { value: vazia }]));
+  m.abre = (quais = 'cnr') => Promise.all([...quais].filter(k => m[k].value === vazia).map(async k => {
+    const t = await carregador.loadAsync(`${leve ? 'leve/' : ''}${nome}_${k}.avif`);
+    m[k].value = Object.assign(t, { wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, anisotropy: Math.min(8, maximo), colorSpace: k === 'c' ? T.SRGBColorSpace : T.NoColorSpace }); return t;
+  }));
+  return m;
 }
+// Espera o próximo quadro, para o trabalho feito em pedaços não prender a tela.
+export const respira = () => new Promise(r => requestAnimationFrame(r));

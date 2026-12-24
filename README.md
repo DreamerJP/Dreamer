@@ -43,7 +43,7 @@ A cena 3D de `dreamer.html` fica em `Assets/Dreamer`:
 - `Fonte/`: código da cena. Depois de mudar algo, rodar `node Assets/Dreamer/Fonte/gerar.mjs`.
 - `fragmentos.json`: os textos. O campo `at` diz em que ponto do corredor o objeto fica; um texto novo sem objeto próprio vira uma folha presa na parede.
 - `audio/`: as músicas e o tempo de cada verso.
-- `Materiais/`: superfícies e objetos, gerados por `python Assets/Dreamer/Fonte/materiais.py` e depois `node Assets/Dreamer/Fonte/modelos.mjs`.
+- `Materiais/`: superfícies e objetos (em `leve/`, as superfícies com metade do lado, usadas no celular), gerados por `python Assets/Dreamer/Fonte/materiais.py` e depois `node Assets/Dreamer/Fonte/modelos.mjs`.
 - `Materiais/luz_parede.avif` e `luz_piso.avif`: a luz do corredor antes da mudança, calculada por `node Assets/Dreamer/Fonte/luz/assar.mjs`. Só precisa ser refeita quando mudam as portas, as peças ou as medidas dele.
 
 As ferramentas (three.js 0.188.0, esbuild 0.28.2, three-mesh-bvh 0.10.1, glTF Transform e meshoptimizer, do npm) e os originais também ficam em `.cache/`. As imagens pedem Python com Pillow 11.3 ou mais novo.

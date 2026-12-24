@@ -36,6 +36,11 @@ def reduz(t):
     d = d.point(lambda v: v / 256).convert('L') if d.mode == 'I;16' else d.convert('L')
     grava(Image.merge('RGB', (o, r, d)), 'r', 68)
 
+# Metade do lado, para tela de celular.
+def reduz_leve(arquivo):
+    k = arquivo.stem[-1]; destino = SAIDA / 'leve' / arquivo.name; destino.parent.mkdir(exist_ok=True)
+    Image.open(arquivo).convert('RGB').resize((LADO // 2, LADO // 2), Image.LANCZOS).save(destino, quality={'c': 68, 'n': 70, 'r': 62}[k], subsampling='4:2:0' if k == 'c' else '4:4:4', speed=4)
+
 def reduz_modelo(m):
     for f in (BRUTO / 'modelos' / m / 'textures').glob('*.jpg'):
         lado = 1024 if m in GRANDES else 512
@@ -75,5 +80,5 @@ def reduz_ambiente(lado=256):
 if __name__ == '__main__':
     SAIDA.mkdir(parents=True, exist_ok=True)
     with cf.ThreadPoolExecutor(8) as e: list(e.map(baixa, lista()))
-    with cf.ThreadPoolExecutor(4) as e: list(e.map(reduz, TEXTURAS)); list(e.map(reduz_modelo, MODELOS))
+    with cf.ThreadPoolExecutor(4) as e: list(e.map(reduz, TEXTURAS)); list(e.map(reduz_leve, [SAIDA / f'{t}_{k}.avif' for t in TEXTURAS for k in 'cnr'])); list(e.map(reduz_modelo, MODELOS))
     reduz_ambiente()
