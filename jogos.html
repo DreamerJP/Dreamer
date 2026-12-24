@@ -1361,6 +1361,9 @@
       ::view-transition-group(pagina-atual) { z-index: 1; }
       .nav { view-transition-name: menu; }
       .nav-links a.active { view-transition-name: pagina-atual; }
+      ::view-transition-group(capa) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+      /* peça com nome é desenhada por cima da ficha durante a passagem */
+      .moving-cover .nav, .moving-cover .nav-links a.active { view-transition-name: none; }
     }
 </style>
 </head>
@@ -2059,6 +2062,41 @@
     }
 
     /* ============================================================
+       CAPA: ENTRE O CARTÃO E A FICHA
+       ============================================================ */
+    let openSlug = null, movingCover = null, coverMove = null;
+
+    const cardCover = () => document.querySelector(`.game-card[data-slug="${CSS.escape(openSlug)}"] .poster`);
+
+    function setMovingCover(el) {
+      if (movingCover) movingCover.style.viewTransitionName = "";
+      const box = el?.getBoundingClientRect();
+      movingCover = box?.width && box.bottom > 0 && box.top < window.innerHeight ? el : null;
+      if (movingCover) movingCover.style.viewTransitionName = "capa";
+    }
+
+    function moveCover(from, to, update) {
+      if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return update();
+      coverMove?.skipTransition();
+      document.documentElement.classList.add("moving-cover");
+      setMovingCover(from);
+      const move = coverMove = document.startViewTransition(async () => {
+        update();
+        if (coverMove !== move) return;
+        setMovingCover(to);
+        // a tela congela até aqui terminar: capa lenta não pode segurar a abertura
+        if (to?.decode) await Promise.race([to.decode().catch(() => { }), new Promise(r => setTimeout(r, 200))]);
+      });
+      move.ready.catch(() => { });
+      move.finished.finally(() => {
+        if (coverMove !== move) return;
+        coverMove = null;
+        document.documentElement.classList.remove("moving-cover");
+        setMovingCover(null);
+      });
+    }
+
+    /* ============================================================
        MODAL: DETALHES
        ============================================================ */
     function openGameModal(slug) {
@@ -2143,22 +2181,29 @@
           </div>
         `;
 
-      modal.classList.add("open");
-      document.body.style.overflow = "hidden";
-      trapFocus(modal);
+      openSlug = slug;
+      moveCover(cardCover(), poster, () => {
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        trapFocus(modal);
+      });
 
       if (window.innerWidth <= 768) {
         history.pushState({ modalOpen: true }, "", "#game-modal");
       }
     }
 
-    function closeModal(keepHistory = false) {
-      document.getElementById("modalContent")?.classList.remove("cinema-mode");
+    function closeModal(keepHistory = false, animate = true) {
       const modal = document.getElementById("gameModal");
-      modal.classList.remove("open");
-      document.body.style.overflow = "";
-      releaseFocus(modal);
-      if (!keepHistory) leaveModalEntry();
+      const hide = () => {
+        document.getElementById("modalContent")?.classList.remove("cinema-mode");
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+        releaseFocus(modal);
+        if (!keepHistory) leaveModalEntry();
+      };
+      if (animate) moveCover(document.getElementById("modalPoster"), cardCover(), hide);
+      else hide();
     }
 
     /* No celular a ficha ocupa uma entrada do histórico; fechar pelo botão
@@ -2191,7 +2236,7 @@
       const sep = embed.includes("?") ? "&" : "?";
       embed += `${sep}autoplay=1&rel=0&modestbranding=1`;
 
-      closeModal(true); // o trailer herda a entrada do histórico da ficha
+      closeModal(true, false); // o trailer herda a entrada do histórico da ficha
 
       video.src = embed;
       modal.classList.add("open");

@@ -1129,6 +1129,10 @@
       ::view-transition-group(pagina-atual) { z-index: 1; }
       .nav { view-transition-name: menu; }
       .nav-links a.active { view-transition-name: pagina-atual; }
+      ::view-transition-group(capa) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); border-radius: var(--radius-lg) var(--radius-lg) 0 0; overflow: clip; }
+      ::view-transition-old(capa), ::view-transition-new(capa) { height: 100%; object-fit: cover; }
+      /* peça com nome é desenhada por cima da ficha durante a passagem */
+      .moving-cover .nav, .moving-cover .nav-links a.active { view-transition-name: none; }
     }
   </style>
 </head>
@@ -1741,6 +1745,38 @@
     }
 
     /* ============================================================
+       CAPA: ENTRE O CARTÃO E A FICHA
+       ============================================================ */
+    let openId = null, movingCover = null, coverMove = null;
+
+    const cardCover = () => document.querySelector(`.anime-card[data-id="${CSS.escape(openId)}"] .anime-cover`);
+
+    function setMovingCover(el) {
+      if (movingCover) movingCover.style.viewTransitionName = "";
+      const box = el?.getBoundingClientRect();
+      movingCover = box?.width && box.bottom > 0 && box.top < window.innerHeight ? el : null;
+      if (movingCover) movingCover.style.viewTransitionName = "capa";
+    }
+
+    function moveCover(from, to, update) {
+      if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return update();
+      coverMove?.skipTransition();
+      document.documentElement.classList.add("moving-cover");
+      setMovingCover(from);
+      const move = coverMove = document.startViewTransition(() => {
+        update();
+        if (coverMove === move) setMovingCover(to);
+      });
+      move.ready.catch(() => { });
+      move.finished.finally(() => {
+        if (coverMove !== move) return;
+        coverMove = null;
+        document.documentElement.classList.remove("moving-cover");
+        setMovingCover(null);
+      });
+    }
+
+    /* ============================================================
        PAINEL DA FAMÍLIA
        ============================================================ */
     // filme não tem contagem de episódios: o rótulo já diz o que é
@@ -1750,7 +1786,7 @@
       const anime = allAnimes.find(a => String(a.id) === String(id));
       if (!anime) return;
       const parts = anime.parts, n = parts.length, info = familyInfo(anime);
-      const img = (anime.images || [])[0];
+      const img = (anime.images || [])[carouselState.get(String(id))?.index ?? 0];
       const rows = parts.map((p, i) => {
         const extra = !seasonNo(p);
         const c = holoAt(n === 1 ? 0.35 : i / (n - 1));
@@ -1789,13 +1825,22 @@
           </div>
         </div>`;
       const sheet = document.getElementById("sheet");
-      document.getElementById("sheetContent").scrollTop = 0;
-      if (!sheet.open) sheet.showModal();
+      openId = String(id);
+      moveCover(cardCover(), sheet.querySelector(".sheet-hero"), () => {
+        if (!sheet.open) sheet.showModal();
+        document.getElementById("sheetContent").scrollTop = 0;
+      });
     }
 
     function closeFamily() {
-      document.getElementById("sheet").close();
+      const sheet = document.getElementById("sheet");
+      moveCover(sheet.querySelector(".sheet-hero"), cardCover(), () => sheet.close());
     }
+
+    document.getElementById("sheet").addEventListener("cancel", e => {
+      e.preventDefault();
+      closeFamily();
+    });
 
     document.getElementById("sheet").addEventListener("click", e => {
       if (e.target === e.currentTarget) closeFamily();
