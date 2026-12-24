@@ -37,7 +37,7 @@ const TETO = 2.74;
 /* Procura parede livre à vista. "vista" traz o centro da tela, onde ela vai parar, a meia largura e os retângulos que cortariam a letra: portas, ventilador, arandelas e objetos.
    Quando nada livre cabe ao lado, a página estreita, encurta ou sobe para cima das portas. */
 function ondeEscrever(versos, vista, espelhado) {
-  const estreita = vista.meia < 1.5, corpo = (tema === 'vozes' ? .122 : .150) * (estreita ? .74 : 1) * (espelhado ? 1.15 : 1), cheia = estreita ? vista.meia * 2 - .5 : espelhado ? 3.4 : 3.2;
+  const estreita = vista.meia < 1.5, corpo = (tema === 'vozes' ? .130 : .215) * (estreita ? .74 : 1) * (espelhado ? 1.15 : 1), cheia = estreita ? vista.meia * 2 - .5 : espelhado ? 3.4 : 3.2;
   let melhor = null, custo = 1e9;
   for (const parte of [1, .8, .64]) for (const linhas of [6, 3]) {
     const d = diagrama(versos, tema, cheia * parte, corpo, linhas), folga = Math.max(0, vista.meia - d.largura / 2 - .2);

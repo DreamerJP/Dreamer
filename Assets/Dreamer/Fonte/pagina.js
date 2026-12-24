@@ -57,13 +57,14 @@ export function andaPagina(dt, { x, meia, alvo, ruina, paraTela, fracao }) {
   return achou;
 }
 
+let indo = null;
 // [[id|palavra]] vira ligação para outro objeto; enquanto ele não existe, fica só a palavra.
 function comElos(linha) {
   const p = document.createElement('p'); let fim = 0;
   for (const m of linha.matchAll(/\[\[([^|\]]+)\|([^\]]+)\]\]/g)) {
     p.append(linha.slice(fim, m.index)); fim = m.index + m[0].length; const o = porId.get(m[1]);
     if (!o || !disponivel(o.f)) { p.append(m[2]); continue; }
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'elo'; b.textContent = m[2]; b.addEventListener('click', () => { fechaLeitor(false); vaiAte(o, () => abre(o.f.id)); }); p.append(b);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'elo'; b.textContent = m[2]; b.addEventListener('click', () => { fechaLeitor(false); indo = o; vaiAte(o, () => { if (indo === o) abre(o.f.id); }); }); p.append(b);
   }
   p.append(linha.slice(fim)); return p;
 }
@@ -77,15 +78,22 @@ export function abre(id) {
   folha.scrollTop = 0; estado.peloTeclado = !!document.activeElement?.matches(':focus-visible'); estado.aberto = o;
   document.body.classList.add('lendo'); for (const e of [camada, $('.topo'), corda]) e.inert = true;
   leitor.inert = false; fecha.focus({ preventScroll: true }); recolhe(true); vaiAte(o);
+  if (!noHistorico()) history.pushState({ lendo: true }, '');
   if (!lidos.has(id)) { lidos.add(id); guarda(); renomeia(); }
 }
-export function fechaLeitor(devolve = true) {
+function fechaLeitor(devolve = true) {
   const o = estado.aberto; if (!o) return; estado.aberto = null;
   document.body.classList.remove('lendo'); for (const e of [camada, $('.topo'), corda]) e.inert = false; leitor.inert = true; recolhe(false);
   if (devolve && estado.peloTeclado) { o.b.hidden = false; o.b.focus({ preventScroll: true }); } else document.activeElement?.blur();
 }
-fecha.addEventListener('click', () => fechaLeitor());
-leitor.addEventListener('click', e => { if (e.target === leitor) fechaLeitor(); });
+/* Cada leitura ocupa um passo no histórico, para o voltar do celular fechar o texto em vez de sair da página.
+   Seguir uma ligação reaproveita o passo: voltar e avançar logo em seguida se atropelam, porque o navegador volta com atraso. */
+const noHistorico = () => !!history.state?.lendo;
+const encerraLeitura = () => { if (!estado.aberto) return; fechaLeitor(); if (noHistorico()) history.back(); };
+addEventListener('popstate', () => { indo = null; if (!noHistorico()) fechaLeitor(); });
+if (noHistorico()) history.back();
+fecha.addEventListener('click', encerraLeitura);
+leitor.addEventListener('click', e => { if (e.target === leitor) encerraLeitura(); });
 
 /* O tempo da música é uma lâmpada pendurada num fio: ela desce do teto conforme a faixa toca e puxá-la muda o ponto. */
 const fioAceso = $('.corda .aceso'), fioApagado = $('.corda .apagado'), lampada = $('.lampada'), tempo = $('.lampada output');
@@ -126,7 +134,7 @@ titulo.addEventListener('click', () => {
 // Depois de entrar, qualquer gesto tenta tocar de novo: o navegador pode ter recusado a primeira tentativa.
 for (const ev of ['click', 'keydown']) addEventListener(ev, e => { if (document.body.classList.contains('dentro') && !botaoSom.contains(e.target) && e.code !== 'Space') retoma(); });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') return fechaLeitor();
+  if (e.key === 'Escape') return encerraLeitura();
   if (e.code !== 'Space' || e.repeat || e.ctrlKey || e.altKey || e.metaKey || estado.aberto || botaoSom.hidden || !document.body.classList.contains('dentro') || e.target.closest?.('button')) return;
   e.preventDefault(); alternaSom();
 });

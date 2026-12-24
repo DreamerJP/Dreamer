@@ -2,8 +2,8 @@ import * as T from 'three';
 import { aproxima, gl, leve, limita, maximo } from './base.js';
 
 /* A letra da música é escrita na própria parede. Cada página de versos vira uma imagem com três informações:
-   vermelho é o traço, verde é a ordem em que ele aparece e azul é o verso a que pertence. */
-const W = leve ? 1024 : 1536, H = W * 5 / 8, VERSOS = 4, LINHA = 1.62, FAIXAS = 16;
+   vermelho é o traço (fraco no contorno que escurece a parede em volta), verde é a ordem em que ele aparece e azul é o verso a que pertence. */
+const W = leve ? 1024 : 1536, H = W * 5 / 8, VERSOS = 4, ENTRELINHA = { carta: 1.22, vozes: 1.62 }, FAIXAS = 16, CONTORNO = 44;
 // As duas páginas dividem uma imagem só: a parede já usa quase todas as 16 imagens que um material pode ler.
 const quadro = Object.assign(document.createElement('canvas'), { width: W, height: H * 2 }), x = quadro.getContext('2d', { willReadFrequently: true }), imagem = new T.DataTexture(new Uint8Array(W * H * 8), W, H * 2);
 Object.assign(imagem, { colorSpace: T.NoColorSpace, anisotropy: Math.min(4, maximo), magFilter: T.LinearFilter, minFilter: T.LinearMipmapLinearFilter, generateMipmaps: true, needsUpdate: true });
@@ -21,9 +21,9 @@ void traco(float meio, vec4 lugar, vec4 escrito, vec4 forca, float some, float t
   vec2 c = (p.xy - lugar.xy)/lugar.zw + .5; vec3 k = texture2D(uFolhas, vec2(clamp(c.x, .001, .999), clamp(1. - c.y, .004, .996)*.5 + meio)).rgb;
   if (some >= 1. || k.r < .02 || any(greaterThan(abs(c - .5), vec2(.5)))) return;
   vec4 qual = vec4(equal(ivec4(clamp(k.b*4., 0., 3.)), ivec4(0, 1, 2, 3))); bool sangue = tom > 1.5; float grao = texture(uRuido, vec3(p.xy*3.1, .3)).r*.55 + texture(uRuido, vec3(p.xy*11., .8)).g*.45;
-  float v = smoothstep(.26, .52, k.r*(sangue ? 1.1 + .5*grao : .62 + .76*grao))*smoothstep(-.02, .05, dot(escrito, qual)*1.08 - k.g)*smoothstep(some*1.25 - .25, some*1.25, grao + .001);
+  float v = smoothstep(.26, .52, k.r*(sangue ? 1.1 + .5*grao : .78 + .56*grao)), ja = smoothstep(-.02, .05, dot(escrito, qual)*1.08 - k.g)*smoothstep(some*1.25 - .25, some*1.25, grao + .001); v *= ja;
   vec3 tinta = sangue ? vec3(.055, .003, .002) : tom > .5 ? vec3(.50, .53, .55) : vec3(.62, .57, .47);
-  cor = mix(cor*mix(1., .55, smoothstep(.05, .5, k.r)*(sangue ? 0. : v)), tinta, v*(sangue ? .92 : .86)); rug = mix(rug, sangue ? .8 : .95, v);
+  cor = mix(cor*(1. - (sangue ? 0. : .62)*smoothstep(.04, .17, k.r)*ja), tinta, v*(sangue ? .92 : .86)); rug = mix(rug, sangue ? .8 : .95, v);
   brilho += sangue ? vec3(.62, .035, .02)*v*(dot(forca, qual) + .10) : tinta*v*dot(forca, qual);
 }
 void risca(inout vec3 cor, inout float rug, inout vec3 brilho, vec3 p){
@@ -32,7 +32,7 @@ void risca(inout vec3 cor, inout float rug, inout vec3 brilho, vec3 p){
   traco(.5, uLugarB, uEscritoB, uForcaB, uSome.y, uTom.y, cor, rug, brilho, p);
 }`;
 
-const FONTES = { carta: '"Homemade Apple"', vozes: '"Rock Salt"' }, RESERVA = ', "Segoe Script", cursive';
+const FONTES = { carta: '"Covered By Your Grace"', vozes: '"Rock Salt"' }, RESERVA = ', "Segoe Script", cursive';
 export const carregaFontes = () => Promise.all(Object.values(FONTES).map(f => document.fonts.load(`40px ${f}`, 'aãçé'))).catch(() => {});
 
 // Larguras em centésimos do corpo da letra. Medir texto é lento, e a escolha do lugar mede as mesmas palavras muitas vezes.
@@ -61,7 +61,7 @@ export function diagrama(versos, tema, largura, corpo, maximoDeLinhas) {
     const l = quebra(v, largura / metros, tema); if (blocos.length && (blocos.length === VERSOS || linhas + l.length > maximoDeLinhas)) break;
     blocos.push(l); linhas += l.length; largo = Math.max(largo, ...l.map(t => largura100(t, tema) * metros));
   }
-  return { blocos, largura: largo, altura: linhas * corpo * LINHA };
+  return { blocos, largura: largo, altura: linhas * corpo * (ENTRELINHA[tema] ?? ENTRELINHA.carta) };
 }
 
 // A folha que sai só dá lugar à próxima depois de sumir por inteiro.
@@ -72,7 +72,7 @@ export function escrevePagina(blocos, { tema, espelhado, x: cx, y: cy, largura, 
   const f = folhas[atual], folga = corpo * 1.1, largo = Math.max(largura + folga * 2, (altura + corpo * (espelhado ? 3 : 1)) * W / H), escala = W / largo, px = corpo * escala, dir = tema === 'vozes' ? .5 : .06;
   x.save(); x.setTransform(1, 0, 0, 1, 0, f.topo); x.beginPath(); x.rect(0, 0, W, H); x.clip(); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
   x.font = `${px}px ${FONTES[tema] ?? FONTES.carta}${RESERVA}`; x.textBaseline = 'middle';
-  const total = blocos.flat().length, passo = px * LINHA, margem = (W - largura * escala) / 2;
+  const total = blocos.flat().length, passo = px * (ENTRELINHA[tema] ?? ENTRELINHA.carta), margem = (W - largura * escala) / 2;
   if (espelhado) x.setTransform(-1, 0, 0, 1, W, f.topo);
   // Hastes de uma linha invadem a vizinha, então a ordem acompanha o contorno de cada letra e não a faixa da linha.
   const letras = []; let y = H / 2 - passo * (total - 1) / 2;
@@ -82,7 +82,7 @@ export function escrevePagina(blocos, { tema, espelhado, x: cx, y: cy, largura, 
       const w = x.measureText(l).width, x0 = tema === 'vozes' || espelhado ? (W - w) / 2 : margem + Math.random() * px * dir, azul = (i + .5) / VERSOS * 255; let esq = x0;
       for (const ch of l) {
         const lc = x.measureText(ch).width, meio = esq + lc / 2, ordem = x.createLinearGradient(x0 - meio, 0, x0 + w - meio, 0); esq += lc; if (ch === ' ') continue;
-        ordem.addColorStop(0, `rgb(0,${antes / soma * 255},${azul})`); ordem.addColorStop(1, `rgb(0,${(antes + w) / soma * 255},${azul})`);
+        ordem.addColorStop(0, `rgb(${CONTORNO},${antes / soma * 255},${azul})`); ordem.addColorStop(1, `rgb(${CONTORNO},${(antes + w) / soma * 255},${azul})`);
         letras.push({ ch, lc, ordem, x: meio, y: y + (Math.random() - .5) * px * .07, gira: (Math.random() - .5) * .06, escorre: espelhado && Math.random() < .3 ? px * (.3 + Math.random() * 1.1) : 0, onde: lc * (Math.random() * .6 - .3) });
       }
       antes += w; y += passo;
@@ -96,7 +96,7 @@ export function escrevePagina(blocos, { tema, espelhado, x: cx, y: cy, largura, 
   // Desenhar e enviar a página toda de uma vez trava um quadro. As letras e depois as faixas da imagem vão aos poucos, e a escrita começa no fim.
   // Ler um ponto do quadro obriga o navegador a desenhar na hora; sem isso ele junta tudo no envio.
   tarefas = [...cada('source-over', ({ ch, lc, ordem, escorre, onde }) => {
-    x.lineWidth = px * .16; x.lineJoin = 'round'; x.fillStyle = x.strokeStyle = ordem; x.strokeText(ch, -lc / 2, 0); x.fillText(ch, -lc / 2, 0); if (escorre) x.fillRect(onde - px * .08, 0, px * .2, escorre + px * .08);
+    x.lineWidth = px * .26; x.lineJoin = 'round'; x.fillStyle = x.strokeStyle = ordem; x.strokeText(ch, -lc / 2, 0); x.fillText(ch, -lc / 2, 0); if (escorre) x.fillRect(onde - px * .08, 0, px * .2, escorre + px * .08);
   }), ...cada('lighter', ({ ch, lc, escorre, onde }) => {
     x.fillStyle = '#f00'; x.fillText(ch, -lc / 2, 0);
     if (tema === 'vozes') { x.globalAlpha = .35; x.fillText(ch, -lc / 2 + px * .02, px * .02); x.globalAlpha = 1; }
