@@ -69,6 +69,27 @@
 
     #cena, #carga, #som, aside, html:not(.viva) .descer { display: none; }
 
+    /* Sem a cena, cada parte ocupa uma tela e cada planeta é um disco com o próprio mapa. */
+    html:not(.viva) { --disco: min(100vw, 76vh); scroll-snap-type: y mandatory; }
+    html:not(.viva) header { position: fixed; left: 0; right: 0; }
+    html:not(.viva) [data-parada] { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; overflow: hidden; scroll-snap-align: start; }
+    html:not(.viva) .pe { position: absolute; left: 0; right: 0; bottom: 0; }
+    html:not(.viva) .manifesto { padding: 80px 0 40px; }
+    html:not(.viva) video { width: min(100vw, 66vh); margin-bottom: 4vh; }
+    html:not(.viva) blockquote { font-size: min(22px, 5.3vw); }
+    html:not(.viva) .mundo::before { content: ''; position: absolute; z-index: -1; top: calc(50% - var(--disco) / 2); right: max(-38vw, 50% - 46vw); width: var(--disco); height: var(--disco); border-radius: 50%; background: radial-gradient(circle at 78% 30%, #0000 12%, #000c 62%, #000), var(--mapa) center / auto 100%; }
+    @media (orientation: portrait) {
+      html:not(.viva) { --disco: min(96vw, 50vh); }
+      html:not(.viva) .mundo { justify-content: flex-end; padding-bottom: 14vh; }
+      html:not(.viva) .mundo::before { top: 12vh; right: -14vw; }
+    }
+    .mundo:nth-of-type(3) { --mapa: url(Assets/Home/Mapas/lua_leve.webp); }
+    .mundo:nth-of-type(4) { --mapa: url(Assets/Home/Mapas/marte_leve.webp); }
+    .mundo:nth-of-type(5) { --mapa: url(Assets/Home/Mapas/jupiter_leve.webp); }
+    .mundo:nth-of-type(6) { --mapa: url(Assets/Home/Mapas/saturno.webp); }
+    .mundo:nth-of-type(7) { --mapa: url(Assets/Home/Mapas/urano.webp); }
+    .mundo:nth-of-type(8) { --mapa: url(Assets/Home/Mapas/netuno.webp); }
+
     .viva body { overflow-x: hidden; }
     .viva #cena { position: fixed; inset: 0; display: block; width: 100%; height: 100vh; height: 100lvh; }
     .viva #carga { position: fixed; left: 50%; top: 50%; display: block; width: 160px; height: 1px; margin-left: -80px; background: #ffffff26; transition: opacity .1s; }
