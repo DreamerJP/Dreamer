@@ -807,6 +807,12 @@
     .viewer-image.zoomable { cursor: grab; }
     .viewer-image.dragging { cursor: grabbing; }
 
+    .viewer-neighbor {
+      position: absolute;
+      opacity: 1;
+      pointer-events: none;
+    }
+
     .viewer-loader {
       position: absolute;
       width: 44px;
@@ -1220,6 +1226,7 @@
     <div class="viewer-stage" id="viewerStage">
       <div class="viewer-loader" id="viewerLoader"></div>
       <img class="viewer-image" id="viewerImage" alt="" />
+      <img class="viewer-image viewer-neighbor" id="viewerNeighbor" alt="" referrerpolicy="no-referrer" />
     </div>
 
     <button class="viewer-nav next" id="viewerNext" aria-label="Próxima imagem (→)">
@@ -1277,6 +1284,7 @@
       baseX: 0,
       baseY: 0,
       pinch: null,
+      neighborSide: 0, // -1 anterior, 1 próxima, 0 nenhuma
       settleTimer: null,
       leaveTimer: null,
       hideTimer: null,
@@ -1758,6 +1766,7 @@
       document.getElementById("viewer").classList.remove("open");
       document.body.style.overflow = "";
       hideViewerUI(true);
+      hideNeighbor();
       cancelProbe();
       if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
     }
@@ -1772,6 +1781,7 @@
       if (index < 0 || index >= state.currentImages.length) return;
       clearTimeout(VIEWER.leaveTimer);
       VIEWER.leaveTimer = null;
+      if (index !== VIEWER.index + VIEWER.neighborSide) hideNeighbor();
       VIEWER.index = index;
       resetTransform(still);
       loadViewerImage();
@@ -1803,6 +1813,8 @@
 
       el.classList.remove("loaded");
       loader.style.display = "block";
+      // Fixa a posição inicial: foto em cache carrega antes do próximo quadro e viria deslizando da posição da anterior.
+      el.getBoundingClientRect();
 
       const probe = startProbe(img.preview);
       probe.onload = () => {
@@ -1813,12 +1825,14 @@
         el.classList.add("loaded");
         VIEWER.canLoadFull = img.full !== img.preview
           && Math.max(probe.naturalWidth, probe.naturalHeight) >= PREVIEW_SIZE;
-        applyTransform();
+        applyTransform(VIEWER.neighborSide !== 0);
+        el.decode().catch(() => { }).then(releaseNeighbor);
         preloadAdjacent();
         loadFullImage();
       };
       probe.onerror = () => {
         if (VIEWER.probe !== probe) return;
+        releaseNeighbor();
         loader.style.display = "none";
         el.alt = "Imagem indisponível";
         el.removeAttribute("src");
@@ -1967,8 +1981,33 @@
     }
 
     function endGesture() {
+      if (VIEWER.gesture === "swipe") placeNeighbor(0, false);
       VIEWER.gesture = null;
       settleImage();
+    }
+
+    function showNeighbor(side) {
+      const el = document.getElementById("viewerNeighbor");
+      const img = state.currentImages[VIEWER.index + side];
+      VIEWER.neighborSide = side;
+      // Sem esvaziar, a foto anterior continua visível até a nova carregar.
+      el.removeAttribute("src");
+      if (img) el.src = img.preview;
+    }
+
+    function placeNeighbor(dx, still) {
+      const el = document.getElementById("viewerNeighbor");
+      el.style.transform = `translateX(calc(${dx}px + ${VIEWER.neighborSide * 100}vw))`;
+      el.classList.toggle("still", still);
+    }
+
+    function hideNeighbor() {
+      VIEWER.neighborSide = 0;
+      document.getElementById("viewerNeighbor").removeAttribute("src");
+    }
+
+    function releaseNeighbor() {
+      if (VIEWER.gesture !== "swipe" && !VIEWER.leaveTimer) hideNeighbor();
     }
 
     function dragTo(point) {
@@ -1993,10 +2032,13 @@
         if (Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
         VIEWER.gesture = Math.abs(dx) > Math.abs(dy) ? "swipe" : null;
         if (!VIEWER.gesture) return;
+        hideNeighbor();
       }
-      const hasNeighbor = state.currentImages[VIEWER.index + (dx < 0 ? 1 : -1)];
-      VIEWER.offsetX = hasNeighbor ? dx : dx / 3;
+      const side = dx < 0 ? 1 : -1;
+      if (side !== VIEWER.neighborSide) showNeighbor(side);
+      VIEWER.offsetX = state.currentImages[VIEWER.index + side] ? dx : dx / 3;
       applyTransform();
+      placeNeighbor(VIEWER.offsetX, true);
     }
 
     function endSwipe(point) {
@@ -2009,7 +2051,8 @@
       VIEWER.gesture = null;
       VIEWER.offsetX = Math.sign(dx) * document.getElementById("viewerStage").clientWidth;
       applyTransform();
-      VIEWER.leaveTimer = setTimeout(() => showImage(target, true), 200);
+      placeNeighbor(VIEWER.offsetX, false);
+      VIEWER.leaveTimer = setTimeout(() => showImage(target, true), 250);
     }
 
     function downloadImage() {
@@ -2117,6 +2160,7 @@
         if (e.touches.length === 1) {
           startGesture(VIEWER.zoom > 1 ? "drag" : "press", e.touches[0]);
         } else if (e.touches.length === 2) {
+          endGesture();
           VIEWER.gesture = "pinch";
           VIEWER.pinch = readPinch(e.touches);
         }
