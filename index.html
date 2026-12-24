@@ -1065,6 +1065,11 @@
         text-shadow: 0 0 30px var(--accent-soft);
       }
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.25s; }
+    }
   </style>
 </head>
 

@@ -1122,6 +1122,14 @@
       outline-offset: 2px;
       border-radius: 4px;
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.25s; }
+      ::view-transition-group(pagina-atual) { z-index: 1; }
+      .nav { view-transition-name: menu; }
+      .nav-links a.active { view-transition-name: pagina-atual; }
+    }
   </style>
 </head>
 
