@@ -10,8 +10,8 @@
       "anilist": 200230,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Kaikigumi/Kaikigumi1.jpg",
-        "./Assets/Animes/Imagens/Kaikigumi/Kaikigumi2.jpg"
+        "./Assets/Animes/Imagens/Kaikigumi/Kaikigumi1.webp",
+        "./Assets/Animes/Imagens/Kaikigumi/Kaikigumi2.webp"
       ],
       "parts": [
         {"anilist":200230,"label":"1ª temporada","title":"Let's go KAIKIGUMI","type":"TV","episodes":12,"date":"2026-07-05","addedAt":"2026-11-13"}
@@ -27,8 +27,8 @@
       "anilist": 178433,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Mynoghra/Mynoghra1.jpg",
-        "./Assets/Animes/Imagens/Mynoghra/Mynoghra2.jpg"
+        "./Assets/Animes/Imagens/Mynoghra/Mynoghra1.webp",
+        "./Assets/Animes/Imagens/Mynoghra/Mynoghra2.webp"
       ],
       "parts": [
         {"anilist":178433,"label":"1ª temporada","title":"Apocalypse Bringer Mynoghra: World Conquest Starts with the Civilization of Ruin","type":"TV","episodes":13,"date":"2025-07-06","addedAt":"2026-11-13"}
@@ -44,9 +44,9 @@
       "anilist": 180523,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Yasei_no_Last_Boss/Yasei_no_Last_Boss1.jpg",
-        "./Assets/Animes/Imagens/Yasei_no_Last_Boss/Yasei_no_Last_Boss2.jpg",
-        "./Assets/Animes/Imagens/Yasei_no_Last_Boss/Yasei_no_Last_Boss3.jpg"
+        "./Assets/Animes/Imagens/Yasei_no_Last_Boss/Yasei_no_Last_Boss1.webp",
+        "./Assets/Animes/Imagens/Yasei_no_Last_Boss/Yasei_no_Last_Boss2.webp",
+        "./Assets/Animes/Imagens/Yasei_no_Last_Boss/Yasei_no_Last_Boss3.webp"
       ],
       "parts": [
         {"anilist":180523,"label":"1ª temporada","title":"A Wild Last Boss Appeared!","type":"ONA","episodes":12,"date":"2025-09-27","addedAt":"2026-11-13"}
@@ -62,9 +62,9 @@
       "anilist": 184322,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Mugen_Gacha/Mugen_Gacha1.jpg",
-        "./Assets/Animes/Imagens/Mugen_Gacha/Mugen_Gacha2.jpg",
-        "./Assets/Animes/Imagens/Mugen_Gacha/Mugen_Gacha3.jpg"
+        "./Assets/Animes/Imagens/Mugen_Gacha/Mugen_Gacha1.webp",
+        "./Assets/Animes/Imagens/Mugen_Gacha/Mugen_Gacha2.webp",
+        "./Assets/Animes/Imagens/Mugen_Gacha/Mugen_Gacha3.webp"
       ],
       "parts": [
         {"anilist":184322,"label":"1ª temporada","title":"My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!","type":"TV","episodes":12,"date":"2025-10-03","addedAt":"2026-11-13"}
@@ -81,8 +81,8 @@
       "updated": "2026-11-13",
       "images": [
         "./Assets/Animes/Imagens/Yami_Healer/Yami_Healer1.jpg",
-        "./Assets/Animes/Imagens/Yami_Healer/Yami_Healer2.jpg",
-        "./Assets/Animes/Imagens/Yami_Healer/Yami_Healer3.jpg"
+        "./Assets/Animes/Imagens/Yami_Healer/Yami_Healer2.webp",
+        "./Assets/Animes/Imagens/Yami_Healer/Yami_Healer3.webp"
       ],
       "parts": [
         {"anilist":175872,"label":"1ª temporada","title":"The Brilliant Healer's New Life in the Shadows","type":"TV","episodes":12,"date":"2025-04-03","addedAt":"2026-11-13"}
@@ -99,8 +99,8 @@
       "updated": "2026-11-13",
       "images": [
         "./Assets/Animes/Imagens/Salaryman_Isekai/Salaryman_Isekai1.jpg",
-        "./Assets/Animes/Imagens/Salaryman_Isekai/Salaryman_Isekai2.jpg",
-        "./Assets/Animes/Imagens/Salaryman_Isekai/Salaryman_Isekai3.jpg"
+        "./Assets/Animes/Imagens/Salaryman_Isekai/Salaryman_Isekai2.webp",
+        "./Assets/Animes/Imagens/Salaryman_Isekai/Salaryman_Isekai3.webp"
       ],
       "parts": [
         {"anilist":179689,"label":"1ª temporada","title":"Headhunted to Another World: From Salaryman to Big Four!","type":"ONA","episodes":12,"date":"2025-01-01","addedAt":"2026-11-13"}
@@ -116,9 +116,9 @@
       "anilist": 163135,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Maou_2099/Maou_2099-1.jpg",
-        "./Assets/Animes/Imagens/Maou_2099/Maou_2099-2.jpg",
-        "./Assets/Animes/Imagens/Maou_2099/Maou_2099-3.jpg"
+        "./Assets/Animes/Imagens/Maou_2099/Maou_2099-1.webp",
+        "./Assets/Animes/Imagens/Maou_2099/Maou_2099-2.webp",
+        "./Assets/Animes/Imagens/Maou_2099/Maou_2099-3.webp"
       ],
       "parts": [
         {"anilist":163135,"label":"1ª temporada","title":"DEMON LORD 2099","type":"TV","episodes":12,"date":"2024-10-13","addedAt":"2026-11-13"}
@@ -134,9 +134,9 @@
       "anilist": 131083,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Mieruko-chan/Mieruko-chan1.jpg",
-        "./Assets/Animes/Imagens/Mieruko-chan/Mieruko-chan2.jpg",
-        "./Assets/Animes/Imagens/Mieruko-chan/Mieruko-chan3.jpg"
+        "./Assets/Animes/Imagens/Mieruko-chan/Mieruko-chan1.webp",
+        "./Assets/Animes/Imagens/Mieruko-chan/Mieruko-chan2.webp",
+        "./Assets/Animes/Imagens/Mieruko-chan/Mieruko-chan3.webp"
       ],
       "parts": [
         {"anilist":131083,"label":"1ª temporada","title":"Mieruko-chan","type":"TV","episodes":12,"date":"2021-10-03","addedAt":"2026-11-13"}
@@ -152,10 +152,10 @@
       "anilist": 178869,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Clevatess/Clevatess1.jpg",
+        "./Assets/Animes/Imagens/Clevatess/Clevatess1.webp",
         "./Assets/Animes/Imagens/Clevatess/Clevatess2.jpg",
-        "./Assets/Animes/Imagens/Clevatess/Clevatess3.jpg",
-        "./Assets/Animes/Imagens/Clevatess/Clevatess4.jpg"
+        "./Assets/Animes/Imagens/Clevatess/Clevatess3.webp",
+        "./Assets/Animes/Imagens/Clevatess/Clevatess4.webp"
       ],
       "parts": [
         {"anilist":178869,"label":"1ª temporada","title":"Clevatess","type":"TV","episodes":12,"date":"2025-07-02","addedAt":"2026-11-13"}
@@ -171,9 +171,9 @@
       "anilist": 163076,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Villainess_Level_99/Villainess_Level_99-1.jpg",
-        "./Assets/Animes/Imagens/Villainess_Level_99/Villainess_Level_99-2.jpg",
-        "./Assets/Animes/Imagens/Villainess_Level_99/Villainess_Level_99-3.jpg"
+        "./Assets/Animes/Imagens/Villainess_Level_99/Villainess_Level_99-1.webp",
+        "./Assets/Animes/Imagens/Villainess_Level_99/Villainess_Level_99-2.webp",
+        "./Assets/Animes/Imagens/Villainess_Level_99/Villainess_Level_99-3.webp"
       ],
       "parts": [
         {"anilist":163076,"label":"1ª temporada","title":"Villainess Level 99: I May Be the Hidden Boss but I'm Not the Demon Lord","type":"TV","episodes":12,"date":"2024-01-09","addedAt":"2026-11-13"}
@@ -189,9 +189,9 @@
       "anilist": 185544,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Tsuihousha_Shokudou/Tsuihousha_Shokudou1.jpg",
-        "./Assets/Animes/Imagens/Tsuihousha_Shokudou/Tsuihousha_Shokudou2.jpg",
-        "./Assets/Animes/Imagens/Tsuihousha_Shokudou/Tsuihousha_Shokudou3.jpg"
+        "./Assets/Animes/Imagens/Tsuihousha_Shokudou/Tsuihousha_Shokudou1.webp",
+        "./Assets/Animes/Imagens/Tsuihousha_Shokudou/Tsuihousha_Shokudou2.webp",
+        "./Assets/Animes/Imagens/Tsuihousha_Shokudou/Tsuihousha_Shokudou3.webp"
       ],
       "parts": [
         {"anilist":185544,"label":"1ª temporada","title":"Welcome to the Outcast's Restaurant!","type":"TV","episodes":12,"date":"2025-07-04","addedAt":"2026-11-13"}
@@ -207,11 +207,11 @@
       "anilist": 5680,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/K-ON/K-ON1.jpg",
-        "./Assets/Animes/Imagens/K-ON/K-ON2.jpg",
-        "./Assets/Animes/Imagens/K-ON/K-ON3.jpg",
-        "./Assets/Animes/Imagens/K-ON/K-ON4.jpg",
-        "./Assets/Animes/Imagens/K-ON/K-ON5.jpg"
+        "./Assets/Animes/Imagens/K-ON/K-ON1.webp",
+        "./Assets/Animes/Imagens/K-ON/K-ON2.webp",
+        "./Assets/Animes/Imagens/K-ON/K-ON3.webp",
+        "./Assets/Animes/Imagens/K-ON/K-ON4.webp",
+        "./Assets/Animes/Imagens/K-ON/K-ON5.webp"
       ],
       "parts": [
         {"anilist":5680,"label":"1ª temporada","title":"K-ON!","type":"TV","episodes":13,"date":"2009-04-03","addedAt":"2026-11-13"}
@@ -227,11 +227,11 @@
       "anilist": 14741,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Chuunibyou/Chuunibyou1.jpg",
-        "./Assets/Animes/Imagens/Chuunibyou/Chuunibyou2.jpg",
-        "./Assets/Animes/Imagens/Chuunibyou/Chuunibyou3.jpg",
-        "./Assets/Animes/Imagens/Chuunibyou/Chuunibyou4.jpg",
-        "./Assets/Animes/Imagens/Chuunibyou/Chuunibyou5.jpg"
+        "./Assets/Animes/Imagens/Chuunibyou/Chuunibyou1.webp",
+        "./Assets/Animes/Imagens/Chuunibyou/Chuunibyou2.webp",
+        "./Assets/Animes/Imagens/Chuunibyou/Chuunibyou3.webp",
+        "./Assets/Animes/Imagens/Chuunibyou/Chuunibyou4.webp",
+        "./Assets/Animes/Imagens/Chuunibyou/Chuunibyou5.webp"
       ],
       "parts": [
         {"anilist":14741,"label":"1ª temporada","title":"Love, Chunibyo & Other Delusions","type":"TV","episodes":12,"date":"2012-10-04","addedAt":"2026-11-13"}
@@ -247,9 +247,9 @@
       "anilist": 197715,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/LV999_no_Murabito/LV999_no_Murabito1.jpg",
-        "./Assets/Animes/Imagens/LV999_no_Murabito/LV999_no_Murabito2.jpg",
-        "./Assets/Animes/Imagens/LV999_no_Murabito/LV999_no_Murabito3.jpg"
+        "./Assets/Animes/Imagens/LV999_no_Murabito/LV999_no_Murabito1.webp",
+        "./Assets/Animes/Imagens/LV999_no_Murabito/LV999_no_Murabito2.webp",
+        "./Assets/Animes/Imagens/LV999_no_Murabito/LV999_no_Murabito3.webp"
       ],
       "parts": [
         {"anilist":197715,"label":"1ª temporada","title":"The Villager of Level 999","type":"ONA","episodes":12,"date":"2026-07-02","addedAt":"2026-11-13"}
@@ -265,11 +265,11 @@
       "anilist": 97986,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Made_in_Abyss/Made_in_Abyss1.jpg",
+        "./Assets/Animes/Imagens/Made_in_Abyss/Made_in_Abyss1.webp",
         "./Assets/Animes/Imagens/Made_in_Abyss/Made_in_Abyss2.jpg",
-        "./Assets/Animes/Imagens/Made_in_Abyss/Made_in_Abyss3.jpg",
-        "./Assets/Animes/Imagens/Made_in_Abyss/Made_in_Abyss4.jpg",
-        "./Assets/Animes/Imagens/Made_in_Abyss/Made_in_Abyss5.jpg"
+        "./Assets/Animes/Imagens/Made_in_Abyss/Made_in_Abyss3.webp",
+        "./Assets/Animes/Imagens/Made_in_Abyss/Made_in_Abyss4.webp",
+        "./Assets/Animes/Imagens/Made_in_Abyss/Made_in_Abyss5.webp"
       ],
       "parts": [
         {"anilist":97986,"label":"1ª temporada","title":"Made in Abyss","type":"TV","episodes":13,"date":"2017-07-07","addedAt":"2026-11-13"},
@@ -287,12 +287,12 @@
       "anilist": 101280,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/TensuraNikki/tensuranikki1.jpg",
-        "./Assets/Animes/Imagens/TensuraNikki/tensuranikki2.jpg",
+        "./Assets/Animes/Imagens/TensuraNikki/tensuranikki1.webp",
+        "./Assets/Animes/Imagens/TensuraNikki/tensuranikki2.webp",
         "./Assets/Animes/Imagens/TensuraNikki/tensuranikki3.jpg",
         "./Assets/Animes/Imagens/TensuraNikki/tensuranikki4.jpg",
-        "./Assets/Animes/Imagens/TensuraNikki/tensuranikki5.jpg",
-        "./Assets/Animes/Imagens/TensuraNikki/tensuranikki6.jpg"
+        "./Assets/Animes/Imagens/TensuraNikki/tensuranikki5.webp",
+        "./Assets/Animes/Imagens/TensuraNikki/tensuranikki6.webp"
       ],
       "parts": [
         {"anilist":101280,"label":"1ª temporada","title":"That Time I Got Reincarnated as a Slime","type":"TV","episodes":24,"date":"2018-10-02","addedAt":null},
@@ -318,10 +318,10 @@
       "anilist": 150583,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Yofukashi_no_Uta/yofukashinouta1.jpg",
-        "./Assets/Animes/Imagens/Yofukashi_no_Uta/yofukashinouta2.jpg",
-        "./Assets/Animes/Imagens/Yofukashi_no_Uta/yofukashinouta3.jpg",
-        "./Assets/Animes/Imagens/Yofukashi_no_Uta/yofukashinouta4.jpg",
+        "./Assets/Animes/Imagens/Yofukashi_no_Uta/yofukashinouta1.webp",
+        "./Assets/Animes/Imagens/Yofukashi_no_Uta/yofukashinouta2.webp",
+        "./Assets/Animes/Imagens/Yofukashi_no_Uta/yofukashinouta3.webp",
+        "./Assets/Animes/Imagens/Yofukashi_no_Uta/yofukashinouta4.webp",
         "./Assets/Animes/Imagens/Yofukashi_no_Uta/yofukashinouta5.jpg"
       ],
       "parts": [
@@ -340,11 +340,11 @@
       "anilist": 153288,
       "updated": "2026-11-13",
       "images": [
-        "./Assets/Animes/Imagens/Kaijuu_8-gou/kaijuu8gou1.png",
-        "./Assets/Animes/Imagens/Kaijuu_8-gou/kaijuu8gou2.png",
-        "./Assets/Animes/Imagens/Kaijuu_8-gou/kaijuu8gou3.png",
-        "./Assets/Animes/Imagens/Kaijuu_8-gou/kaijuu8gou4.png",
-        "./Assets/Animes/Imagens/Kaijuu_8-gou/kaijuu8gou5.png"
+        "./Assets/Animes/Imagens/Kaijuu_8-gou/kaijuu8gou1.webp",
+        "./Assets/Animes/Imagens/Kaijuu_8-gou/kaijuu8gou2.webp",
+        "./Assets/Animes/Imagens/Kaijuu_8-gou/kaijuu8gou3.webp",
+        "./Assets/Animes/Imagens/Kaijuu_8-gou/kaijuu8gou4.webp",
+        "./Assets/Animes/Imagens/Kaijuu_8-gou/kaijuu8gou5.webp"
       ],
       "parts": [
         {"anilist":153288,"label":"1ª temporada","title":"Kaiju No. 8","type":"TV","episodes":12,"date":"2024-04-13","addedAt":null},
@@ -365,10 +365,10 @@
       "anilist": 156891,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Saijaku-tamer-wa-gomi-hiroi-no/saijaku-tamer-wa-gomi-hiroi-no1.jpg",
+        "./Assets/Animes/Imagens/Saijaku-tamer-wa-gomi-hiroi-no/saijaku-tamer-wa-gomi-hiroi-no1.webp",
         "./Assets/Animes/Imagens/Saijaku-tamer-wa-gomi-hiroi-no/saijaku-tamer-wa-gomi-hiroi-no2.jpg",
         "./Assets/Animes/Imagens/Saijaku-tamer-wa-gomi-hiroi-no/saijaku-tamer-wa-gomi-hiroi-no3.jpg",
-        "./Assets/Animes/Imagens/Saijaku-tamer-wa-gomi-hiroi-no/saijaku-tamer-wa-gomi-hiroi-no4.jpg"
+        "./Assets/Animes/Imagens/Saijaku-tamer-wa-gomi-hiroi-no/saijaku-tamer-wa-gomi-hiroi-no4.webp"
       ],
       "parts": [
         {"anilist":156891,"label":"1ª temporada","title":"The Weakest Tamer Began a Journey to Pick Up Trash","type":"TV","episodes":12,"date":"2024-01-12","addedAt":null}
@@ -384,10 +384,10 @@
       "anilist": 126546,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Seirei%20Gensouki/SeireiGensouki1.jpg",
-        "./Assets/Animes/Imagens/Seirei%20Gensouki/SeireiGensouki2.jpg",
-        "./Assets/Animes/Imagens/Seirei%20Gensouki/SeireiGensouki3.jpg",
-        "./Assets/Animes/Imagens/Seirei%20Gensouki/SeireiGensouki4.jpg"
+        "./Assets/Animes/Imagens/Seirei%20Gensouki/SeireiGensouki1.webp",
+        "./Assets/Animes/Imagens/Seirei%20Gensouki/SeireiGensouki2.webp",
+        "./Assets/Animes/Imagens/Seirei%20Gensouki/SeireiGensouki3.webp",
+        "./Assets/Animes/Imagens/Seirei%20Gensouki/SeireiGensouki4.webp"
       ],
       "parts": [
         {"anilist":126546,"label":"1ª temporada","title":"Seirei Gensouki: Spirit Chronicles","type":"TV","episodes":12,"date":"2021-07-06","addedAt":null}
@@ -404,10 +404,10 @@
       "updated": null,
       "images": [
         "./Assets/Animes/Imagens/Mononogatari/Mononogatari1.jpg",
-        "./Assets/Animes/Imagens/Mononogatari/Mononogatari2.jpg",
-        "./Assets/Animes/Imagens/Mononogatari/Mononogatari3.jpg",
-        "./Assets/Animes/Imagens/Mononogatari/Mononogatari4.jpg",
-        "./Assets/Animes/Imagens/Mononogatari/Mononogatari5.jpg"
+        "./Assets/Animes/Imagens/Mononogatari/Mononogatari2.webp",
+        "./Assets/Animes/Imagens/Mononogatari/Mononogatari3.webp",
+        "./Assets/Animes/Imagens/Mononogatari/Mononogatari4.webp",
+        "./Assets/Animes/Imagens/Mononogatari/Mononogatari5.webp"
       ],
       "parts": [
         {"anilist":141785,"label":"1ª temporada","title":"Malevolent Spirits: Mononogatari","type":"TV","episodes":12,"date":"2023-01-10","addedAt":null},
@@ -424,14 +424,14 @@
       "anilist": 19815,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/No_Game_No_Life/nogamenolife1.jpg",
+        "./Assets/Animes/Imagens/No_Game_No_Life/nogamenolife1.webp",
         "./Assets/Animes/Imagens/No_Game_No_Life/nogamenolife2.jpg",
-        "./Assets/Animes/Imagens/No_Game_No_Life/nogamenolife3.jpg",
-        "./Assets/Animes/Imagens/No_Game_No_Life/nogamenolife4.jpg",
-        "./Assets/Animes/Imagens/No_Game_No_Life/nogamenolife5.jpg",
-        "./Assets/Animes/Imagens/No_Game_No_Life_Zero/nogamenolifezero1.png",
-        "./Assets/Animes/Imagens/No_Game_No_Life_Zero/nogamenolifezero2.png",
-        "./Assets/Animes/Imagens/No_Game_No_Life_Zero/nogamenolifezero3.png"
+        "./Assets/Animes/Imagens/No_Game_No_Life/nogamenolife3.webp",
+        "./Assets/Animes/Imagens/No_Game_No_Life/nogamenolife4.webp",
+        "./Assets/Animes/Imagens/No_Game_No_Life/nogamenolife5.webp",
+        "./Assets/Animes/Imagens/No_Game_No_Life_Zero/nogamenolifezero1.webp",
+        "./Assets/Animes/Imagens/No_Game_No_Life_Zero/nogamenolifezero2.webp",
+        "./Assets/Animes/Imagens/No_Game_No_Life_Zero/nogamenolifezero3.webp"
       ],
       "parts": [
         {"anilist":19815,"label":"1ª temporada","title":"No Game, No Life","type":"TV","episodes":12,"date":"2014-04-09","addedAt":null},
@@ -450,10 +450,10 @@
       "updated": null,
       "images": [
         "./Assets/Animes/Imagens/ChiyuMahou/chiyumahou1.jpg",
-        "./Assets/Animes/Imagens/ChiyuMahou/chiyumahou2.jpg",
-        "./Assets/Animes/Imagens/ChiyuMahou/chiyumahou3.jpg",
-        "./Assets/Animes/Imagens/ChiyuMahou/chiyumahou4.jpg",
-        "./Assets/Animes/Imagens/ChiyuMahou/chiyumahou5.jpg"
+        "./Assets/Animes/Imagens/ChiyuMahou/chiyumahou2.webp",
+        "./Assets/Animes/Imagens/ChiyuMahou/chiyumahou3.webp",
+        "./Assets/Animes/Imagens/ChiyuMahou/chiyumahou4.webp",
+        "./Assets/Animes/Imagens/ChiyuMahou/chiyumahou5.webp"
       ],
       "parts": [
         {"anilist":137908,"label":"1ª temporada","title":"The Wrong Way to Use Healing Magic","type":"TV","episodes":13,"date":"2024-01-06","addedAt":null}
@@ -469,11 +469,11 @@
       "anilist": 145260,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Kuro_no_Shoukanshi/kuronoshoukanshi1.jpg",
-        "./Assets/Animes/Imagens/Kuro_no_Shoukanshi/kuronoshoukanshi2.jpg",
-        "./Assets/Animes/Imagens/Kuro_no_Shoukanshi/kuronoshoukanshi3.jpg",
+        "./Assets/Animes/Imagens/Kuro_no_Shoukanshi/kuronoshoukanshi1.webp",
+        "./Assets/Animes/Imagens/Kuro_no_Shoukanshi/kuronoshoukanshi2.webp",
+        "./Assets/Animes/Imagens/Kuro_no_Shoukanshi/kuronoshoukanshi3.webp",
         "./Assets/Animes/Imagens/Kuro_no_Shoukanshi/kuronoshoukanshi4.jpg",
-        "./Assets/Animes/Imagens/Kuro_no_Shoukanshi/kuronoshoukanshi5.jpg"
+        "./Assets/Animes/Imagens/Kuro_no_Shoukanshi/kuronoshoukanshi5.webp"
       ],
       "parts": [
         {"anilist":145260,"label":"1ª temporada","title":"Black Summoner","type":"TV","episodes":12,"date":"2022-07-09","addedAt":null}
@@ -489,9 +489,9 @@
       "anilist": 2236,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Toki_wo_Kakeru_Shoujo/tokiwokakerushoujo1.png",
-        "./Assets/Animes/Imagens/Toki_wo_Kakeru_Shoujo/tokiwokakerushoujo2.png",
-        "./Assets/Animes/Imagens/Toki_wo_Kakeru_Shoujo/tokiwokakerushoujo3.png"
+        "./Assets/Animes/Imagens/Toki_wo_Kakeru_Shoujo/tokiwokakerushoujo1.webp",
+        "./Assets/Animes/Imagens/Toki_wo_Kakeru_Shoujo/tokiwokakerushoujo2.webp",
+        "./Assets/Animes/Imagens/Toki_wo_Kakeru_Shoujo/tokiwokakerushoujo3.webp"
       ],
       "parts": [
         {"anilist":2236,"label":"Filme","title":"The Girl Who Leapt Through Time","type":"MOVIE","episodes":1,"date":"2006-07-15","addedAt":null}
@@ -507,12 +507,12 @@
       "anilist": 20954,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi1.jpg",
-        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi2.png",
-        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi3.jpg",
-        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi4.jpg",
-        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi5.jpg",
-        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi6.jpg"
+        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi1.webp",
+        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi2.webp",
+        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi3.webp",
+        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi4.webp",
+        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi5.webp",
+        "./Assets/Animes/Imagens/Koe_no_Katachi/koenokatachi6.webp"
       ],
       "parts": [
         {"anilist":20954,"label":"Filme","title":"A Silent Voice","type":"MOVIE","episodes":1,"date":"2016-09-17","addedAt":null}
@@ -528,12 +528,12 @@
       "anilist": 20968,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokor5.jpg",
-        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokoro1.jpg",
-        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokoro2.png",
-        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokoro3.jpg",
-        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokoro4.jpg",
-        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokoro6.jpg"
+        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokor5.webp",
+        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokoro1.webp",
+        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokoro2.webp",
+        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokoro3.webp",
+        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokoro4.webp",
+        "./Assets/Animes/Imagens/Kokoro_ga_Sakebitagatterun_Da/kokoro6.webp"
       ],
       "parts": [
         {"anilist":20968,"label":"Filme","title":"The Anthem of the Heart","type":"MOVIE","episodes":1,"date":"2015-09-19","addedAt":null}
@@ -549,12 +549,12 @@
       "anilist": 21519,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa1.jpeg",
-        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa2.jpeg",
-        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa3.jpeg",
-        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa4.jpeg",
-        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa5.jpeg",
-        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa6.jpeg"
+        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa1.webp",
+        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa2.webp",
+        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa3.webp",
+        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa4.webp",
+        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa5.webp",
+        "./Assets/Animes/Imagens/Kimi_no_na_wa/kiminonawa6.webp"
       ],
       "parts": [
         {"anilist":21519,"label":"Filme","title":"Your Name.","type":"MOVIE","episodes":1,"date":"2016-08-26","addedAt":null}
@@ -570,11 +570,11 @@
       "anilist": 154587,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Sousou_no_Frieren/sousounofrieren1.png",
-        "./Assets/Animes/Imagens/Sousou_no_Frieren/sousounofrieren2.png",
-        "./Assets/Animes/Imagens/Sousou_no_Frieren/sousounofrieren3.png",
-        "./Assets/Animes/Imagens/Sousou_no_Frieren/sousounofrieren4.png",
-        "./Assets/Animes/Imagens/Sousou_no_Frieren/sousounofrieren5.png"
+        "./Assets/Animes/Imagens/Sousou_no_Frieren/sousounofrieren1.webp",
+        "./Assets/Animes/Imagens/Sousou_no_Frieren/sousounofrieren2.webp",
+        "./Assets/Animes/Imagens/Sousou_no_Frieren/sousounofrieren3.webp",
+        "./Assets/Animes/Imagens/Sousou_no_Frieren/sousounofrieren4.webp",
+        "./Assets/Animes/Imagens/Sousou_no_Frieren/sousounofrieren5.webp"
       ],
       "parts": [
         {"anilist":154587,"label":"1ª temporada","title":"Frieren: Beyond Journey’s End","type":"TV","episodes":28,"date":"2023-09-29","addedAt":null}
@@ -590,13 +590,13 @@
       "anilist": 148465,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill1.jpg",
-        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill2.png",
-        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill3.jpg",
-        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill4.jpg",
-        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill5.jpg",
+        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill1.webp",
+        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill2.webp",
+        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill3.webp",
+        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill4.webp",
+        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill5.webp",
         "./Assets/Animes/Imagens/UniqueSkill/uniqueskill6.jpg",
-        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill7.jpg"
+        "./Assets/Animes/Imagens/UniqueSkill/uniqueskill7.webp"
       ],
       "parts": [
         {"anilist":148465,"label":"1ª temporada","title":"My Unique Skill Makes Me OP even at Level 1","type":"TV","episodes":12,"date":"2023-07-08","addedAt":null}
@@ -612,10 +612,10 @@
       "anilist": 106479,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/DefenseMax/defensemax1.jpg",
-        "./Assets/Animes/Imagens/DefenseMax/defensemax2.jpg",
-        "./Assets/Animes/Imagens/DefenseMax/defensemax3.jpg",
-        "./Assets/Animes/Imagens/DefenseMax/defensemax4.jpg"
+        "./Assets/Animes/Imagens/DefenseMax/defensemax1.webp",
+        "./Assets/Animes/Imagens/DefenseMax/defensemax2.webp",
+        "./Assets/Animes/Imagens/DefenseMax/defensemax3.webp",
+        "./Assets/Animes/Imagens/DefenseMax/defensemax4.webp"
       ],
       "parts": [
         {"anilist":106479,"label":"1ª temporada","title":"BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.","type":"TV","episodes":12,"date":"2020-01-08","addedAt":null},
@@ -632,10 +632,10 @@
       "anilist": 141879,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/HerbivorousDragon/herbivorousdragon1.jpg",
-        "./Assets/Animes/Imagens/HerbivorousDragon/herbivorousdragon2.png",
-        "./Assets/Animes/Imagens/HerbivorousDragon/herbivorousdragon3.jpg",
-        "./Assets/Animes/Imagens/HerbivorousDragon/herbivorousdragon4.jpg"
+        "./Assets/Animes/Imagens/HerbivorousDragon/herbivorousdragon1.webp",
+        "./Assets/Animes/Imagens/HerbivorousDragon/herbivorousdragon2.webp",
+        "./Assets/Animes/Imagens/HerbivorousDragon/herbivorousdragon3.webp",
+        "./Assets/Animes/Imagens/HerbivorousDragon/herbivorousdragon4.webp"
       ],
       "parts": [
         {"anilist":141879,"label":"1ª temporada","title":"A Herbivorous Dragon of 5,000 Years Gets Unfairly Villainized","type":"ONA","episodes":12,"date":"2022-07-30","addedAt":null},
@@ -652,9 +652,9 @@
       "anilist": 152137,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Isekai_Shikkaku/isekaishikkaku1.jpg",
-        "./Assets/Animes/Imagens/Isekai_Shikkaku/isekaishikkaku2.png",
-        "./Assets/Animes/Imagens/Isekai_Shikkaku/isekaishikkaku3.jpg"
+        "./Assets/Animes/Imagens/Isekai_Shikkaku/isekaishikkaku1.webp",
+        "./Assets/Animes/Imagens/Isekai_Shikkaku/isekaishikkaku2.webp",
+        "./Assets/Animes/Imagens/Isekai_Shikkaku/isekaishikkaku3.webp"
       ],
       "parts": [
         {"anilist":152137,"label":"1ª temporada","title":"No Longer Allowed in Another World","type":"TV","episodes":12,"date":"2024-07-09","addedAt":null}
@@ -670,9 +670,9 @@
       "anilist": 163292,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/TheOssan/TheOssan1.jpg",
-        "./Assets/Animes/Imagens/TheOssan/TheOssan2.jpg",
-        "./Assets/Animes/Imagens/TheOssan/TheOssan3.png"
+        "./Assets/Animes/Imagens/TheOssan/TheOssan1.webp",
+        "./Assets/Animes/Imagens/TheOssan/TheOssan2.webp",
+        "./Assets/Animes/Imagens/TheOssan/TheOssan3.webp"
       ],
       "parts": [
         {"anilist":163292,"label":"1ª temporada","title":"The Ossan Newbie Adventurer, Trained to Death by the Most Powerful Party, Became Invincible","type":"TV","episodes":12,"date":"2024-07-02","addedAt":null}
@@ -688,11 +688,11 @@
       "anilist": 170695,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Parry/Parry1.jpg",
-        "./Assets/Animes/Imagens/Parry/Parry2.png",
-        "./Assets/Animes/Imagens/Parry/Parry3.png",
-        "./Assets/Animes/Imagens/Parry/Parry4.jpg",
-        "./Assets/Animes/Imagens/Parry/Parry5.jpg"
+        "./Assets/Animes/Imagens/Parry/Parry1.webp",
+        "./Assets/Animes/Imagens/Parry/Parry2.webp",
+        "./Assets/Animes/Imagens/Parry/Parry3.webp",
+        "./Assets/Animes/Imagens/Parry/Parry4.webp",
+        "./Assets/Animes/Imagens/Parry/Parry5.webp"
       ],
       "parts": [
         {"anilist":170695,"label":"1ª temporada","title":"I Parry Everything","type":"TV","episodes":12,"date":"2024-07-05","addedAt":null}
@@ -708,9 +708,9 @@
       "anilist": 170130,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Lv2Cheat/lv2cheat1.jpg",
-        "./Assets/Animes/Imagens/Lv2Cheat/lv2cheat2.png",
-        "./Assets/Animes/Imagens/Lv2Cheat/lv2cheat3.jpg"
+        "./Assets/Animes/Imagens/Lv2Cheat/lv2cheat1.webp",
+        "./Assets/Animes/Imagens/Lv2Cheat/lv2cheat2.webp",
+        "./Assets/Animes/Imagens/Lv2Cheat/lv2cheat3.webp"
       ],
       "parts": [
         {"anilist":170130,"label":"1ª temporada","title":"Chillin' in Another World with Level 2 Super Cheat Powers","type":"TV","episodes":12,"date":"2024-04-08","addedAt":null}
@@ -726,10 +726,10 @@
       "anilist": 101165,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Goblin_Slayer/goblinslayer1.jpg",
-        "./Assets/Animes/Imagens/Goblin_Slayer/goblinslayer2.jpg",
-        "./Assets/Animes/Imagens/Goblin_Slayer/goblinslayer3.jpg",
-        "./Assets/Animes/Imagens/Goblin_Slayer/goblinslayer4.jpg"
+        "./Assets/Animes/Imagens/Goblin_Slayer/goblinslayer1.webp",
+        "./Assets/Animes/Imagens/Goblin_Slayer/goblinslayer2.webp",
+        "./Assets/Animes/Imagens/Goblin_Slayer/goblinslayer3.webp",
+        "./Assets/Animes/Imagens/Goblin_Slayer/goblinslayer4.webp"
       ],
       "parts": [
         {"anilist":101165,"label":"1ª temporada","title":"GOBLIN SLAYER","type":"TV","episodes":12,"date":"2018-10-07","addedAt":null},
@@ -747,10 +747,10 @@
       "anilist": 114108,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Zuihou_de_Zhaohuan_Shi/zuihoudezhaohuanshi1.jpg",
-        "./Assets/Animes/Imagens/Zuihou_de_Zhaohuan_Shi/zuihoudezhaohuanshi2.png",
-        "./Assets/Animes/Imagens/Zuihou_de_Zhaohuan_Shi/zuihoudezhaohuanshi3.jpg",
-        "./Assets/Animes/Imagens/Zuihou_de_Zhaohuan_Shi/zuihoudezhaohuanshi4.jpg",
+        "./Assets/Animes/Imagens/Zuihou_de_Zhaohuan_Shi/zuihoudezhaohuanshi1.webp",
+        "./Assets/Animes/Imagens/Zuihou_de_Zhaohuan_Shi/zuihoudezhaohuanshi2.webp",
+        "./Assets/Animes/Imagens/Zuihou_de_Zhaohuan_Shi/zuihoudezhaohuanshi3.webp",
+        "./Assets/Animes/Imagens/Zuihou_de_Zhaohuan_Shi/zuihoudezhaohuanshi4.webp",
         "./Assets/Animes/Imagens/Zuihou_de_Zhaohuan_Shi/zuihoudezhaohuanshi5.jpg"
       ],
       "parts": [
@@ -767,12 +767,12 @@
       "anilist": 125206,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu1.jpg",
-        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu2.png",
-        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu3.jpg",
-        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu4.png",
-        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu5.jpg",
-        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu6.jpg"
+        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu1.webp",
+        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu2.webp",
+        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu3.webp",
+        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu4.webp",
+        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu5.webp",
+        "./Assets/Animes/Imagens/Tsuki_ga_Michibiku_Isekai_Douchuu/tsukigamichibikuisekaidouchuu6.webp"
       ],
       "parts": [
         {"anilist":125206,"label":"1ª temporada","title":"TSUKIMICHI -Moonlit Fantasy-","type":"TV","episodes":12,"date":"2021-07-07","addedAt":null},
@@ -789,12 +789,12 @@
       "anilist": 107663,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra1.jpg",
-        "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra2.png",
+        "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra1.webp",
+        "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra2.webp",
         "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra3.jpg",
-        "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra4.jpg",
-        "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra5.jpg",
-        "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra6.jpg"
+        "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra4.webp",
+        "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra5.webp",
+        "./Assets/Animes/Imagens/Kanata_no_Astra/kanatanoastra6.webp"
       ],
       "parts": [
         {"anilist":107663,"label":"1ª temporada","title":"ASTRA LOST IN SPACE","type":"TV","episodes":12,"date":"2019-07-03","addedAt":null}
@@ -810,12 +810,12 @@
       "anilist": 112609,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi1.jpg",
-        "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi2.png",
-        "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi3.jpg",
+        "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi1.webp",
+        "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi2.webp",
+        "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi3.webp",
         "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi4.jpg",
-        "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi5.jpg",
-        "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi6.jpg"
+        "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi5.webp",
+        "./Assets/Animes/Imagens/Majo_no_Tabitabi/majonotabitabi6.webp"
       ],
       "parts": [
         {"anilist":112609,"label":"1ª temporada","title":"Wandering Witch: The Journey of Elaina","type":"TV","episodes":12,"date":"2020-10-02","addedAt":null}
@@ -831,11 +831,11 @@
       "anilist": 107956,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/UchiNoKo/uchinoko1.jpg",
-        "./Assets/Animes/Imagens/UchiNoKo/uchinoko2.jpg",
+        "./Assets/Animes/Imagens/UchiNoKo/uchinoko1.webp",
+        "./Assets/Animes/Imagens/UchiNoKo/uchinoko2.webp",
         "./Assets/Animes/Imagens/UchiNoKo/uchinoko3.jpg",
-        "./Assets/Animes/Imagens/UchiNoKo/uchinoko4.jpg",
-        "./Assets/Animes/Imagens/UchiNoKo/uchinoko5.jpg"
+        "./Assets/Animes/Imagens/UchiNoKo/uchinoko4.webp",
+        "./Assets/Animes/Imagens/UchiNoKo/uchinoko5.webp"
       ],
       "parts": [
         {"anilist":107956,"label":"1ª temporada","title":"If It's for My Daughter, I'd Even Defeat a Demon Lord","type":"TV","episodes":12,"date":"2019-07-04","addedAt":null}
@@ -851,10 +851,10 @@
       "anilist": 20920,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/BellCranel/bellcranel1.jpg",
-        "./Assets/Animes/Imagens/BellCranel/bellcranel2.jpg",
-        "./Assets/Animes/Imagens/BellCranel/bellcranel3.jpg",
-        "./Assets/Animes/Imagens/BellCranel/bellcranel4.jpg",
+        "./Assets/Animes/Imagens/BellCranel/bellcranel1.webp",
+        "./Assets/Animes/Imagens/BellCranel/bellcranel2.webp",
+        "./Assets/Animes/Imagens/BellCranel/bellcranel3.webp",
+        "./Assets/Animes/Imagens/BellCranel/bellcranel4.webp",
         "./Assets/Animes/Imagens/BellCranel/bellcranel5.jpg",
         "./Assets/Animes/Imagens/BellCranel/bellcranel6.jpg"
       ],
@@ -872,11 +872,11 @@
       "anilist": 107871,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Princess_Connect_Re_Dive/princessconnectredive1.jpg",
-        "./Assets/Animes/Imagens/Princess_Connect_Re_Dive/princessconnectredive2.jpg",
-        "./Assets/Animes/Imagens/Princess_Connect_Re_Dive/princessconnectredive3.jpg",
-        "./Assets/Animes/Imagens/Princess_Connect_Re_Dive/princessconnectredive4.jpg",
-        "./Assets/Animes/Imagens/Princess_Connect_Re_Dive/princessconnectredive5.jpg"
+        "./Assets/Animes/Imagens/Princess_Connect_Re_Dive/princessconnectredive1.webp",
+        "./Assets/Animes/Imagens/Princess_Connect_Re_Dive/princessconnectredive2.webp",
+        "./Assets/Animes/Imagens/Princess_Connect_Re_Dive/princessconnectredive3.webp",
+        "./Assets/Animes/Imagens/Princess_Connect_Re_Dive/princessconnectredive4.webp",
+        "./Assets/Animes/Imagens/Princess_Connect_Re_Dive/princessconnectredive5.webp"
       ],
       "parts": [
         {"anilist":107871,"label":"1ª temporada","title":"Princess Connect! Re:Dive","type":"TV","episodes":13,"date":"2020-04-07","addedAt":null},
@@ -894,12 +894,12 @@
       "anilist": 112608,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3001.jpg",
-        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3002.jpg",
-        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3003.jpg",
-        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3004.jpg",
-        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3005.jpg",
-        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3006.jpg"
+        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3001.webp",
+        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3002.webp",
+        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3003.webp",
+        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3004.webp",
+        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3005.webp",
+        "./Assets/Animes/Imagens/KillingSlimes300/killingslimes3006.webp"
       ],
       "parts": [
         {"anilist":112608,"label":"1ª temporada","title":"I've Been Killing Slimes for 300 Years and Maxed Out My Level","type":"TV","episodes":12,"date":"2021-04-10","addedAt":null}
@@ -915,9 +915,9 @@
       "anilist": 156023,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/ElfBride/elfbride1.jpg",
-        "./Assets/Animes/Imagens/ElfBride/elfbride2.png",
-        "./Assets/Animes/Imagens/ElfBride/elfbride3.png"
+        "./Assets/Animes/Imagens/ElfBride/elfbride1.webp",
+        "./Assets/Animes/Imagens/ElfBride/elfbride2.webp",
+        "./Assets/Animes/Imagens/ElfBride/elfbride3.webp"
       ],
       "parts": [
         {"anilist":156023,"label":"1ª temporada","title":"An Archdemon's Dilemma: How to Love Your Elf Bride","type":"TV","episodes":12,"date":"2024-04-05","addedAt":null}
@@ -933,11 +933,11 @@
       "anilist": 137281,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Aharen-san/aharensan1.jpg",
-        "./Assets/Animes/Imagens/Aharen-san/aharensan2.jpg",
-        "./Assets/Animes/Imagens/Aharen-san/aharensan3.jpg",
-        "./Assets/Animes/Imagens/Aharen-san/aharensan4.jpg",
-        "./Assets/Animes/Imagens/Aharen-san/aharensan5.jpg"
+        "./Assets/Animes/Imagens/Aharen-san/aharensan1.webp",
+        "./Assets/Animes/Imagens/Aharen-san/aharensan2.webp",
+        "./Assets/Animes/Imagens/Aharen-san/aharensan3.webp",
+        "./Assets/Animes/Imagens/Aharen-san/aharensan4.webp",
+        "./Assets/Animes/Imagens/Aharen-san/aharensan5.webp"
       ],
       "parts": [
         {"anilist":137281,"label":"1ª temporada","title":"Aharen-san wa Hakarenai","type":"TV","episodes":12,"date":"2022-04-02","addedAt":null}
@@ -953,10 +953,10 @@
       "anilist": 151806,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Tomo-chan_wa_Onnanoko/tomochanwaonnanoko1.jpg",
+        "./Assets/Animes/Imagens/Tomo-chan_wa_Onnanoko/tomochanwaonnanoko1.webp",
         "./Assets/Animes/Imagens/Tomo-chan_wa_Onnanoko/tomochanwaonnanoko2.jpg",
-        "./Assets/Animes/Imagens/Tomo-chan_wa_Onnanoko/tomochanwaonnanoko3.jpg",
-        "./Assets/Animes/Imagens/Tomo-chan_wa_Onnanoko/tomochanwaonnanoko4.jpg"
+        "./Assets/Animes/Imagens/Tomo-chan_wa_Onnanoko/tomochanwaonnanoko3.webp",
+        "./Assets/Animes/Imagens/Tomo-chan_wa_Onnanoko/tomochanwaonnanoko4.webp"
       ],
       "parts": [
         {"anilist":151806,"label":"1ª temporada","title":"Tomo-chan Is a Girl!","type":"TV","episodes":13,"date":"2023-01-05","addedAt":null}
@@ -972,12 +972,12 @@
       "anilist": 101921,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama1.jpg",
-        "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama2.png",
-        "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama3.jpg",
+        "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama1.webp",
+        "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama2.webp",
+        "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama3.webp",
         "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama4.jpg",
-        "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama5.jpg",
-        "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama6.jpg"
+        "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama5.webp",
+        "./Assets/Animes/Imagens/Kaguya-sama/kaguyasama6.webp"
       ],
       "parts": [
         {"anilist":101921,"label":"1ª temporada","title":"Kaguya-sama: Love is War","type":"TV","episodes":12,"date":"2019-01-12","addedAt":null}
@@ -994,10 +994,10 @@
       "updated": null,
       "images": [
         "./Assets/Animes/Imagens/Komi-san/Komi-san1.jpg",
-        "./Assets/Animes/Imagens/Komi-san/Komi-san2.jpg",
+        "./Assets/Animes/Imagens/Komi-san/Komi-san2.webp",
         "./Assets/Animes/Imagens/Komi-san/Komi-san3.jpg",
         "./Assets/Animes/Imagens/Komi-san/Komi-san4.jpg",
-        "./Assets/Animes/Imagens/Komi-san/Komi-san5.jpg",
+        "./Assets/Animes/Imagens/Komi-san/Komi-san5.webp",
         "./Assets/Animes/Imagens/Komi-san/Komi-san6.jpg"
       ],
       "parts": [
@@ -1016,11 +1016,11 @@
       "updated": null,
       "images": [
         "./Assets/Animes/Imagens/Uzaki-chan/uzakichan1.jpg",
-        "./Assets/Animes/Imagens/Uzaki-chan/uzakichan2.jpg",
-        "./Assets/Animes/Imagens/Uzaki-chan/uzakichan3.jpg",
-        "./Assets/Animes/Imagens/Uzaki-chan/uzakichan4.jpg",
-        "./Assets/Animes/Imagens/Uzaki-chan/uzakichan5.jpg",
-        "./Assets/Animes/Imagens/Uzaki-chan/uzakichan6.jpg"
+        "./Assets/Animes/Imagens/Uzaki-chan/uzakichan2.webp",
+        "./Assets/Animes/Imagens/Uzaki-chan/uzakichan3.webp",
+        "./Assets/Animes/Imagens/Uzaki-chan/uzakichan4.webp",
+        "./Assets/Animes/Imagens/Uzaki-chan/uzakichan5.webp",
+        "./Assets/Animes/Imagens/Uzaki-chan/uzakichan6.webp"
       ],
       "parts": [
         {"anilist":115113,"label":"1ª temporada","title":"Uzaki-chan Wants to Hang Out!","type":"TV","episodes":12,"date":"2020-07-10","addedAt":null},
@@ -1037,11 +1037,11 @@
       "anilist": 132405,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Sono_Bisque_Doll/sonobisquedoll1.jpg",
-        "./Assets/Animes/Imagens/Sono_Bisque_Doll/sonobisquedoll2.png",
+        "./Assets/Animes/Imagens/Sono_Bisque_Doll/sonobisquedoll1.webp",
+        "./Assets/Animes/Imagens/Sono_Bisque_Doll/sonobisquedoll2.webp",
         "./Assets/Animes/Imagens/Sono_Bisque_Doll/sonobisquedoll3.jpg",
-        "./Assets/Animes/Imagens/Sono_Bisque_Doll/sonobisquedoll4.jpg",
-        "./Assets/Animes/Imagens/Sono_Bisque_Doll/sonobisquedoll5.jpg",
+        "./Assets/Animes/Imagens/Sono_Bisque_Doll/sonobisquedoll4.webp",
+        "./Assets/Animes/Imagens/Sono_Bisque_Doll/sonobisquedoll5.webp",
         "./Assets/Animes/Imagens/Sono_Bisque_Doll/sonobisquedoll6.jpg"
       ],
       "parts": [
@@ -1059,11 +1059,11 @@
       "updated": null,
       "images": [
         "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx1.jpg",
-        "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx2.jpg",
-        "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx3.jpg",
-        "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx4.jpg",
-        "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx5.jpg",
-        "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx6.jpg"
+        "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx2.webp",
+        "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx3.webp",
+        "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx4.webp",
+        "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx5.webp",
+        "./Assets/Animes/Imagens/Darling_in_the_Franxx/darlinginthefranxx6.webp"
       ],
       "parts": [
         {"anilist":99423,"label":"1ª temporada","title":"DARLING in the FRANXX","type":"TV","episodes":24,"date":"2018-01-13","addedAt":null}
@@ -1079,10 +1079,10 @@
       "anilist": 21700,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/AkashicRecords/akashicrecords1.png",
-        "./Assets/Animes/Imagens/AkashicRecords/akashicrecords2.png",
-        "./Assets/Animes/Imagens/AkashicRecords/akashicrecords3.png",
-        "./Assets/Animes/Imagens/AkashicRecords/akashicrecords4.png"
+        "./Assets/Animes/Imagens/AkashicRecords/akashicrecords1.webp",
+        "./Assets/Animes/Imagens/AkashicRecords/akashicrecords2.webp",
+        "./Assets/Animes/Imagens/AkashicRecords/akashicrecords3.webp",
+        "./Assets/Animes/Imagens/AkashicRecords/akashicrecords4.webp"
       ],
       "parts": [
         {"anilist":21700,"label":"1ª temporada","title":"Akashic Records of Bastard Magic Instructor","type":"TV","episodes":12,"date":"2017-04-04","addedAt":null}
@@ -1098,9 +1098,9 @@
       "anilist": 147864,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Oniichan_wa_Oshimai/oniichanwaoshimai1.png",
-        "./Assets/Animes/Imagens/Oniichan_wa_Oshimai/oniichanwaoshimai2.png",
-        "./Assets/Animes/Imagens/Oniichan_wa_Oshimai/oniichanwaoshimai3.png"
+        "./Assets/Animes/Imagens/Oniichan_wa_Oshimai/oniichanwaoshimai1.webp",
+        "./Assets/Animes/Imagens/Oniichan_wa_Oshimai/oniichanwaoshimai2.webp",
+        "./Assets/Animes/Imagens/Oniichan_wa_Oshimai/oniichanwaoshimai3.webp"
       ],
       "parts": [
         {"anilist":147864,"label":"1ª temporada","title":"ONIMAI: I'm Now Your Sister!","type":"TV","episodes":12,"date":"2023-01-05","addedAt":null}
@@ -1116,8 +1116,8 @@
       "anilist": 18679,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Kill_la_Kill/killlakill1.jpg",
-        "./Assets/Animes/Imagens/Kill_la_Kill/killlakill2.jpg",
+        "./Assets/Animes/Imagens/Kill_la_Kill/killlakill1.webp",
+        "./Assets/Animes/Imagens/Kill_la_Kill/killlakill2.webp",
         "./Assets/Animes/Imagens/Kill_la_Kill/killlakill3.jpg",
         "./Assets/Animes/Imagens/Kill_la_Kill/killlakill4.jpg"
       ],
@@ -1136,12 +1136,12 @@
       "anilist": 130003,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock1.jpg",
-        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock2.jpg",
-        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock3.jpg",
-        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock4.jpg",
-        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock5.jpg",
-        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock6.jpg"
+        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock1.webp",
+        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock2.webp",
+        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock3.webp",
+        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock4.webp",
+        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock5.webp",
+        "./Assets/Animes/Imagens/Bocchi_the_Rock/bocchitherock6.webp"
       ],
       "parts": [
         {"anilist":130003,"label":"1ª temporada","title":"BOCCHI THE ROCK!","type":"TV","episodes":12,"date":"2022-10-09","addedAt":null}
@@ -1157,12 +1157,12 @@
       "anilist": 104647,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Otome_Game/otomegame1.jpg",
-        "./Assets/Animes/Imagens/Otome_Game/otomegame2.jpg",
-        "./Assets/Animes/Imagens/Otome_Game/otomegame3.jpg",
-        "./Assets/Animes/Imagens/Otome_Game/otomegame4.jpg",
-        "./Assets/Animes/Imagens/Otome_Game/otomegame5.jpg",
-        "./Assets/Animes/Imagens/Otome_Game/otomegame6.jpg"
+        "./Assets/Animes/Imagens/Otome_Game/otomegame1.webp",
+        "./Assets/Animes/Imagens/Otome_Game/otomegame2.webp",
+        "./Assets/Animes/Imagens/Otome_Game/otomegame3.webp",
+        "./Assets/Animes/Imagens/Otome_Game/otomegame4.webp",
+        "./Assets/Animes/Imagens/Otome_Game/otomegame5.webp",
+        "./Assets/Animes/Imagens/Otome_Game/otomegame6.webp"
       ],
       "parts": [
         {"anilist":104647,"label":"1ª temporada","title":"My Next Life as a Villainess: All Routes Lead to Doom!","type":"TV","episodes":12,"date":"2020-04-05","addedAt":null},
@@ -1181,12 +1181,12 @@
       "anilist": 21776,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon1.jpg",
-        "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon2.jpg",
-        "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon3.jpg",
-        "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon4.jpg",
+        "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon1.webp",
+        "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon2.webp",
+        "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon3.webp",
+        "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon4.webp",
         "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon5.jpg",
-        "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon6.jpg"
+        "./Assets/Animes/Imagens/No_Maid_Dragon/No_Maid_Dragon6.webp"
       ],
       "parts": [
         {"anilist":21776,"label":"1ª temporada","title":"Miss Kobayashi's Dragon Maid","type":"TV","episodes":13,"date":"2017-01-12","addedAt":null},
@@ -1209,12 +1209,12 @@
       "anilist": 101001,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase1.jpg",
-        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase2.jpg",
-        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase3.jpg",
-        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase4.jpg",
-        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase5.jpg",
-        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase6.jpg"
+        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase1.webp",
+        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase2.webp",
+        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase3.webp",
+        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase4.webp",
+        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase5.webp",
+        "./Assets/Animes/Imagens/Asobi_Asobase/asobiasobase6.webp"
       ],
       "parts": [
         {"anilist":101001,"label":"1ª temporada","title":"Asobi Asobase - workshop of fun -","type":"TV","episodes":12,"date":"2018-07-08","addedAt":null},
@@ -1232,12 +1232,12 @@
       "anilist": 140960,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily1.jpg",
-        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily2.png",
-        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily3.jpg",
-        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily4.jpg",
-        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily5.jpg",
-        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily6.jpg"
+        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily1.webp",
+        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily2.webp",
+        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily3.webp",
+        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily4.webp",
+        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily5.webp",
+        "./Assets/Animes/Imagens/Spy_x_Family/spyxfamily6.webp"
       ],
       "parts": [
         {"anilist":140960,"label":"1ª temporada","title":"SPY x FAMILY","type":"TV","episodes":12,"date":"2022-04-09","addedAt":null}
@@ -1253,17 +1253,17 @@
       "anilist": 21202,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba1.jpg",
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba2.png",
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba3.jpg",
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba4.jpg",
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba5.jpg",
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba6.jpg",
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_ni_Bakuen_wo/KonosubaMegu1.png",
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_ni_Bakuen_wo/KonosubaMegu2.png",
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_ni_Bakuen_wo/KonosubaMegu3.png",
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_ni_Bakuen_wo/KonosubaMegu4.png",
-        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_ni_Bakuen_wo/KonosubaMegu5.png"
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba1.webp",
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba2.webp",
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba3.webp",
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba4.webp",
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba5.webp",
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_Ni_Shukufuku_Wo/konosuba6.webp",
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_ni_Bakuen_wo/KonosubaMegu1.webp",
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_ni_Bakuen_wo/KonosubaMegu2.webp",
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_ni_Bakuen_wo/KonosubaMegu3.webp",
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_ni_Bakuen_wo/KonosubaMegu4.webp",
+        "./Assets/Animes/Imagens/Kono_Subarashii_Sekai_ni_Bakuen_wo/KonosubaMegu5.webp"
       ],
       "parts": [
         {"anilist":21202,"label":"1ª temporada","title":"KONOSUBA -God's blessing on this wonderful world!","type":"TV","episodes":10,"date":"2016-01-14","addedAt":null},
@@ -1286,12 +1286,12 @@
       "anilist": 16636,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/Kotoura-san/kotourasan1.jpg",
-        "./Assets/Animes/Imagens/Kotoura-san/kotourasan2.png",
-        "./Assets/Animes/Imagens/Kotoura-san/kotourasan3.jpg",
-        "./Assets/Animes/Imagens/Kotoura-san/kotourasan4.jpg",
-        "./Assets/Animes/Imagens/Kotoura-san/kotourasan5.jpg",
-        "./Assets/Animes/Imagens/Kotoura-san/kotourasan6.jpg"
+        "./Assets/Animes/Imagens/Kotoura-san/kotourasan1.webp",
+        "./Assets/Animes/Imagens/Kotoura-san/kotourasan2.webp",
+        "./Assets/Animes/Imagens/Kotoura-san/kotourasan3.webp",
+        "./Assets/Animes/Imagens/Kotoura-san/kotourasan4.webp",
+        "./Assets/Animes/Imagens/Kotoura-san/kotourasan5.webp",
+        "./Assets/Animes/Imagens/Kotoura-san/kotourasan6.webp"
       ],
       "parts": [
         {"anilist":16636,"label":"ONA","title":"The Troubled Life of Miss Kotoura: Haruka no Heya","type":"ONA","episodes":6,"date":"2012-12-07","addedAt":null},
@@ -1309,11 +1309,11 @@
       "updated": null,
       "images": [
         "./Assets/Animes/Imagens/DemonKingAcademy/demonkingacademy1.jpg",
-        "./Assets/Animes/Imagens/DemonKingAcademy/demonkingacademy2.png",
-        "./Assets/Animes/Imagens/DemonKingAcademy/demonkingacademy3.jpg",
+        "./Assets/Animes/Imagens/DemonKingAcademy/demonkingacademy2.webp",
+        "./Assets/Animes/Imagens/DemonKingAcademy/demonkingacademy3.webp",
         "./Assets/Animes/Imagens/DemonKingAcademy/demonkingacademy4.jpg",
         "./Assets/Animes/Imagens/DemonKingAcademy/demonkingacademy5.jpg",
-        "./Assets/Animes/Imagens/DemonKingAcademy/demonkingacademy6.jpg"
+        "./Assets/Animes/Imagens/DemonKingAcademy/demonkingacademy6.webp"
       ],
       "parts": [
         {"anilist":112301,"label":"1ª temporada","title":"The Misfit of Demon King Academy: History’s Strongest Demon King Reincarnates and Goes to School with His Descendants","type":"TV","episodes":13,"date":"2020-07-04","addedAt":null},
@@ -1331,12 +1331,12 @@
       "anilist": 145665,
       "updated": null,
       "images": [
-        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a1.jpg",
-        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a2.png",
-        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a3.jpg",
-        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a4.jpg",
-        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a5.jpg",
-        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a6.jpg"
+        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a1.webp",
+        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a2.webp",
+        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a3.webp",
+        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a4.webp",
+        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a5.webp",
+        "./Assets/Animes/Imagens/NieR_Automata_Ver1_1a/nierautomataver11a6.webp"
       ],
       "parts": [
         {"anilist":145665,"label":"1ª temporada","title":"NieR:Automata Ver1.1a","type":"TV","episodes":12,"date":"2023-01-08","addedAt":null}
@@ -1353,9 +1353,9 @@
       "updated": null,
       "images": [
         "./Assets/Animes/Imagens/Hazurewaku/hazurewaku1.jpg",
-        "./Assets/Animes/Imagens/Hazurewaku/hazurewaku2.jpg",
-        "./Assets/Animes/Imagens/Hazurewaku/hazurewaku3.jpg",
-        "./Assets/Animes/Imagens/Hazurewaku/hazurewaku4.jpg"
+        "./Assets/Animes/Imagens/Hazurewaku/hazurewaku2.webp",
+        "./Assets/Animes/Imagens/Hazurewaku/hazurewaku3.webp",
+        "./Assets/Animes/Imagens/Hazurewaku/hazurewaku4.webp"
       ],
       "parts": [
         {"anilist":173694,"label":"1ª temporada","title":"Failure Frame: I Became the Strongest and Annihilated Everything with Low-Level Spells","type":"TV","episodes":12,"date":"2024-07-05","addedAt":null}
@@ -1372,10 +1372,10 @@
       "updated": null,
       "images": [
         "./Assets/Animes/Imagens/Gate/gate1.jpg",
-        "./Assets/Animes/Imagens/Gate/gate2.jpg",
-        "./Assets/Animes/Imagens/Gate/gate3.jpg",
-        "./Assets/Animes/Imagens/Gate/gate4.jpg",
-        "./Assets/Animes/Imagens/Gate/gate5.jpg"
+        "./Assets/Animes/Imagens/Gate/gate2.webp",
+        "./Assets/Animes/Imagens/Gate/gate3.webp",
+        "./Assets/Animes/Imagens/Gate/gate4.webp",
+        "./Assets/Animes/Imagens/Gate/gate5.webp"
       ],
       "parts": [
         {"anilist":20994,"label":"1ª temporada","title":"Gate","type":"TV","episodes":12,"date":"2015-07-04","addedAt":null},
