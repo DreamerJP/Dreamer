@@ -195,6 +195,12 @@
       justify-content: center;
     }
 
+    .menu-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .menu-toggle line { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .menu-toggle[aria-expanded="true"] line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] line:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
     .container {
       max-width: 1400px;
       margin: 0 auto;
@@ -374,6 +380,7 @@
     }
 
     .field-search { flex: 2 1 280px; }
+    .field-page-size { flex: 0 1 130px; }
 
     .field input,
     .field select {
@@ -950,22 +957,18 @@
 
     @media (max-width: 768px) {
       .container { padding: 80px 16px 64px; }
-      .hero { padding: 32px 24px; min-height: 380px; }
 
-      .controls {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
+      .hero { padding: 20px 18px; min-height: 0; margin-bottom: 28px; }
+      .hero h1 { font-size: 26px; line-height: 1.15; margin-bottom: 14px; }
+      .hero h1 br, .hero p, .stats { display: none; }
+      .controls { grid-template-columns: minmax(0, 1fr); }
+      .filters { gap: 10px; }
+      .breadcrumb { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .breadcrumb > * { flex-shrink: 0; }
+      .field { flex: 1 1 90px; }
+      .field:first-child { flex-basis: 100%; }
 
-      .stats {
-        width: 100%;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 14px 16px;
-      }
-
-      .stat-value { font-size: 22px; }
-
+      .nav:has(.nav-links.open) { background: var(--bg-0); }
       .nav-links { display: none; }
 
       .nav-links.open {
@@ -975,11 +978,13 @@
         left: 0;
         right: 0;
         flex-direction: column;
-        background: rgba(7, 7, 13, 0.95);
-        backdrop-filter: blur(20px);
-        padding: 16px;
+        background: var(--bg-0);
+        padding: 12px 16px 16px;
         border-bottom: 1px solid var(--border-subtle);
       }
+
+      .nav-links a { display: flex; padding: 14px 12px; border-radius: var(--radius-md); font-size: 16px; }
+      .nav-links a.active::before { order: 1; margin-left: auto; }
 
       .menu-toggle { display: inline-flex; }
 
@@ -997,10 +1002,6 @@
     }
 
     @media (max-width: 480px) {
-      .input-row { flex-direction: column; align-items: stretch; }
-      .field { flex: 1 1 100%; }
-      .size-segment { align-self: flex-start; }
-
       .viewer-nav { width: 44px; height: 44px; }
       .viewer-nav.prev { left: 10px; }
       .viewer-nav.next { right: 10px; }
@@ -1065,9 +1066,6 @@
     </symbol>
     <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" />
-    </symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
     </symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -1137,8 +1135,12 @@
         <li><a href="imagens.html" class="active">Imagens</a></li>
         <li><a href="videos.html">Vídeos</a></li>
       </ul>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
-        <svg class="icon icon-stroke"><use href="#i-menu" /></svg>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
       </button>
     </div>
   </nav>
@@ -1169,7 +1171,7 @@
               <button class="size-btn" data-size="l" type="button">L</button>
               <button class="size-btn" data-size="xl" type="button">XL</button>
             </div>
-            <div class="field" style="flex: 0 1 130px;">
+            <div class="field field-page-size">
               <select id="itemsPerPage" aria-label="Imagens por página">
                 <option value="12">12 / pág</option>
                 <option value="24" selected>24 / pág</option>
@@ -1526,6 +1528,10 @@
       });
 
       el.innerHTML = html;
+      const showCurrentFolder = () => { el.scrollLeft = el.scrollWidth; };
+      showCurrentFolder();
+      // A fonte carregada depois alarga o texto.
+      document.fonts.ready.then(showCurrentFolder);
       el.querySelectorAll(".breadcrumb-item").forEach(btn => {
         btn.addEventListener("click", () => {
           const path = btn.dataset.path;
@@ -2202,21 +2208,16 @@
       });
     }
 
-    function setupMenu() {
-      const toggle = document.getElementById("menuToggle");
-      const links = document.getElementById("navLinks");
-      toggle.addEventListener("click", () => {
-        const open = links.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", String(open));
-      });
-      document.addEventListener("click", e => {
-        const nav = document.querySelector(".nav");
-        if (nav && !nav.contains(e.target)) {
-          links.classList.remove("open");
-          toggle.setAttribute("aria-expanded", "false");
-        }
-      });
+    function setMenuOpen(open) {
+      document.getElementById("navLinks").classList.toggle("open", open);
+      document.getElementById("menuToggle").setAttribute("aria-expanded", open);
     }
+
+    document.addEventListener("click", e => {
+      const toggle = e.target.closest("#menuToggle");
+      if (toggle) setMenuOpen(toggle.getAttribute("aria-expanded") === "false");
+      else if (!e.target.closest(".nav")) setMenuOpen(false);
+    });
 
     function setupSearchShortcut() {
       document.addEventListener("keydown", e => {
@@ -2288,7 +2289,6 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       createStarfield();
-      setupMenu();
       setupControls();
       setupViewerEvents();
       setupSearchShortcut();

@@ -195,6 +195,12 @@
       justify-content: center;
     }
 
+    .menu-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .menu-toggle line { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease, opacity 0.2s ease; }
+    .menu-toggle[aria-expanded="true"] line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] line:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
     .container {
       max-width: 1400px;
       margin: 0 auto;
@@ -854,22 +860,24 @@
 
     .sheet-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 16px;
+      right: 16px;
       z-index: 2;
       width: 36px;
       height: 36px;
-      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
       border: 1px solid var(--border-default);
-      background: rgba(7, 7, 13, 0.6);
+      background: rgba(7, 7, 13, 0.7);
       backdrop-filter: blur(10px);
       color: var(--text-1);
-      font-size: 20px;
-      line-height: 1;
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
-    .sheet-close:hover { background: rgba(7, 7, 13, 0.85); }
+    .sheet-close:hover { background: var(--bg-3); transform: scale(1.05); }
 
     .sheet-body { padding: 4px 28px 28px; }
 
@@ -1030,23 +1038,18 @@
 
     @media (max-width: 768px) {
       .container { padding: 80px 16px 64px; }
-      .hero { padding: 32px 24px; min-height: 380px; }
 
-      .controls {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
+      .hero { padding: 20px 18px; min-height: 0; margin-bottom: 28px; }
+      .hero h1 { font-size: 26px; line-height: 1.15; margin-bottom: 14px; }
+      .hero h1 br, .hero p, .stats { display: none; }
+      .controls { grid-template-columns: minmax(0, 1fr); }
+      .filters { gap: 10px; }
+      .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .chip { flex-shrink: 0; }
+      .field { flex: 1 1 90px; }
+      .field:first-child { flex-basis: 100%; }
 
-      .stats {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-        gap: 12px;
-        padding: 14px 16px;
-      }
-
-      .stat-value { font-size: 22px; }
-
+      .nav:has(.nav-links.open) { background: var(--bg-0); }
       .nav-links { display: none; }
 
       .nav-links.open {
@@ -1056,11 +1059,13 @@
         left: 0;
         right: 0;
         flex-direction: column;
-        background: rgba(7, 7, 13, 0.95);
-        backdrop-filter: blur(20px);
-        padding: 16px;
+        background: var(--bg-0);
+        padding: 12px 16px 16px;
         border-bottom: 1px solid var(--border-subtle);
       }
+
+      .nav-links a { display: flex; padding: 14px 12px; border-radius: var(--radius-md); font-size: 16px; }
+      .nav-links a.active::before { order: 1; margin-left: auto; }
 
       .menu-toggle { display: inline-flex; }
 
@@ -1146,8 +1151,8 @@
     <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" />
     </symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
     </symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -1188,8 +1193,12 @@
         <li><a href="imagens.html">Imagens</a></li>
         <li><a href="videos.html">Vídeos</a></li>
       </ul>
-      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
-        <svg class="icon icon-stroke"><use href="#i-menu" /></svg>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
       </button>
     </div>
   </nav>
@@ -1769,7 +1778,7 @@
         <div class="sheet-hero"${img ? ` style="background-image:url('${escapeAttr(img)}')"` : ""}>
           <h2 class="sheet-title" id="sheetTitle">${escapeHtml(anime.title || "")}</h2>
         </div>
-        <button type="button" class="sheet-close" aria-label="Fechar" onclick="closeFamily()">×</button>
+        <button type="button" class="sheet-close" aria-label="Fechar" onclick="closeFamily()"><svg class="icon icon-stroke"><use href="#i-x"/></svg></button>
         <div class="sheet-body">
           <div class="sheet-meta">
             <span class="anime-cat">${escapeHtml(anime.category || "")}</span>
@@ -1831,14 +1840,15 @@
       if (e.target === e.currentTarget) closeFamily();
     });
 
-    function toggleMenu() {
-      document.getElementById("navLinks").classList.toggle("open");
+    function setMenuOpen(open) {
+      document.getElementById("navLinks").classList.toggle("open", open);
+      document.getElementById("menuToggle").setAttribute("aria-expanded", open);
     }
 
     document.addEventListener("click", e => {
-      const nav = document.querySelector(".nav");
-      const navLinks = document.getElementById("navLinks");
-      if (nav && !nav.contains(e.target)) navLinks.classList.remove("open");
+      const toggle = e.target.closest("#menuToggle");
+      if (toggle) setMenuOpen(toggle.getAttribute("aria-expanded") === "false");
+      else if (!e.target.closest(".nav")) setMenuOpen(false);
     });
 
     document.addEventListener("keydown", e => {
