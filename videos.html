@@ -1071,10 +1071,12 @@
       function playVideo(url) {
         const modal = document.getElementById("videoModal");
         const player = document.getElementById("videoPlayer");
-        player.src = normalizeYouTube(url);
+        // trocar o src criaria uma entrada no histórico, e o "voltar" pararia no vídeo
+        player.contentWindow.location.replace(normalizeYouTube(url) || "about:blank");
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
         trapFocus(modal);
+        if (!history.state?.videoOpen) history.pushState({ videoOpen: true }, "");
       }
 
       function normalizeYouTube(url) {
@@ -1092,12 +1094,18 @@
 
       function closeVideo() {
         const modal = document.getElementById("videoModal");
+        if (!modal.classList.contains("open")) return;
         const player = document.getElementById("videoPlayer");
-        player.src = "";
+        player.contentWindow.location.replace("about:blank");
         modal.classList.remove("open");
         document.body.style.overflow = "";
         releaseFocus(modal);
+        if (history.state?.videoOpen) history.back();
       }
+
+      window.addEventListener("popstate", closeVideo);
+      // recarregar com o vídeo aberto mantém a entrada dele no histórico, já sem vídeo
+      if (history.state?.videoOpen) history.back();
 
       function modalClickOutside(e) {
         if (e.target.id === "videoModal") closeVideo();
