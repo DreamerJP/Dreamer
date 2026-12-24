@@ -1528,7 +1528,7 @@
       <button class="trailer-close" onclick="closeTrailerModal()" aria-label="Fechar trailer">
         <svg class="icon icon-stroke"><use href="#i-x" /></svg>
       </button>
-      <iframe id="trailerVideo" src="" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <iframe id="trailerVideo" src="" allow="autoplay *; encrypted-media *; fullscreen *; picture-in-picture *" allowfullscreen></iframe>
     </div>
   </div>
 
@@ -2438,7 +2438,8 @@
       embed += `${sep}autoplay=1&rel=0&modestbranding=1`;
 
       closeModal(true, false); // o trailer herda a entrada do histórico da ficha
-      // trocar o src criaria uma entrada no histórico, e o "voltar" pararia no vídeo
+      // trocar o src criaria uma entrada no histórico, e o "voltar" pararia no vídeo;
+      // sem src, o allow do iframe só vale para o YouTube com o *
       video.contentWindow.location.replace(embed);
       modal.classList.add("open");
       document.body.style.overflow = "hidden";

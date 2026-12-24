@@ -33,7 +33,6 @@
       --line: rgba(217, 211, 197, 0.10);
       --line-strong: rgba(217, 211, 197, 0.22);
 
-      /* trocados pela fase ativa */
       --accent: #c2703f;
       --tint-a: rgba(150, 96, 52, 0.18);
       --tint-b: rgba(64, 58, 74, 0.16);
@@ -82,8 +81,6 @@
       cursor: pointer;
     }
 
-    /* O halo faz as vezes de cursor; a seta do sistema volta so onde ha o que
-       operar. Sobre um fragmento nem isso: a mira ja virou a forma dele. */
     .sheet .link,
     .reader {
       cursor: pointer;
@@ -224,8 +221,7 @@
     /* ============================================================
        5 · QUARTOS ATRAS DA PAREDE
        ============================================================ */
-    /* Cobre so a camada dos quartos, porque a parede e desenhada depois.
-       O furo acompanha a lanterna; fora dele o comodo nao existe. */
+    /* Cobre so a camada dos quartos, porque a parede e desenhada depois. */
     .veu {
       position: absolute;
       inset: 0;
@@ -255,7 +251,6 @@
     /* ============================================================
        7 · LANTERNA
        ============================================================ */
-    /* Fica dentro da cena e atras do primeiro plano: o entulho corta a luz. */
     .lume {
       position: absolute;
       top: 0;
@@ -279,8 +274,6 @@
       opacity: 1;
     }
 
-    /* Ponto nitido no lugar exato do ponteiro: o halo e amortecido demais para
-       servir de mira sozinho. */
     .ponta {
       position: fixed;
       top: 0;
@@ -453,8 +446,6 @@
       color: var(--ink-dim);
     }
 
-    /* Com o ponteiro em cima a forma migra para a mira e o nome deixa de
-       depender da proximidade do centro. */
     .marker.pego .glyph {
       opacity: 0;
       transition: opacity 240ms var(--ease);
@@ -497,7 +488,6 @@
 
     .top .title {
       color: var(--ink-dim);
-      /* O cabecalho inteiro e transparente ao ponteiro; so o titulo recebe. */
       pointer-events: auto;
     }
 
@@ -769,7 +759,6 @@
 
     .lyric p {
       margin-bottom: 0.2em;
-      /* Reparte o verso em linhas parecidas em vez de deixar uma palavra sozinha. */
       text-wrap: balance;
       opacity: 0;
       transform: translateY(6px);
@@ -804,7 +793,6 @@
       margin-bottom: 0;
     }
 
-    /* Largo o bastante para os versos longos nao quebrarem em tres linhas. */
     .lyric[data-tema="carta"] {
       width: min(34ch, 46vw);
       font-size: clamp(21px, 2.4vw, 31px);
@@ -997,14 +985,12 @@
     /* ============================================================
        15 · ESTADO ANTERIOR
        ============================================================ */
-    /* A mesma parede antes da ruina. Desenhada como as camadas da cena, com a
-       mesma altura, repeticao e origem, para registrar com ela na dissolucao. */
+    /* Mesma altura e origem da parede arruinada, para registrar com ela na dissolucao. */
     .novo {
       position: fixed;
       top: 0;
       left: 0;
       z-index: 2;
-      /* Sem repeticao: a emenda da peca aparece demais na parede limpa. */
       background-repeat: no-repeat;
       background-position: 0 0;
       background-image: url('./Assets/Dreamer/camadas/a-novo.jpg');
@@ -1022,7 +1008,6 @@
       pointer-events: none;
     }
 
-    /* Enquanto queima o percurso fica parado: a chama esta presa a tela. */
     html.queimando {
       overflow: hidden;
     }
@@ -1050,8 +1035,6 @@
       transition: opacity 320ms var(--ease);
     }
 
-    /* Nada da travessia existe antes de entrar, e o corredor inteiro esta aceso:
-       nao ha lanterna para carregar, entao o cursor do sistema volta. */
     html.antes body {
       cursor: auto;
     }
@@ -1170,7 +1153,6 @@
         cursor: auto;
       }
 
-      /* O dedo ja e o ponteiro; a mira ficaria embaixo dele. */
       .ponta {
         display: none;
       }
@@ -1181,15 +1163,12 @@
         touch-action: none;
       }
 
-      /* Unico bloco que ainda rola sozinho. */
       .sheet {
         touch-action: pan-y;
       }
 
       /* Volta a aparecer mesmo abaixo de 760px, onde a regra por largura a
-         esconde: la o alvo e a janela estreita no desktop, nao o toque.
-         pan-y porque o arrasto so comeca na pega: o resto da faixa fica
-         permeavel e a pagina rola normalmente por cima dela. */
+         esconde: la o alvo e a janela estreita no desktop, nao o toque. */
       .scrub:not([hidden]) {
         display: block;
         opacity: 0.72;
@@ -1237,7 +1216,7 @@
 <body>
 
   <!-- As camadas sao inseridas em .scene pelo script, na ordem de pintura:
-       quartos · veu · parede · poeira · lume · frente · marcadores -->
+       quartos · veu · parede · marca · poeira · lume · frente · marcadores -->
   <div class="stage" aria-hidden="true">
     <div class="scene" id="scene">
       <div class="veu" id="veu"></div>
@@ -1307,7 +1286,6 @@
       const ART = "./Assets/Dreamer/camadas/";
       const STORE = "dreamer.progress";
 
-      // A peca se repete, entao o percurso independe do tamanho do arquivo.
       const CENA = {
         files: ["a-quartos.webp", "a-fundo.webp", "a-frente.webp"],
         depths: [0.6, 0.6, 1],                       // velocidade de cada camada
@@ -1411,7 +1389,7 @@
         ready: false,
         entrou: false,
         queimando: false,
-        traduzido: true       // abre em portugues; o titulo leva ao original
+        traduzido: true
       };
 
       const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -1447,7 +1425,6 @@
         app.items.forEach(f => app.byId.set(f.id, f));
       }
 
-      // Um fragmento existe quando os pre-requisitos dele ja foram lidos.
       function available(f) {
         return !f.requer || f.requer.every(id => app.read.has(id));
       }
@@ -1457,13 +1434,9 @@
          ══════════════════════════════════════════════════════════ */
       const poeira = (function () {
         const ctx = el.dust.getContext("2d");
-        // Fora do facho o grao nao some, so recua para o limite do percebido.
         const FORA = 0.55, GANHO = 3.4;
         let pontos = [], w = 0, h = 0, rodando = false, desloc = 0, relogio = 0;
 
-        // Grao em suspensao segue o ar, nao a gravidade: o vento e comum a todos
-        // e cada um so desvia um pouco dele. 'queda' cresce com o raio, entao os
-        // maiores assentam antes e os planos se separam.
         function nascer() {
           const r = 0.3125 + Math.random() * 0.9375;
           return {
@@ -1505,8 +1478,7 @@
           passo(dt) {
             if (!rodando) return;
             relogio += dt;
-            // Tres periodos sem multiplo comum: o vento gira sem repetir um ciclo
-            // perceptivel. O termo constante em y e o assentamento do ambiente.
+            // O termo constante em y e o assentamento do ambiente.
             const ventoX = Math.sin(relogio * 0.042) * 3.6 + Math.sin(relogio * 0.014 + 2) * 2.2;
             const ventoY = Math.sin(relogio * 0.025 + 1) * 4 + 1.1;
             const facho = luz.onde();
@@ -1624,8 +1596,6 @@
         };
       })();
 
-      // Riscado no reboco, nao escrito na tela: a marca vive em coordenada de
-      // parede, anda com ela e so aparece onde a lanterna passa.
       const marca = (function () {
         const ctx = el.marca.getContext("2d");
         let arte = null, ancora = 0, base = 0, alvo = 0, opacidade = 0, dpr = 1;
@@ -1654,8 +1624,6 @@
           }
         }
 
-        // A faixa de reboco e estreita e o verso inteiro nao cabe: quebra no
-        // espaco, medindo, em vez de transbordar para cima da porta.
         function quebrar(c, texto, util) {
           const saida = [];
           let linha = "";
@@ -1903,7 +1871,7 @@
       const som = (function () {
         let faixa = null, indice = 0, timer = 0, relogio = 0;
         let tocando = false, audivel = false;
-        let carregada = "";      // arquivo que ja esta no elemento
+        let carregada = "";
         let blocos = [], blocoAtivo = -1, versoAtivo = -1, canto = 0, tema = "";
         // Canto ja sorteado de cada estrofe. Sobrevive a troca de idioma, que
         // recarrega a letra e reabriria a estrofe no proximo canto da fila.
@@ -1923,7 +1891,6 @@
           } catch (e) { /* sem letra: a faixa toca do mesmo jeito */ }
         }
 
-        // Versos com menos de RESPIRO segundos entre si formam uma estrofe.
         function agrupar(linhas) {
           const out = [];
           linhas.forEach(l => {
@@ -1989,7 +1956,6 @@
           if (bi !== blocoAtivo) {
             blocoAtivo = bi;
             versoAtivo = -1;
-            // O trecho ao contrario nao e legenda: ele esta riscado na parede.
             const naParede = bi >= 0 && blocos[bi].linhas.some(l => l.reverso);
             if (naParede) { apagarLegenda(); marca.mostrar(blocos[bi]); }
             else {
@@ -2027,13 +1993,12 @@
           const atual = AUDIO.faixas[indice];
           if (carregada === atual.arquivo) return;
           carregada = atual.arquivo;
-          cantos = [];                 // outra faixa, outras estrofes
+          cantos = [];
           faixa.volume = 0;
           faixa.src = AUDIO.dir + encodeURIComponent(atual.arquivo);
           carregarLetra(arquivoDaLetra());
         }
 
-        // Cai na original quando a faixa nao tem traducao.
         function arquivoDaLetra() {
           const atual = AUDIO.faixas[indice];
           return app.traduzido && atual.traducao ? atual.traducao : atual.letra;
@@ -2174,8 +2139,6 @@
           probe(ART + file, r => { l.aspect = r; measure(); });
         });
 
-        // A poeira e o halo sao volume do ambiente: ficam atras do primeiro
-        // plano para que o entulho os encubra. O veu cobre so os quartos.
         const frente = app.layers[CENA.poeiraAtras];
         if (frente) {
           el.scene.insertBefore(el.marca, frente.node);
@@ -2184,8 +2147,6 @@
         }
         const parede = app.layers[CENA.ancora];
         if (parede) el.scene.insertBefore(el.veu, parede.node);
-
-        // No toque a pagina nao rola: o espacador nao precisa de altura.
       }
 
       function layerNode(file) {
@@ -2207,7 +2168,7 @@
           m.type = "button";
           m.className = "marker";
           m.dataset.id = f.id;
-          m.tabIndex = -1;                 // entra na ordem do teclado so quando alcancavel
+          m.tabIndex = -1;
           m.setAttribute("aria-label", f.titulo);
           m.innerHTML = '<span class="glyph"></span><span class="tag"></span>';
           // O Enter dispara o clique mesmo com o objeto fora de alcance.
@@ -2306,20 +2267,15 @@
           // Desliza no maximo uma peca e reinicia; a repeticao esconde o salto.
           const d = l.step ? -((shift * l.depth) % l.step) : 0;
           l.node.style.transform = "translate3d(" + d + "px,0,0)";
-          // A parede intacta corre junto com a arruinada: a dissolucao registra
-          // em qualquer ponto do corredor, nao so no comeco.
           if (i === CENA.ancora && !app.entrou) anterior.mover(d);
         });
 
-        // Os fragmentos acompanham a camada em que estao apoiados, senao deslizam
-        // contra a parede em vez de pertencer a ela.
         const dm = CENA.depths[CENA.ancora];
         const alcance = b.travel * dm;
         poeira.mover(shift * dm);
         el.markers.style.transform = "translate3d(" + (-shift * dm) + "px,0,0)";
 
         app.items.forEach(f => {
-          // Ancora que deixa o objeto centrado exatamente quando p == at.
           const x = f.at * alcance + b.w / 2;
           place(app.nodes.get(f.id), f, x, f.alt * b.h, focusFrom((f.at - p) * alcance, b.w));
         });
@@ -2363,7 +2319,6 @@
           return Math.max(1, (CENA.span - 1) * window.innerHeight);
         }
 
-        // Teto do percurso: a peca intacta so cobre uma volta.
         function teto() {
           return app.entrou ? 1 : anterior.limite();
         }
@@ -2385,8 +2340,6 @@
         }
 
         function aceita(e) {
-          // Durante a dissolucao o percurso fica parado: mover a parede levaria o
-          // furo da ruina para fora da tela junto com ela.
           if (app.open || app.queimando) return false;
           const t = e.touches[0];
           if (t.clientX < BORDA || t.clientX > window.innerWidth - BORDA) return false;
@@ -2405,7 +2358,6 @@
           window.addEventListener("touchmove", e => {
             if (!arrastando || e.touches.length !== 1) return;
             const x = e.touches[0].clientX;
-            // Dedo para a esquerda empurra a cena para a frente.
             valor = clamp(valor - (x - ultimoX) / (window.innerWidth * CURSO), 0, teto());
             ultimoX = x;
           }, { passive: true });
@@ -2447,7 +2399,6 @@
         if (app.queimando) app.alvo = app.p;
         else app.alvo = percurso.alvo();
 
-        // O progresso persegue a rolagem em vez de colar nela: a cena ganha peso.
         app.p += (app.alvo - app.p) * passoDe(INERCIA, dt);
         if (Math.abs(app.alvo - app.p) < 0.00002) app.p = app.alvo;
 
@@ -2480,7 +2431,7 @@
             b.addEventListener("click", () => travel(id));
             out.append(b);
           } else {
-            out.append(label);             // destino indisponivel: fica texto comum
+            out.append(label);
           }
           last = re.lastIndex;
         }
@@ -2576,8 +2527,6 @@
       /* ══════════════════════════════════════════════════════════
          15 · ESTADO ANTERIOR
          ══════════════════════════════════════════════════════════ */
-      // A parede intacta, e a queima que a consome a partir do ponto tocado. O
-      // mesmo gesto libera o audio, entao nao existe aviso de "ativar som".
       const anterior = (function () {
         const CURSO = 5200;
 
@@ -2871,7 +2820,6 @@
         // A poeira e a unica peca que roda sozinha o tempo todo; fica de fora
         // de quem pediu menos movimento.
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) poeira.iniciar();
-        // Nada toca aqui: quem libera o audio e o gesto que abre a porta.
         if (som.disponivel()) el.som.hidden = false;
 
         app.ready = true;

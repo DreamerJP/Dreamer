@@ -855,7 +855,7 @@
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
-        <iframe id="videoPlayer" allowfullscreen allow="autoplay; fullscreen"></iframe>
+        <iframe id="videoPlayer" allowfullscreen allow="autoplay *; fullscreen *"></iframe>
       </div>
     </div>
 
@@ -1071,7 +1071,8 @@
       function playVideo(url) {
         const modal = document.getElementById("videoModal");
         const player = document.getElementById("videoPlayer");
-        // trocar o src criaria uma entrada no histórico, e o "voltar" pararia no vídeo
+        // trocar o src criaria uma entrada no histórico, e o "voltar" pararia no vídeo;
+        // sem src, o allow do iframe só vale para o YouTube com o *
         player.contentWindow.location.replace(normalizeYouTube(url) || "about:blank");
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
