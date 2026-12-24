@@ -776,6 +776,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      touch-action: none;
     }
 
     .viewer.open { display: flex; }
@@ -796,11 +797,12 @@
       object-fit: contain;
       user-select: none;
       -webkit-user-drag: none;
-      transition: opacity 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease;
       opacity: 0;
       will-change: transform;
     }
 
+    .viewer-image.still { transition: none; }
     .viewer-image.loaded { opacity: 1; }
     .viewer-image.zoomable { cursor: grab; }
     .viewer-image.dragging { cursor: grabbing; }
@@ -1269,17 +1271,16 @@
       rotation: 0,
       offsetX: 0,
       offsetY: 0,
-      dragging: false,
-      dragStartX: 0,
-      dragStartY: 0,
-      dragBaseX: 0,
-      dragBaseY: 0,
-      pinchActive: false,
-      lastPinchDist: 0,
-      swipeStartX: 0,
-      swipeStartY: 0,
-      swipeActive: false,
+      gesture: null, // "press" | "swipe" | "drag" | "pinch"
+      startX: 0,
+      startY: 0,
+      baseX: 0,
+      baseY: 0,
+      pinch: null,
+      settleTimer: null,
+      leaveTimer: null,
       hideTimer: null,
+      returnUrl: null,
       mouseLastX: -1,
       mouseLastY: -1,
       probe: null,
@@ -1437,8 +1438,14 @@
       state.currentPage = Math.max(1, parseInt(params.get("page"), 10) || 1);
       state.searchQuery = "";
       document.getElementById("searchInput").value = "";
-      if (VIEWER.open) closeViewer();
       render();
+    }
+
+    function onPopState() {
+      const leftViewer = VIEWER.returnUrl === window.location.href;
+      VIEWER.returnUrl = null;
+      if (VIEWER.open) hideViewer();
+      if (!leftViewer && state.rawIndex) openFromUrl();
     }
 
     function navigateTo(path, page = 1, pushState = true) {
@@ -1736,24 +1743,40 @@
     function openViewer(index) {
       if (index < 0 || index >= state.currentImages.length) return;
       VIEWER.open = true;
-      VIEWER.index = index;
-      const viewer = document.getElementById("viewer");
-      viewer.classList.add("open");
+      VIEWER.returnUrl = window.location.href;
+      if (!window.history.state?.viewerOpen) window.history.pushState({ viewerOpen: true }, "");
+      document.getElementById("viewer").classList.add("open");
       document.body.style.overflow = "hidden";
-      resetTransform();
-      loadViewerImage();
-      updateNavButtons();
-      flashViewerUI();
+      showImage(index, true);
     }
 
-    function closeViewer() {
+    function hideViewer() {
       VIEWER.open = false;
-      const viewer = document.getElementById("viewer");
-      viewer.classList.remove("open");
+      VIEWER.gesture = null;
+      clearTimeout(VIEWER.leaveTimer);
+      VIEWER.leaveTimer = null;
+      document.getElementById("viewer").classList.remove("open");
       document.body.style.overflow = "";
       hideViewerUI(true);
       cancelProbe();
       if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
+    }
+
+    function closeViewer() {
+      if (!VIEWER.open) return;
+      hideViewer();
+      if (window.history.state?.viewerOpen) window.history.back();
+    }
+
+    function showImage(index, still = false) {
+      if (index < 0 || index >= state.currentImages.length) return;
+      clearTimeout(VIEWER.leaveTimer);
+      VIEWER.leaveTimer = null;
+      VIEWER.index = index;
+      resetTransform(still);
+      loadViewerImage();
+      updateNavButtons();
+      flashViewerUI();
     }
 
     function cancelProbe() {
@@ -1779,7 +1802,6 @@
       const loader = document.getElementById("viewerLoader");
 
       el.classList.remove("loaded");
-      el.style.transform = "translate(0,0) scale(1) rotate(0deg)";
       loader.style.display = "block";
 
       const probe = startProbe(img.preview);
@@ -1830,23 +1852,11 @@
     }
 
     function nextImage() {
-      if (VIEWER.index < state.currentImages.length - 1) {
-        VIEWER.index++;
-        resetTransform();
-        loadViewerImage();
-        updateNavButtons();
-        flashViewerUI();
-      }
+      showImage(VIEWER.index + 1);
     }
 
     function prevImage() {
-      if (VIEWER.index > 0) {
-        VIEWER.index--;
-        resetTransform();
-        loadViewerImage();
-        updateNavButtons();
-        flashViewerUI();
-      }
+      showImage(VIEWER.index - 1);
     }
 
     function updateNavButtons() {
@@ -1856,53 +1866,150 @@
       next.toggleAttribute("disabled", VIEWER.index >= state.currentImages.length - 1);
     }
 
-    function resetTransform() {
+    function resetTransform(still) {
       VIEWER.zoom = 1;
-      VIEWER.rotation = 0;
+      VIEWER.rotation = Math.round(VIEWER.rotation / 360) * 360;
       VIEWER.offsetX = 0;
       VIEWER.offsetY = 0;
+      applyTransform(still);
+    }
+
+    function applyTransform(still = VIEWER.gesture !== null) {
+      const el = document.getElementById("viewerImage");
+      el.style.transform = `translate(${VIEWER.offsetX}px, ${VIEWER.offsetY}px) scale(${VIEWER.zoom * rotationFit()}) rotate(${VIEWER.rotation}deg)`;
+      el.classList.toggle("still", still);
+      el.classList.toggle("zoomable", VIEWER.zoom > 1);
+      el.classList.toggle("dragging", VIEWER.gesture === "drag");
+    }
+
+    function isSideways() {
+      return VIEWER.rotation % 180 !== 0;
+    }
+
+    function rotationFit() {
+      const el = document.getElementById("viewerImage");
+      if (!isSideways() || !el.naturalWidth) return 1;
+      const stage = document.getElementById("viewerStage");
+      return Math.min(
+        stage.clientWidth / el.clientHeight,
+        stage.clientHeight / el.clientWidth,
+        el.naturalWidth / el.clientWidth
+      );
+    }
+
+    function settleImage() {
+      const el = document.getElementById("viewerImage");
+      const stage = document.getElementById("viewerStage");
+      const scale = VIEWER.zoom * rotationFit();
+      const size = [el.clientWidth * scale, el.clientHeight * scale];
+      if (isSideways()) size.reverse();
+      const maxX = Math.max(0, (size[0] - stage.clientWidth) / 2);
+      const maxY = Math.max(0, (size[1] - stage.clientHeight) / 2);
+      VIEWER.offsetX = Math.max(-maxX, Math.min(maxX, VIEWER.offsetX));
+      VIEWER.offsetY = Math.max(-maxY, Math.min(maxY, VIEWER.offsetY));
       applyTransform();
     }
 
-    function applyTransform() {
-      const el = document.getElementById("viewerImage");
-      el.style.transform = `translate(${VIEWER.offsetX}px, ${VIEWER.offsetY}px) scale(${VIEWER.zoom}) rotate(${VIEWER.rotation}deg)`;
-      el.style.transition = VIEWER.dragging ? "none" : "transform 0.25s ease, opacity 0.25s ease";
-      el.classList.toggle("zoomable", VIEWER.zoom > 1);
-      el.classList.toggle("dragging", VIEWER.dragging);
-    }
-
-    function zoomIn(focal) {
-      const old = VIEWER.zoom;
-      VIEWER.zoom = Math.min(VIEWER.zoom * 1.2, 6);
-      adjustOffsetForZoom(old, focal);
+    function zoomTo(zoom, focal) {
+      const target = zoom < 1.01 ? 1 : Math.min(zoom, 6);
+      const change = target / VIEWER.zoom;
+      VIEWER.zoom = target;
+      VIEWER.offsetX = focal.x + (VIEWER.offsetX - focal.x) * change;
+      VIEWER.offsetY = focal.y + (VIEWER.offsetY - focal.y) * change;
       applyTransform();
       loadFullImage();
     }
 
-    function zoomOut(focal) {
-      const old = VIEWER.zoom;
-      VIEWER.zoom = Math.max(VIEWER.zoom / 1.2, 0.2);
-      if (VIEWER.zoom <= 1) {
-        VIEWER.zoom = 1;
-        VIEWER.offsetX = 0;
-        VIEWER.offsetY = 0;
-      } else {
-        adjustOffsetForZoom(old, focal);
-      }
-      applyTransform();
+    function stepZoom(factor, focal = { x: 0, y: 0 }) {
+      zoomTo(VIEWER.zoom * factor, focal);
+      // Ajustar à borda a cada passo desviaria o zoom do ponto apontado.
+      clearTimeout(VIEWER.settleTimer);
+      VIEWER.settleTimer = setTimeout(() => { if (!VIEWER.gesture) settleImage(); }, 150);
     }
 
-    function adjustOffsetForZoom(oldZoom, focal) {
-      if (!focal) return;
-      const change = VIEWER.zoom / oldZoom;
-      VIEWER.offsetX = focal.x + (VIEWER.offsetX - focal.x) * change;
-      VIEWER.offsetY = focal.y + (VIEWER.offsetY - focal.y) * change;
+    function zoomIn(focal) {
+      stepZoom(1.2, focal);
+    }
+
+    function zoomOut(focal) {
+      stepZoom(1 / 1.2, focal);
     }
 
     function rotateImage() {
-      VIEWER.rotation = (VIEWER.rotation + 90) % 360;
+      const before = rotationFit();
+      VIEWER.rotation += 90;
+      const change = rotationFit() / before;
+      [VIEWER.offsetX, VIEWER.offsetY] = [-VIEWER.offsetY * change, VIEWER.offsetX * change];
+      settleImage();
+    }
+
+    function stagePoint(clientX, clientY) {
+      const rect = document.getElementById("viewerStage").getBoundingClientRect();
+      return {
+        x: clientX - rect.left - rect.width / 2,
+        y: clientY - rect.top - rect.height / 2,
+      };
+    }
+
+    function readPinch([a, b]) {
+      return {
+        ...stagePoint((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2),
+        distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1,
+      };
+    }
+
+    function startGesture(gesture, point) {
+      VIEWER.gesture = gesture;
+      VIEWER.startX = point.clientX;
+      VIEWER.startY = point.clientY;
+      VIEWER.baseX = VIEWER.offsetX;
+      VIEWER.baseY = VIEWER.offsetY;
+    }
+
+    function endGesture() {
+      VIEWER.gesture = null;
+      settleImage();
+    }
+
+    function dragTo(point) {
+      VIEWER.offsetX = VIEWER.baseX + point.clientX - VIEWER.startX;
+      VIEWER.offsetY = VIEWER.baseY + point.clientY - VIEWER.startY;
+      settleImage();
+    }
+
+    function pinchTo(touches) {
+      const last = VIEWER.pinch;
+      const now = readPinch(touches);
+      VIEWER.pinch = now;
+      VIEWER.offsetX += now.x - last.x;
+      VIEWER.offsetY += now.y - last.y;
+      zoomTo(VIEWER.zoom * now.distance / last.distance, now);
+    }
+
+    function swipeTo(point) {
+      const dx = point.clientX - VIEWER.startX;
+      const dy = point.clientY - VIEWER.startY;
+      if (VIEWER.gesture === "press") {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
+        VIEWER.gesture = Math.abs(dx) > Math.abs(dy) ? "swipe" : null;
+        if (!VIEWER.gesture) return;
+      }
+      const hasNeighbor = state.currentImages[VIEWER.index + (dx < 0 ? 1 : -1)];
+      VIEWER.offsetX = hasNeighbor ? dx : dx / 3;
       applyTransform();
+    }
+
+    function endSwipe(point) {
+      const dx = point.clientX - VIEWER.startX;
+      const target = VIEWER.index + (dx < 0 ? 1 : -1);
+      if (Math.abs(dx) <= 50 || !state.currentImages[target]) {
+        endGesture();
+        return;
+      }
+      VIEWER.gesture = null;
+      VIEWER.offsetX = Math.sign(dx) * document.getElementById("viewerStage").clientWidth;
+      applyTransform();
+      VIEWER.leaveTimer = setTimeout(() => showImage(target, true), 200);
     }
 
     function downloadImage() {
@@ -1932,7 +2039,7 @@
     }
 
     function hideViewerUI(force = false) {
-      if (!force && VIEWER.dragging) return;
+      if (!force && VIEWER.gesture === "drag") return;
       document.getElementById("viewerCounter").classList.remove("visible");
       document.getElementById("viewerToolbar").classList.remove("visible");
       document.getElementById("viewerPrev").classList.remove("visible");
@@ -1955,13 +2062,17 @@
       document.getElementById("viewerNext").addEventListener("click", nextImage);
       document.getElementById("vbZoomIn").addEventListener("click", () => zoomIn());
       document.getElementById("vbZoomOut").addEventListener("click", () => zoomOut());
-      document.getElementById("vbReset").addEventListener("click", resetTransform);
+      document.getElementById("vbReset").addEventListener("click", () => resetTransform());
       document.getElementById("vbRotate").addEventListener("click", rotateImage);
       document.getElementById("vbDownload").addEventListener("click", downloadImage);
       document.getElementById("vbFullscreen").addEventListener("click", toggleFullscreen);
 
+      // Arraste que começa na foto e termina no fundo também gera clique no fundo.
+      const isBackdrop = target => target === viewer || target === stage;
+      let pressedBackdrop = false;
+      viewer.addEventListener("mousedown", e => { pressedBackdrop = isBackdrop(e.target); });
       viewer.addEventListener("click", e => {
-        if (e.target === viewer || e.target === stage) closeViewer();
+        if (pressedBackdrop && isBackdrop(e.target)) closeViewer();
       });
 
       viewer.addEventListener("mousemove", e => {
@@ -1978,11 +2089,7 @@
       viewer.addEventListener("wheel", e => {
         if (!VIEWER.open) return;
         e.preventDefault();
-        const rect = imgEl.getBoundingClientRect();
-        const focal = {
-          x: e.clientX - (rect.left + rect.width / 2),
-          y: e.clientY - (rect.top + rect.height / 2),
-        };
+        const focal = stagePoint(e.clientX, e.clientY);
         if (e.deltaY < 0) zoomIn(focal); else zoomOut(focal);
         flashViewerUI();
       }, { passive: false });
@@ -1994,86 +2101,47 @@
 
       imgEl.addEventListener("mousedown", e => {
         if (VIEWER.zoom <= 1) return;
-        VIEWER.dragging = true;
-        VIEWER.dragStartX = e.clientX;
-        VIEWER.dragStartY = e.clientY;
-        VIEWER.dragBaseX = VIEWER.offsetX;
-        VIEWER.dragBaseY = VIEWER.offsetY;
         e.preventDefault();
+        startGesture("drag", e);
         applyTransform();
       });
       window.addEventListener("mousemove", e => {
-        if (!VIEWER.dragging) return;
-        VIEWER.offsetX = VIEWER.dragBaseX + (e.clientX - VIEWER.dragStartX);
-        VIEWER.offsetY = VIEWER.dragBaseY + (e.clientY - VIEWER.dragStartY);
-        applyTransform();
+        if (VIEWER.gesture === "drag") dragTo(e);
       });
       window.addEventListener("mouseup", () => {
-        if (VIEWER.dragging) {
-          VIEWER.dragging = false;
-          applyTransform();
-        }
+        if (VIEWER.gesture === "drag") endGesture();
       });
 
       stage.addEventListener("touchstart", e => {
-        if (!VIEWER.open) return;
+        if (VIEWER.leaveTimer) return;
         if (e.touches.length === 1) {
-          if (VIEWER.zoom > 1) {
-            VIEWER.dragging = true;
-            VIEWER.dragStartX = e.touches[0].clientX;
-            VIEWER.dragStartY = e.touches[0].clientY;
-            VIEWER.dragBaseX = VIEWER.offsetX;
-            VIEWER.dragBaseY = VIEWER.offsetY;
-          } else {
-            VIEWER.swipeActive = true;
-            VIEWER.swipeStartX = e.touches[0].clientX;
-            VIEWER.swipeStartY = e.touches[0].clientY;
-          }
+          startGesture(VIEWER.zoom > 1 ? "drag" : "press", e.touches[0]);
         } else if (e.touches.length === 2) {
-          VIEWER.pinchActive = true;
-          VIEWER.swipeActive = false;
-          VIEWER.dragging = false;
-          VIEWER.lastPinchDist = touchDistance(e.touches);
+          VIEWER.gesture = "pinch";
+          VIEWER.pinch = readPinch(e.touches);
         }
       }, { passive: true });
 
       stage.addEventListener("touchmove", e => {
-        if (!VIEWER.open) return;
-        if (VIEWER.pinchActive && e.touches.length === 2) {
-          e.preventDefault();
-          const dist = touchDistance(e.touches);
-          const ratio = dist / (VIEWER.lastPinchDist || dist);
-          const old = VIEWER.zoom;
-          VIEWER.zoom = Math.max(0.2, Math.min(6, VIEWER.zoom * ratio));
-          if (VIEWER.zoom <= 1) { VIEWER.zoom = 1; VIEWER.offsetX = 0; VIEWER.offsetY = 0; }
-          VIEWER.lastPinchDist = dist;
-          applyTransform();
-          loadFullImage();
-        } else if (VIEWER.dragging && e.touches.length === 1) {
-          e.preventDefault();
-          VIEWER.offsetX = VIEWER.dragBaseX + (e.touches[0].clientX - VIEWER.dragStartX);
-          VIEWER.offsetY = VIEWER.dragBaseY + (e.touches[0].clientY - VIEWER.dragStartY);
-          applyTransform();
+        if (VIEWER.gesture === "pinch") {
+          if (e.touches.length === 2) pinchTo(e.touches);
+        } else if (VIEWER.gesture === "drag") {
+          dragTo(e.touches[0]);
+        } else if (VIEWER.gesture) {
+          swipeTo(e.touches[0]);
         }
-      }, { passive: false });
+      }, { passive: true });
 
       stage.addEventListener("touchend", e => {
-        if (!VIEWER.open) return;
-        if (VIEWER.pinchActive && e.touches.length < 2) {
-          VIEWER.pinchActive = false;
+        if (VIEWER.leaveTimer) return;
+        if (VIEWER.gesture === "swipe") {
+          endSwipe(e.changedTouches[0]);
+          return;
         }
-        if (VIEWER.dragging) {
-          VIEWER.dragging = false;
-          applyTransform();
-        } else if (VIEWER.swipeActive && e.changedTouches.length === 1) {
-          const dx = e.changedTouches[0].clientX - VIEWER.swipeStartX;
-          const dy = e.changedTouches[0].clientY - VIEWER.swipeStartY;
-          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4 && VIEWER.zoom <= 1.05) {
-            if (dx > 0) prevImage(); else nextImage();
-          }
-          VIEWER.swipeActive = false;
-        }
+        endGesture();
+        if (e.touches.length === 1 && VIEWER.zoom > 1) startGesture("drag", e.touches[0]);
       });
+      stage.addEventListener("touchcancel", endGesture);
 
       window.addEventListener("keydown", e => {
         if (!VIEWER.open) return;
@@ -2088,12 +2156,6 @@
           case "f": case "F": toggleFullscreen(); break;
         }
       });
-    }
-
-    function touchDistance(touches) {
-      const dx = touches[0].clientX - touches[1].clientX;
-      const dy = touches[0].clientY - touches[1].clientY;
-      return Math.hypot(dx, dy);
     }
 
     function setupMenu() {
@@ -2186,7 +2248,9 @@
       setupControls();
       setupViewerEvents();
       setupSearchShortcut();
-      window.addEventListener("popstate", () => { if (state.rawIndex) openFromUrl(); });
+      window.addEventListener("popstate", onPopState);
+      // Recarregar com a foto aberta mantém a entrada dela no histórico, já sem foto.
+      if (window.history.state?.viewerOpen) window.history.back();
       loadIndex();
     });
 
@@ -2194,6 +2258,7 @@
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(createStarfield, 200);
+      if (VIEWER.open) settleImage();
     });
   </script>
 </body>
