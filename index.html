@@ -2,1616 +2,279 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dreamer · Portfolio Digital</title>
-  <meta name="description"
-    content="Arquivo pessoal de obsessões: animes, filmes, jogos, músicas, imagens e vídeos reunidos num lugar só." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://dreamerjp.github.io/Dreamer/" />
-  <meta property="og:title" content="Dreamer · Portfolio Digital" />
-  <meta property="og:description"
-    content="Arquivo pessoal de obsessões: animes, filmes, jogos, músicas, imagens e vídeos reunidos num lugar só." />
-  <meta property="og:image" content="https://dreamerjp.github.io/Dreamer/Assets/Home/background.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/x-icon" href="./Assets/Home/favicon.ico" />
+  <meta name="description" content="Arquivo pessoal de obsessões: animes, filmes, jogos, músicas, imagens e vídeos reunidos num lugar só.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dreamerjp.github.io/Dreamer/">
+  <meta property="og:title" content="Dreamer · Portfolio Digital">
+  <meta property="og:description" content="Arquivo pessoal de obsessões: animes, filmes, jogos, músicas, imagens e vídeos reunidos num lugar só.">
+  <meta property="og:image" content="https://dreamerjp.github.io/Dreamer/Assets/Home/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="Assets/Home/favicon.ico">
+  <link rel="modulepreload" href="Assets/Home/cena.js">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,700;1,9..144,900&family=JetBrains+Mono:wght@300;400;500;600&family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,144,300;1,9..144,300&family=Inter:wght@400;500&family=Space+Grotesk:wght@400&display=swap">
+  <script>
+    // Com a classe "viva" os textos flutuam sobre a cena 3D; sem ela, a página é um documento comum.
+    const raiz = document.documentElement;
+    if (document.createElement('canvas').getContext('webgl2')) raiz.classList.add('viva');
+    function semCena() {
+      raiz.classList.remove('viva');
+      Object.assign(document.getElementById('video'), { controls: true, preload: 'metadata' });
+    }
+  </script>
   <style>
-    :root {
-      --bg: #08070c;
-      --bg-soft: #0e0d14;
-      --bg-elev: #14131c;
-      --line: rgba(237, 234, 227, 0.08);
-      --line-strong: rgba(237, 234, 227, 0.18);
-      --ink: #edeae3;
-      --ink-dim: #a8a59c;
-      --ink-faint: #65635c;
-      --accent: oklch(0.82 0.13 195);
-      --accent-soft: oklch(0.82 0.13 195 / 0.15);
-      --warm: oklch(0.74 0.17 28);
-      --serif: "Fraunces", "Times New Roman", serif;
-      --sans: "Space Grotesk", system-ui, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, monospace;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      cursor:
-        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><path d="M2 2l20 10-8 2-2 8z" fill="%23e0e0e0" stroke="%23666666"/><path d="M2 2l18 9-7 1.8-1.8 7z" fill="%23ffffff" stroke="%23999999" stroke-width="0.5"/></svg>'),
-        auto;
-    }
-
-    @media (max-width: 768px),
-    (hover: none) {
-      body {
-        cursor: auto;
-      }
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 200;
-      opacity: 0.04;
-      mix-blend-mode: overlay;
-      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/></filter><rect width="200" height="200" filter="url(%23n)"/></svg>');
-    }
-
-    .bg-image {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: url('./Assets/Home/background.jpg') center center / cover no-repeat;
-      pointer-events: none;
-    }
-
-    .starfield {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      width: 100%;
-      height: 100%;
-    }
-
-    .vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 20% 30%, oklch(0.82 0.13 195 / 0.06) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 70%, oklch(0.74 0.17 28 / 0.04) 0%, transparent 50%),
-        radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.7) 100%);
-    }
-
-    .nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 24px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      mix-blend-mode: difference;
-      border-bottom: 1px solid transparent;
-      transition: background 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease;
-    }
-
-    /* Fora do topo a barra ganha fundo: sem ele o conteudo passa por baixo e a
-       inversao de cor duplica o texto. A inversao sai junto porque ela e o que
-       produz esse fantasma. */
-    .nav.is-scrolled {
-      mix-blend-mode: normal;
-      background: rgba(8, 7, 12, 0.82);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border-bottom-color: var(--line);
-    }
-
-    .nav-mark {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink);
-    }
-
-    .nav-mark::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      border-radius: 50%;
-      box-shadow: 0 0 12px var(--accent);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-
-      0%,
-      100% {
-        opacity: 0.6;
-      }
-
-      50% {
-        opacity: 1;
-      }
-    }
-
-    .nav-meta {
-      display: flex;
-      gap: 32px;
-    }
-
-    .nav-meta span:not(:last-child)::after {
-      content: "•";
-      margin-left: 32px;
-      opacity: 0.4;
-    }
-
-    @media (max-width: 768px) {
-      .nav {
-        padding: 18px 20px;
-      }
-
-      .nav-meta {
-        display: none;
-      }
-    }
-
-    main {
-      position: relative;
-      z-index: 2;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 40px;
-    }
-
-    @media (max-width: 768px) {
-      .container {
-        padding: 0 20px;
-      }
-    }
-
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      padding: 120px 40px 60px;
-      position: relative;
-    }
-
-    @media (max-width: 768px) {
-      .hero {
-        padding: 100px 20px 40px;
-      }
-    }
-
-    .hero-meta {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-    }
-
-    .hero-meta span {
-      display: block;
-    }
-
-    .hero-meta .label {
-      color: var(--ink-faint);
-      margin-bottom: 6px;
-    }
-
-    .hero-meta .value {
-      color: var(--ink);
-    }
-
-    @media (max-width: 768px) {
-      .hero-meta {
-        font-size: 10px;
-      }
-
-      .hero-meta>div:last-child {
-        display: none;
-      }
-    }
-
-    .hero-center {
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 40px 0;
-    }
-
-    .hero-tag {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 32px;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      cursor: default;
-    }
-
-    .hero-tag::before,
-    .hero-tag::after {
-      content: "";
-      width: 32px;
-      height: 1px;
-      background: var(--accent);
-      opacity: 0.5;
-    }
-
-    .hero-title {
-      font-family: var(--serif);
-      font-weight: 300;
-      font-size: clamp(4.5rem, 16vw, 14rem);
-      line-height: 0.88;
-      letter-spacing: -0.04em;
-      color: var(--ink);
-      position: relative;
-      cursor: default;
-    }
-
-    @media (hover: none) {
-      .hero-title {
-        -webkit-user-select: none;
-        user-select: none;
-        -webkit-touch-callout: none;
-      }
-    }
-
-    .hero-title em {
-      font-style: italic;
-      font-weight: 400;
-      color: var(--accent);
-    }
-
-    .glitch {
-      position: relative;
-      display: inline-block;
-    }
-
-    .glitch::before,
-    .glitch::after {
-      content: attr(data-text);
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .glitch::before {
-      color: var(--accent);
-      transform: translate(-2px, 0);
-    }
-
-    .glitch::after {
-      color: var(--warm);
-      transform: translate(2px, 0);
-    }
-
-    .hero-title:hover .glitch::before,
-    .hero-title.auto-glitch .glitch::before {
-      animation: glitch-1 0.4s steps(2) infinite;
-    }
-
-    .hero-title:hover .glitch::after,
-    .hero-title.auto-glitch .glitch::after {
-      animation: glitch-2 0.4s steps(2) infinite;
-    }
-
-    @keyframes glitch-1 {
-
-      0%,
-      100% {
-        opacity: 0.7;
-        transform: translate(-2px, 1px);
-      }
-
-      50% {
-        opacity: 0.7;
-        transform: translate(-3px, -1px);
-      }
-    }
-
-    @keyframes glitch-2 {
-
-      0%,
-      100% {
-        opacity: 0.7;
-        transform: translate(2px, -1px);
-      }
-
-      50% {
-        opacity: 0.7;
-        transform: translate(3px, 1px);
-      }
-    }
-
-    .hero-subtitle {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 300;
-      font-size: clamp(1.1rem, 1.8vw, 1.6rem);
-      color: var(--ink-dim);
-      margin-top: 36px;
-      max-width: 540px;
-      line-height: 1.45;
-      text-wrap: pretty;
-    }
-
-    .hero-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px 32px;
-      background: var(--ink);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--bg);
-      text-decoration: none;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      transition: gap 0.3s ease, background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .hero-cta:hover {
-      gap: 22px;
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--bg);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px var(--accent-soft);
-    }
-
-    .hero-cta .arrow {
-      display: inline-block;
-      width: 22px;
-      height: 1px;
-      background: currentColor;
-      position: relative;
-      transition: width 0.3s ease;
-    }
-
-    .hero-cta:hover .arrow {
-      width: 28px;
-    }
-
-    .hero-cta .arrow::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: -3px;
-      width: 7px;
-      height: 7px;
-      border-top: 1px solid currentColor;
-      border-right: 1px solid currentColor;
-      transform: rotate(45deg);
-    }
-
-    .profile-links {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .profile-link {
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: var(--ink);
-      text-decoration: none;
-      padding: 10px 18px;
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      background: rgba(237, 234, 227, 0.04);
-      backdrop-filter: blur(8px);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.3s ease;
-    }
-
-    .profile-link .ext {
-      color: var(--ink-faint);
-      font-size: 11px;
-      transition: color 0.3s ease, transform 0.3s ease;
-    }
-
-    .profile-link:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      transform: translateY(-2px);
-    }
-
-    .profile-link:hover .ext {
-      color: var(--accent);
-      transform: translate(2px, -2px);
-    }
-
-    .quote-section {
-      padding: 120px 40px;
-      position: relative;
-      overflow: hidden;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    @media (max-width: 768px) {
-      .quote-section {
-        padding: 80px 20px;
-      }
-    }
-
-    .quote-bg-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-      opacity: 0.18;
-      filter: sepia(40%) hue-rotate(160deg) saturate(140%) brightness(0.7);
-      pointer-events: none;
-    }
-
-    .quote-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background:
-        radial-gradient(ellipse at 30% 50%, oklch(0.55 0.17 290 / 0.18) 0%, transparent 60%),
-        radial-gradient(ellipse at 70% 50%, oklch(0.65 0.15 195 / 0.12) 0%, transparent 60%);
-      opacity: 0.7;
-    }
-
-    .quote-bg::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(transparent 95%, rgba(237, 234, 227, 0.04) 95%);
-      background-size: 100% 4px;
-      mix-blend-mode: overlay;
-    }
-
-    .quote-container {
-      max-width: 900px;
-      margin: 0 auto;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .quote-attr {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 40px;
-    }
-
-    .quote-text {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 300;
-      font-size: clamp(1.4rem, 3vw, 2.4rem);
-      line-height: 1.4;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      text-wrap: balance;
-    }
-
-    .quote-text br {
-      display: none;
-    }
-
-    .quote-text .line {
-      display: block;
-      opacity: 0.85;
-      transition: opacity 0.4s ease, color 0.4s ease;
-    }
-
-    .quote-text .line.accent {
-      color: var(--accent);
-      opacity: 1;
-      font-style: italic;
-    }
-
-    .quote-text .line:hover {
-      opacity: 1;
-    }
-
-    .quote-author {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      margin-top: 48px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .quote-author::before {
-      content: "";
-      width: 24px;
-      height: 1px;
-      background: var(--ink-dim);
-    }
-
-    .audio-control {
-      position: absolute;
-      bottom: 32px;
-      right: 160px;
-      /* clear of the fixed scroll-rail (dots + hover labels) */
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1px solid var(--line-strong);
-      background: rgba(8, 7, 12, 0.6);
-      backdrop-filter: blur(8px);
-      color: var(--ink-dim);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      z-index: 5;
-      transition: all 0.3s ease;
-    }
-
-    .audio-control:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .audio-control.active {
-      color: var(--accent);
-      border-color: var(--accent);
-      box-shadow: 0 0 24px var(--accent-soft);
-    }
-
-    .audio-control svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    @media (max-width: 768px) {
-      .audio-control {
-        bottom: 16px;
-        right: 16px;
-        width: 40px;
-        height: 40px;
-      }
-    }
-
-    .portfolio {
-      padding: 60px 40px 120px;
-    }
-
-    @media (max-width: 768px) {
-      .portfolio {
-        padding: 40px 20px 80px;
-      }
-    }
-
-    .portfolio {
-      position: relative;
-    }
-
-    .portfolio-num {
-      position: absolute;
-      top: 60px;
-      left: 40px;
-    }
-
-    .portfolio-num .label,
-    .portfolio-num span:first-child {
-      display: block;
-      color: var(--ink-faint);
-      margin-bottom: 6px;
-    }
-
-    .portfolio-num .value {
-      display: block;
-      color: var(--ink);
-      margin-left: 0;
-    }
-
-    .section-head {
-      margin-bottom: 80px;
-      text-align: center;
-      position: relative;
-    }
-
-    .section-head .section-lede {
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    @media (max-width: 768px) {
-      .portfolio-num {
-        position: static;
-        text-align: center;
-        margin-bottom: 24px;
-        padding: 0 20px;
-      }
-    }
-
-    .section-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      color: var(--ink-faint);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .section-num .value {
-      color: var(--ink);
-      margin-left: 8px;
-    }
-
-    .section-title {
-      font-family: var(--serif);
-      font-weight: 300;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      line-height: 1;
-      letter-spacing: -0.03em;
-      margin-top: 18px;
-    }
-
-    .section-title em {
-      font-style: italic;
-      color: var(--accent);
-      font-weight: 400;
-    }
-
-    .section-lede {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.05rem;
-      color: var(--ink-dim);
-      max-width: 540px;
-      margin-top: 20px;
-      line-height: 1.5;
-    }
-
-    @media (max-width: 768px) {
-      .section-head {
-        margin-bottom: 50px;
-      }
-    }
-
-    .portfolio-list {
-      list-style: none;
-      border-top: 1px solid var(--line);
-    }
-
-    .portfolio-row {
-      display: grid;
-      grid-template-columns: 60px 1fr 60px 2fr 1fr auto;
-      gap: 24px;
-      align-items: center;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--line);
-      text-decoration: none;
-      color: var(--ink);
-      position: relative;
-      transition: padding-left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .portfolio-row::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0;
-      background: var(--accent);
-      transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .portfolio-row:hover {
-      padding-left: 24px;
-    }
-
-    .portfolio-row:hover::before {
-      width: 4px;
-    }
-
-    .portfolio-row:hover .row-title {
-      color: var(--accent);
-      font-style: italic;
-    }
-
-    .portfolio-row:hover .row-arrow {
-      transform: translateX(8px);
-      color: var(--accent);
-    }
-
-    .row-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink-faint);
-      letter-spacing: 0.15em;
-    }
-
-    .row-icon {
-      width: 36px;
-      height: 36px;
-      color: var(--ink-dim);
-      display: grid;
-      place-items: center;
-    }
-
-    .row-icon svg {
-      width: 100%;
-      height: 100%;
-      stroke-width: 1.2;
-    }
-
-    .row-title {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      letter-spacing: -0.02em;
-      transition: all 0.3s ease;
-    }
-
-    .row-desc {
-      font-family: var(--sans);
-      font-size: 0.9rem;
-      color: var(--ink-dim);
-      line-height: 1.45;
-    }
-
-    .row-meta {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-    }
-
-    .row-arrow {
-      font-family: var(--mono);
-      font-size: 14px;
-      color: var(--ink-dim);
-      transition: transform 0.3s ease, color 0.3s ease;
-    }
-
-    @media (max-width: 900px) {
-      .portfolio-row {
-        grid-template-columns: 40px 1fr auto;
-        gap: 16px;
-        padding: 22px 0;
-      }
-
-      .row-icon,
-      .row-desc,
-      .row-meta {
-        display: none;
-      }
-    }
-
-    .footer {
-      padding: 120px 40px 60px;
-      border-top: 1px solid var(--line);
-      position: relative;
-    }
-
-    @media (max-width: 768px) {
-      .footer {
-        padding: 80px 20px 40px;
-      }
-    }
-
-    .footer-quote {
-      font-family: "Orbitron", var(--serif);
-      font-weight: 700;
-      font-style: normal;
-      font-size: clamp(1.5rem, 4vw, 3rem);
-      line-height: 1.2;
-      letter-spacing: 0.02em;
-      text-align: center;
-      color: var(--accent);
-      text-shadow: 0 0 24px var(--accent-soft);
-      max-width: 900px;
-      margin: 0 auto 80px;
-      text-wrap: balance;
-    }
-
-    .footer-quote em {
-      color: var(--accent);
-      font-style: italic;
-    }
-
-    a.footer-quote {
-      display: block;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a.footer-quote em {
-      transition: text-shadow 600ms ease, opacity 600ms ease;
-    }
-
-    a.footer-quote:hover em {
-      text-shadow: 0 0 18px var(--accent);
-      opacity: 0.85;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      padding-top: 40px;
-      border-top: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-    }
-
-    .footer-grid>div .label {
-      color: var(--ink-faint);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .footer-grid>div .value {
-      color: var(--ink);
-    }
-
-    .footer-grid a {
-      color: var(--ink);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-
-    .footer-grid a:hover {
-      color: var(--accent);
-    }
-
-    .footer-grid>div:last-child {
-      text-align: right;
-    }
-
-    @media (max-width: 768px) {
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .footer-grid>div:last-child {
-        text-align: left;
-      }
-    }
-
-    .scroll-rail {
-      position: fixed;
-      right: 32px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 90;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      align-items: flex-end;
-    }
-
-    .scroll-rail .label {
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      margin-bottom: 12px;
-    }
-
-    .scroll-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ink-faint);
-      cursor: pointer;
-      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-      position: relative;
-    }
-
-    /* invisible larger hit-area */
-    .scroll-dot::before {
-      content: "";
-      position: absolute;
-      inset: -14px;
-      border-radius: 50%;
-    }
-
-    .scroll-dot::after {
-      content: attr(data-label);
-      position: absolute;
-      right: 28px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      white-space: nowrap;
-      opacity: 0;
-      transition: opacity 0.3s, right 0.3s;
-      cursor: pointer;
-      padding: 6px 8px;
-    }
-
-    .scroll-dot.proximity,
-    .scroll-dot:hover {
-      width: 18px;
-      height: 18px;
-      background: var(--accent);
-      box-shadow: 0 0 16px var(--accent-soft);
-    }
-
-    .scroll-dot.proximity::after,
-    .scroll-dot:hover::after {
-      opacity: 1;
-      right: 32px;
-    }
-
-    .scroll-dot.active {
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-
-    @media (max-width: 768px) {
-      .scroll-rail {
-        display: none;
-      }
-    }
-
-    .matrix-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-      mix-blend-mode: screen;
-    }
-
-    .matrix-mode .matrix-canvas {
-      opacity: 0.35;
-    }
-
-    .hero-title.konami-loading {
-      animation: konami-pulse 1.5s ease-out;
-    }
-
-    @keyframes konami-pulse {
-      0% {
-        text-shadow: 0 0 0 transparent;
-      }
-
-      100% {
-        text-shadow: 0 0 30px var(--accent-soft);
-      }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      @view-transition { navigation: auto; }
-      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.25s; }
+    :root { --margem: clamp(20px, 3vw, 48px); --recuo: clamp(24px, 7vw, 132px); --claro: #f3efe8; --apagado: #f3efe8b8; }
+    * { margin: 0; box-sizing: border-box; }
+    html { background: #000; color: var(--claro); font: 400 17px/1.5 Inter, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+    header { position: sticky; z-index: 3; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px var(--margem); font-size: 15px; background: linear-gradient(#000c, #0000); }
+    header a { text-shadow: 0 0 10px #000, 0 0 3px #000; }
+    nav { display: flex; gap: clamp(14px, 2vw, 32px); }
+    nav a { color: #f3efe8c4; transition: color .2s; }
+    nav a:hover, .pe a:hover, .descer:hover { color: #fff; }
+
+    section, footer { position: relative; }
+    h1 { padding: 16vh 20px 8vh; font: 300 clamp(64px, 17vw, 240px)/1 Fraunces, serif; letter-spacing: -.02em; text-align: center; }
+    .pe { display: flex; justify-content: space-between; align-items: end; gap: 24px; padding: 0 var(--margem) 26px; font-size: 14px; color: var(--apagado); }
+    .pe > * { flex: 1; }
+    .pe > :last-child { text-align: right; }
+    .pe a { transition: color .2s; }
+    .apresentacao { max-width: 27em; font-size: 16px; color: var(--claro); }
+    .perfis a { margin-left: 18px; }
+    .descer { position: absolute; left: 50%; bottom: 18px; width: 44px; height: 44px; margin-left: -22px; padding: 10px; }
+
+    .manifesto { padding: 12vh 0; }
+    video { display: block; width: min(960px, 100%); aspect-ratio: 71 / 54; margin: 0 auto 8vh; }
+    blockquote { position: relative; padding: 0 24px; font: italic 300 clamp(22px, 2.5vw, 40px)/1.42 Fraunces, serif; text-align: center; color: #f3efe8d9; text-shadow: 0 0 22px #000, 0 0 6px #000c; }
+    blockquote span { display: block; }
+    blockquote .realce { color: #fff; }
+
+    .mundo { padding: 9vh var(--recuo); }
+    h2 { margin-left: -.05em; font: 400 clamp(56px, 7.4vw, 128px)/.95 "Space Grotesk", sans-serif; letter-spacing: -.05em; }
+    .mundo p { max-width: 21em; margin: 20px 0 28px; text-shadow: 0 0 14px #000; }
+    .botao { display: inline-block; padding: 13px 24px; border-radius: 99px; background: var(--claro); color: #0b0a09; font-weight: 500; transition: background .2s; }
+    .botao:hover, .mirando .botao { background: #fff; }
+
+    .porta { display: block; margin: 14vh auto; font: 300 clamp(34px, 4.6vw, 76px)/1.12 Fraunces, serif; text-align: center; text-shadow: 0 0 30px #000; }
+
+    #cena, #carga, #som, aside, html:not(.viva) .descer { display: none; }
+
+    .viva body { overflow-x: hidden; }
+    .viva #cena { position: fixed; inset: 0; display: block; width: 100%; height: 100vh; height: 100lvh; }
+    .viva #carga { position: fixed; left: 50%; top: 50%; display: block; width: 160px; height: 1px; margin-left: -80px; background: #ffffff26; transition: opacity .1s; }
+    #barra { height: 100%; background: var(--claro); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+    .viva .pronta #carga { opacity: 0; }
+    .viva .mirando { cursor: pointer; }
+    .viva header { position: fixed; inset: 0 0 auto; }
+    .viva main { position: relative; z-index: 1; }
+    .viva [data-parada] { height: 85vh; padding: 0; }
+    .viva .abertura, .viva .fim { height: 100vh; }
+    .viva .manifesto { height: 130vh; }
+    .viva .miolo { position: fixed; inset: 0 0 auto; display: flex; flex-direction: column; height: 100vh; height: 100svh; opacity: var(--opacidade, 0); transform: translateY(var(--desvio, 0)); pointer-events: none; }
+    .viva .miolo :is(a, button) { pointer-events: auto; }
+    .viva .fora :is(a, button) { pointer-events: none; }
+
+    .viva h1 { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+    .viva :is(.abertura, .fim) .miolo { justify-content: flex-end; }
+    .viva .abertura .miolo { background: linear-gradient(#0000 70%, #000b); }
+    .viva .apresentacao { text-shadow: 0 0 14px #000, 0 0 4px #000; }
+    .viva .manifesto .miolo { justify-content: center; align-items: center; overflow: clip; }
+    .viva video { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; opacity: .82; transform: scale(1.25); mask: radial-gradient(ellipse 38% 46%, #000 35%, #0000 100%); }
+    .viva blockquote::before { content: ""; position: absolute; z-index: -1; inset: -22% -14%; background: radial-gradient(closest-side, #000a, #0007 55%, #0000); }
+    .viva #som { position: absolute; right: clamp(20px, 5vw, 84px); bottom: 7vh; display: block; width: 48px; height: 48px; padding: 12px; border-radius: 50%; background: #ffffff1f; transition: background .2s; }
+    .viva #som:hover { background: #fff3; }
+    #som .ligada, #som.ligado .desligada { display: none; }
+    #som.ligado .ligada { display: inline; }
+
+    .viva .mundo .miolo { justify-content: center; align-items: flex-start; padding: 0 var(--recuo); }
+    .viva .mundo.direita .miolo { padding: 0 48px 0 62vw; }
+    .viva .porta { margin: 0 auto 20vh; }
+
+    .viva aside { position: fixed; z-index: 2; right: 14px; top: 50%; display: grid; transform: translateY(-50%); }
+    aside button { position: relative; width: 28px; height: 24px; }
+    aside button::after { content: ""; position: absolute; right: 10px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #f3efe866; transition: .25s; }
+    aside [aria-current="true"]::after { background: #fff; transform: scale(1.5); }
+    aside span { position: absolute; right: 30px; top: 1px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; text-shadow: 0 0 8px #000; }
+    aside button:hover span, aside button:focus-visible span, .cortando aside [aria-current="true"] span { opacity: 1; }
+    .saindo :is(main, header, aside) { opacity: 0; transition: opacity .3s; }
+
+    @media (max-aspect-ratio: 3/2) {
+      .viva .mundo.direita .miolo { padding-left: 64vw; }
+    }
+    /* Em pé, em celular ou tablet, o planeta fica em cima e o texto embaixo. */
+    @media (orientation: portrait) {
+      h2 { font-size: clamp(56px, 11vw, 112px); }
+      blockquote { font-size: max(min(22px, 5.3vw), 3.7vw); }
+      .porta { font-size: clamp(34px, 6.4vw, 76px); }
+      .viva .abertura .miolo { background: linear-gradient(#0000 55%, #000d); }
+      .viva .mundo { height: 105vh; }
+      .viva .mundo .miolo, .viva .mundo.direita .miolo { justify-content: flex-end; padding: 0 var(--recuo) 9vh; }
+    }
+    @media (max-width: 767px), (hover: none) {
+      .viva aside { display: none; }
+    }
+    @media (max-width: 767px) {
+      header { flex-wrap: wrap; gap: 8px; padding: 14px 20px 34px; font-size: 13.5px; }
+      nav { width: 100%; justify-content: space-between; gap: 0; }
+      nav a { padding: 6px 0; }
+      .pe { gap: 10px; padding: 0 20px 18px; }
+      .abertura .pe { flex-wrap: wrap; align-items: center; }
+      .apresentacao { flex: 0 0 100%; }
+      .perfis { order: 1; }
+      .fim .pe { flex-wrap: wrap; font-size: 13px; }
+      .fim .pe p { flex: auto; white-space: nowrap; }
+      .pe > .perfis { text-align: left; }
+      .perfis a { display: inline-block; margin: 0 18px 0 0; padding: 10px 0; }
+      .descer { position: static; order: 2; flex: none !important; margin: 0 -10px 0 0; }
+    }
+    /* Celular deitado. */
+    @media (max-height: 500px) and (orientation: landscape) {
+      header { flex-wrap: nowrap; padding: 14px var(--margem); }
+      nav { width: auto; gap: 16px; }
+      h2 { font-size: 52px; }
+      .mundo p { margin: 10px 0 14px; }
+      .apresentacao { font-size: 14px; }
+      blockquote { font-size: 19px; }
+      .viva .porta { margin-bottom: 12vh; }
     }
   </style>
 </head>
 
 <body>
+  <canvas id="cena" aria-hidden="true"></canvas>
+  <div id="carga" aria-hidden="true"><div id="barra"></div></div>
 
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-    <symbol id="i-anime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
-      stroke-linejoin="round">
-      <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" />
-      <circle cx="12" cy="12" r="2.5" />
-    </symbol>
-    <symbol id="i-clapper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
-      stroke-linejoin="round">
-      <path d="M20.2 6L3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
-      <path d="M6.2 5.3l3.1 3.9" />
-      <path d="M12.4 3.4l3.1 4" />
-      <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-    </symbol>
-    <symbol id="i-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
-      stroke-linejoin="round">
-      <line x1="6" y1="12" x2="10" y2="12" />
-      <line x1="8" y1="10" x2="8" y2="14" />
-      <circle cx="15" cy="13" r="0.5" fill="currentColor" />
-      <circle cx="18" cy="11" r="0.5" fill="currentColor" />
-      <rect x="2" y="6" width="20" height="12" rx="2" />
-    </symbol>
-    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
-      stroke-linejoin="round">
-      <path d="M9 18V5l12-2v13" />
-      <circle cx="6" cy="18" r="3" />
-      <circle cx="18" cy="16" r="3" />
-    </symbol>
-    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
-      stroke-linejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <circle cx="8.5" cy="8.5" r="1.5" />
-      <polyline points="21 15 16 10 5 21" />
-    </symbol>
-    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
-      stroke-linejoin="round">
-      <polygon points="23 7 16 12 23 17 23 7" />
-      <rect x="1" y="5" width="15" height="14" rx="2" />
-    </symbol>
-    <symbol id="i-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-      stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-    </symbol>
-    <symbol id="i-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-      stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-      <line x1="23" y1="9" x2="17" y2="15" />
-      <line x1="17" y1="9" x2="23" y2="15" />
-    </symbol>
-  </svg>
-
-  <canvas class="matrix-canvas" id="matrixCanvas"></canvas>
-  <div class="bg-image" aria-hidden="true"></div>
-  <canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
-  <div class="vignette" aria-hidden="true"></div>
-
-  <nav class="nav">
-    <div class="nav-mark">DREAMER / JP</div>
-    <div class="nav-meta">
-      <span>EST. 2026</span>
-      <span>BRASIL</span>
-      <span id="navTime">--:--</span>
-    </div>
-  </nav>
+  <header>
+    <a href="./" data-vai="0">Dreamer / JP</a>
+    <nav aria-label="Páginas">
+      <a href="animes.html">Animes</a>
+      <a href="filmes.html">Filmes</a>
+      <a href="jogos.html">Jogos</a>
+      <a href="musicas.html">Músicas</a>
+      <a href="imagens.html">Imagens</a>
+      <a href="videos.html">Vídeos</a>
+    </nav>
+  </header>
 
   <main>
-
-    <section class="hero" id="home" data-screen-label="01 Hero">
-      <header class="hero-meta">
-        <div>
-          <span class="label">[ Index ]</span>
-          <span class="value">001 / Portfolio</span>
-        </div>
-        <div>
-          <span class="label">[ Status ]</span>
-          <span class="value">Online · Dreaming</span>
-        </div>
-      </header>
-
-      <div class="hero-center">
-        <div class="hero-tag">An Online Diary</div>
-        <h1 class="hero-title">
-          <span class="glitch" data-text="DREAMER">DREAM<em>er</em></span>
-        </h1>
-        <p class="hero-subtitle">
-          Um arquivo pessoal de obsessões: animes, filmes, jogos, músicas, imagens e vídeos reunidos num lugar só.
-        </p>
-      </div>
-
-      <div class="hero-foot">
-        <a href="#portfolio" class="hero-cta">
-          <span>Explorar o arquivo</span>
-          <span class="arrow"></span>
-        </a>
-        <div class="profile-links">
-          <a href="https://steamcommunity.com/id/SweetDreamsJP/" target="_blank" rel="noopener"
-            class="profile-link">Steam <span class="ext">↗</span></a>
-          <a href="https://github.com/DreamerJP" target="_blank" rel="noopener" class="profile-link">GitHub <span
-              class="ext">↗</span></a>
-          <a href="https://www.youtube.com/@DreamerJP" target="_blank" rel="noopener" class="profile-link">YouTube <span
-              class="ext">↗</span></a>
+    <section data-parada class="abertura">
+      <div class="miolo">
+        <h1>Dreamer</h1>
+        <div class="pe">
+          <p class="apresentacao">Um arquivo pessoal de obsessões: animes, filmes, jogos, músicas, imagens e vídeos reunidos num lugar só.</p>
+          <button type="button" class="descer" data-vai="1" aria-label="Continuar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
+          <p class="perfis">
+            <a href="https://steamcommunity.com/id/SweetDreamsJP/" target="_blank" rel="noopener">Steam</a>
+            <a href="https://github.com/DreamerJP" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.youtube.com/@DreamerJP" target="_blank" rel="noopener">YouTube</a>
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="quote-section" data-screen-label="02 Manifesto">
-      <video class="quote-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
-        <source src="./Assets/Home/HSIN.mp4" type="video/mp4" />
-      </video>
-      <div class="quote-bg" aria-hidden="true"></div>
-      <button class="audio-control" id="audioControl" aria-label="Toggle audio" type="button">
-        <svg id="audioIcon">
-          <use href="#i-vol-off" />
-        </svg>
-      </button>
-      <div class="quote-container">
-        <div class="quote-attr">Manifesto</div>
-        <blockquote class="quote-text">
-          <span class="line">I am the son and the heir</span>
-          <span class="line">of a shyness that is criminally vulgar.</span>
-          <span class="line">I am the son and heir</span>
-          <span class="line">of nothing in particular.</span>
-          <span class="line accent">I am human and I need to be loved,</span>
-          <span class="line accent">just like everybody else does.</span>
+    <section data-parada class="manifesto">
+      <div class="miolo">
+        <video id="video" src="Assets/Home/HSIN.mp4" muted loop playsinline preload="none"></video>
+        <blockquote>
+          <span>I am the son and the heir</span>
+          <span>of a shyness that is criminally vulgar.</span>
+          <span>I am the son and heir</span>
+          <span>of nothing in particular.</span>
+          <span class="realce">I am human and I need to be loved,</span>
+          <span class="realce">just like everybody else does.</span>
         </blockquote>
-        <div class="quote-author">The Smiths</div>
+        <button type="button" id="som" aria-pressed="false" aria-label="Ligar o som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="ligada" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="desligada" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
       </div>
     </section>
 
-    <section class="portfolio" id="portfolio" data-screen-label="03 Universo Criativo">
-      <div class="section-num portfolio-num"><span>[ Index ]</span><span class="value">002 / Universo Criativo</span>
-      </div>
-      <div class="container">
-        <header class="section-head">
-          <div>
-            <h2 class="section-title">Universo <em>criativo</em></h2>
-            <p class="section-lede">Seis seções para explorar, cada uma com um pedaço do que eu curto.</p>
-          </div>
-        </header>
-
-        <ul class="portfolio-list">
-          <li>
-            <a href="animes.html" class="portfolio-row">
-              <span class="row-num">01</span>
-              <span class="row-title">Animes</span>
-              <span class="row-icon"><svg>
-                  <use href="#i-anime" />
-                </svg></span>
-              <span class="row-desc">Séries e filmes de animação que vi e recomendo.</span>
-              <span class="row-meta">Curadoria pessoal</span>
-              <span class="row-arrow">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="filmes.html" class="portfolio-row">
-              <span class="row-num">02</span>
-              <span class="row-title">Filmes</span>
-              <span class="row-icon"><svg>
-                  <use href="#i-clapper" />
-                </svg></span>
-              <span class="row-desc">Clássicos e lançamentos que marcaram, reunidos num só lugar.</span>
-              <span class="row-meta">Cinemateca</span>
-              <span class="row-arrow">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="jogos.html" class="portfolio-row">
-              <span class="row-num">03</span>
-              <span class="row-title">Jogos</span>
-              <span class="row-icon"><svg>
-                  <use href="#i-pad" />
-                </svg></span>
-              <span class="row-desc">Os jogos que zerei e ainda guardo na memória.</span>
-              <span class="row-meta">Memória interativa</span>
-              <span class="row-arrow">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="musicas.html" class="portfolio-row">
-              <span class="row-num">04</span>
-              <span class="row-title">Músicas</span>
-              <span class="row-icon"><svg>
-                  <use href="#i-music" />
-                </svg></span>
-              <span class="row-desc">As faixas e playlists que marcaram época pra mim.</span>
-              <span class="row-meta">Trilha sonora</span>
-              <span class="row-arrow">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="imagens.html" class="portfolio-row">
-              <span class="row-num">05</span>
-              <span class="row-title">Imagens</span>
-              <span class="row-icon"><svg>
-                  <use href="#i-image" />
-                </svg></span>
-              <span class="row-desc">Capturas, wallpapers e referências que fui juntando.</span>
-              <span class="row-meta">Galeria</span>
-              <span class="row-arrow">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="videos.html" class="portfolio-row">
-              <span class="row-num">06</span>
-              <span class="row-title">Vídeos</span>
-              <span class="row-icon"><svg>
-                  <use href="#i-video" />
-                </svg></span>
-              <span class="row-desc">Videoclipes, animações e outros vídeos favoritos.</span>
-              <span class="row-meta">Reel pessoal</span>
-              <span class="row-arrow">→</span>
-            </a>
-          </li>
-        </ul>
+    <section data-parada class="mundo">
+      <div class="miolo">
+        <h2>Animes</h2>
+        <p>Séries e filmes de animação que vi e recomendo.</p>
+        <a class="botao" data-planeta="0" href="animes.html">Ver animes</a>
       </div>
     </section>
 
-    <footer class="footer" data-screen-label="04 Footer">
-      <div class="container">
-        <a href="dreamer.html" class="footer-quote">
-          "Dreams live on<br />even after the <em>dreamer</em>."
-        </a>
-        <div class="footer-grid">
-          <div>
-            <span class="label">Contato</span>
-            <span class="value"><a href="mailto:dreamerjpmg@gmail.com">dreamerjpmg@gmail.com</a></span>
-          </div>
-          <div>
-            <span class="label">© 2026</span>
-            <span class="value">Dreamer / JP</span>
-          </div>
+    <section data-parada class="mundo direita">
+      <div class="miolo">
+        <h2>Filmes</h2>
+        <p>Clássicos e lançamentos que marcaram, reunidos num só lugar.</p>
+        <a class="botao" data-planeta="1" href="filmes.html">Ver filmes</a>
+      </div>
+    </section>
+
+    <section data-parada class="mundo">
+      <div class="miolo">
+        <h2>Jogos</h2>
+        <p>Os jogos que zerei e ainda guardo na memória.</p>
+        <a class="botao" data-planeta="2" href="jogos.html">Ver jogos</a>
+      </div>
+    </section>
+
+    <section data-parada class="mundo direita">
+      <div class="miolo">
+        <h2>Músicas</h2>
+        <p>As faixas e playlists que marcaram época pra mim.</p>
+        <a class="botao" data-planeta="3" href="musicas.html">Ouvir músicas</a>
+      </div>
+    </section>
+
+    <section data-parada class="mundo">
+      <div class="miolo">
+        <h2>Imagens</h2>
+        <p>Capturas, wallpapers e referências que fui juntando.</p>
+        <a class="botao" data-planeta="4" href="imagens.html">Ver imagens</a>
+      </div>
+    </section>
+
+    <section data-parada class="mundo direita">
+      <div class="miolo">
+        <h2>Vídeos</h2>
+        <p>Videoclipes, animações e outros vídeos favoritos.</p>
+        <a class="botao" data-planeta="5" href="videos.html">Ver vídeos</a>
+      </div>
+    </section>
+
+
+    <footer data-parada class="fim">
+      <div class="miolo">
+        <a class="porta" href="dreamer.html">"Dreams live on<br>even after the <em>dreamer</em>."</a>
+        <div class="pe">
+          <p><a href="mailto:dreamerjpmg@gmail.com">dreamerjpmg@gmail.com</a></p>
+          <p>© 2026 Dreamer / JP</p>
         </div>
       </div>
     </footer>
-
   </main>
 
-  <aside class="scroll-rail" aria-hidden="true">
-    <div class="label">Navegação</div>
-    <div class="scroll-dot active" data-target="#home" data-label="Início"></div>
-    <div class="scroll-dot" data-target=".quote-section" data-label="Manifesto"></div>
-    <div class="scroll-dot" data-target="#portfolio" data-label="Universo"></div>
-    <div class="scroll-dot" data-target=".footer" data-label="Contato"></div>
+  <aside aria-label="Seções">
+    <button type="button" data-vai="0"><span>Início</span></button>
+    <button type="button" data-vai="1"><span>Manifesto</span></button>
+    <button type="button" data-vai="2"><span>Animes</span></button>
+    <button type="button" data-vai="3"><span>Filmes</span></button>
+    <button type="button" data-vai="4"><span>Jogos</span></button>
+    <button type="button" data-vai="5"><span>Músicas</span></button>
+    <button type="button" data-vai="6"><span>Imagens</span></button>
+    <button type="button" data-vai="7"><span>Vídeos</span></button>
+    <button type="button" data-vai="8"><span>Fim</span></button>
   </aside>
 
-  <script>
-    (function starfield() {
-      const STAR_COUNT_DESKTOP = 160;
-      const STAR_COUNT_MOBILE = 70;
-      const TRAVEL_BASE_SPEED = 0.55;
-      const WARM_UP_FRAMES = 180;
-
-      const canvas = document.getElementById('starfield');
-      const ctx = canvas.getContext('2d');
-      let W, H, dpr, stars;
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = window.innerWidth;
-        H = window.innerHeight;
-        canvas.width = W * dpr;
-        canvas.height = H * dpr;
-        canvas.style.width = W + 'px';
-        canvas.style.height = H + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        initStars();
-      }
-
-      function initStars() {
-        const isMobile = W <= 768;
-        const count = isMobile ? STAR_COUNT_MOBILE : STAR_COUNT_DESKTOP;
-        stars = [];
-        const cx = W / 2, cy = H / 2;
-        for (let i = 0; i < count; i++) {
-          const depth = Math.pow(Math.random(), 1.4);
-          const tint = Math.random();
-          let color = 'rgba(255,255,255,';
-          if (tint < 0.08) color = 'rgba(190,225,255,';
-          else if (tint < 0.14) color = 'rgba(255,240,210,';
-          else if (tint < 0.16) color = 'rgba(220,210,255,';
-
-          const angle = Math.random() * Math.PI * 2;
-          // sqrt for area-uniform distribution; minimum radius keeps center clear
-          const maxR = Math.hypot(W, H) * 0.55;
-          const minR = 80;
-          const radius = minR + Math.sqrt(Math.random()) * (maxR - minR);
-          stars.push({
-            angle,
-            radius,
-            x: cx + Math.cos(angle) * radius,
-            y: cy + Math.sin(angle) * radius,
-            depth,
-            r: 0.3 + depth * 1.5,
-            color,
-            baseAlpha: 0.15 + depth * 0.7,
-            twinkleSpeed: 0.0006 + Math.random() * 0.0018,
-            twinklePhase: Math.random() * Math.PI * 2,
-            speed: 0.015 + Math.pow(depth, 2.2) * TRAVEL_BASE_SPEED
-          });
-        }
-        for (let f = 0; f < WARM_UP_FRAMES; f++) {
-          for (let i = 0; i < stars.length; i++) {
-            const s = stars[i];
-            const radialBoost = 1 + s.radius * 0.006;
-            s.radius += s.speed * radialBoost;
-            s.x = cx + Math.cos(s.angle) * s.radius;
-            s.y = cy + Math.sin(s.angle) * s.radius;
-            if (s.x < -10 || s.x > W + 10 || s.y < -10 || s.y > H + 10) {
-              s.angle = Math.random() * Math.PI * 2;
-              s.radius = 80 + Math.random() * 20;
-              const depth = Math.pow(Math.random(), 1.4);
-              s.depth = depth;
-              s.r = 0.3 + depth * 1.5;
-              s.baseAlpha = 0.15 + depth * 0.7;
-              s.speed = 0.015 + Math.pow(depth, 2.2) * TRAVEL_BASE_SPEED;
-              s.x = cx + Math.cos(s.angle) * s.radius;
-              s.y = cy + Math.sin(s.angle) * s.radius;
-            }
-          }
-        }
-      }
-
-      function frame(t) {
-        ctx.clearRect(0, 0, W, H);
-
-        const cx = W / 2, cy = H / 2;
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          const radialBoost = 1 + s.radius * 0.006;
-          s.radius += s.speed * radialBoost;
-          s.x = cx + Math.cos(s.angle) * s.radius;
-          s.y = cy + Math.sin(s.angle) * s.radius;
-
-          const offscreen =
-            s.x < -10 || s.x > W + 10 || s.y < -10 || s.y > H + 10;
-          if (offscreen) {
-            s.angle = Math.random() * Math.PI * 2;
-            s.radius = 80 + Math.random() * 20;
-            const depth = Math.pow(Math.random(), 1.4);
-            s.depth = depth;
-            s.r = 0.3 + depth * 1.5;
-            s.baseAlpha = 0.15 + depth * 0.7;
-            s.speed = 0.015 + Math.pow(depth, 2.2) * TRAVEL_BASE_SPEED;
-            s.x = cx + Math.cos(s.angle) * s.radius;
-            s.y = cy + Math.sin(s.angle) * s.radius;
-            continue;
-          }
-
-          const tw = (Math.sin(t * s.twinkleSpeed + s.twinklePhase) + 1) / 2;
-          const alpha = s.baseAlpha * (0.4 + tw * 0.6);
-
-          ctx.beginPath();
-          ctx.fillStyle = s.color + alpha.toFixed(3) + ')';
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (!prefersReduced) requestAnimationFrame(frame);
-      }
-
-      resize();
-      window.addEventListener('resize', () => {
-        clearTimeout(window.__sfResize);
-        window.__sfResize = setTimeout(resize, 150);
-      });
-
-      if (prefersReduced) {
-        frame(performance.now());
-      } else {
-        requestAnimationFrame(frame);
-      }
-    })();
-
-    (function autoGlitch() {
-      const title = document.querySelector('.hero-title');
-      if (!title) return;
-      let timer;
-      function pulse() {
-        if (title.matches(':hover')) {
-          schedule();
-          return;
-        }
-        title.classList.add('auto-glitch');
-        setTimeout(() => title.classList.remove('auto-glitch'), 500 + Math.random() * 400);
-        schedule();
-      }
-      function schedule() {
-        clearTimeout(timer);
-        timer = setTimeout(pulse, 4000 + Math.random() * 5000);
-      }
-      setTimeout(pulse, 1200);
-    })();
-
-    (function navScroll() {
-      const nav = document.querySelector('.nav');
-      if (!nav) return;
-      const LIMITE = 40;
-      let ligado = null;
-      function update() {
-        const passou = window.scrollY > LIMITE;
-        if (passou === ligado) return;
-        ligado = passou;
-        nav.classList.toggle('is-scrolled', passou);
-      }
-      window.addEventListener('scroll', update, { passive: true });
-      update();
-    })();
-
-    (function clock() {
-      const el = document.getElementById('navTime');
-      function tick() {
-        const d = new Date();
-        el.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-      }
-      tick(); setInterval(tick, 30000);
-    })();
-
-    (function audio() {
-      const btn = document.getElementById('audioControl');
-      const icon = document.getElementById('audioIcon');
-      const video = document.querySelector('.quote-bg-video');
-      if (!btn || !video) return;
-      let on = false;
-      btn.addEventListener('click', () => {
-        on = !on;
-        video.muted = !on;
-        btn.classList.toggle('active', on);
-        icon.querySelector('use').setAttribute('href', on ? '#i-vol-on' : '#i-vol-off');
-        if (on) video.play().catch(() => { });
-      });
-    })();
-
-    (function scrollRail() {
-      const dots = document.querySelectorAll('.scroll-dot');
-      dots.forEach(d => d.addEventListener('click', () => {
-        const t = document.querySelector(d.dataset.target);
-        if (t) window.scrollTo({ top: t.offsetTop, behavior: 'smooth' });
-      }));
-      const sections = Array.from(dots).map(d => document.querySelector(d.dataset.target));
-      function update() {
-        const y = window.scrollY + window.innerHeight / 2;
-        let active = 0;
-        sections.forEach((s, i) => { if (s && s.offsetTop <= y) active = i; });
-        dots.forEach((d, i) => d.classList.toggle('active', i === active));
-      }
-      window.addEventListener('scroll', update, { passive: true });
-      update();
-
-      const rail = document.querySelector('.scroll-rail');
-      if (rail && window.matchMedia('(hover: hover)').matches) {
-        document.addEventListener('mousemove', e => {
-          dots.forEach(d => {
-            const r = d.getBoundingClientRect();
-            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-            const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
-            d.classList.toggle('proximity', dist < 80);
-          });
-        }, { passive: true });
-      }
-    })();
-
-    (function konami() {
-      const seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-      let idx = 0;
-      let active = false;
-      let canvas, ctx, drops, fontSize = 14, intervalId;
-
-      function setupCanvas() {
-        canvas = document.getElementById('matrixCanvas');
-        ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const cols = Math.floor(canvas.width / fontSize);
-        drops = Array(cols).fill(0).map(() => Math.random() * canvas.height / fontSize);
-      }
-      function draw() {
-        ctx.fillStyle = 'rgba(0,0,0,0.08)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = 'rgba(0,255,65,0.85)';
-        ctx.font = fontSize + 'px JetBrains Mono, monospace';
-        const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ01アデルトス0123456789';
-        for (let i = 0; i < drops.length; i++) {
-          const ch = chars[Math.floor(Math.random() * chars.length)];
-          ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
-          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-          drops[i]++;
-        }
-      }
-
-      function toggle() {
-        active = !active;
-        document.body.classList.toggle('matrix-mode', active);
-        if (active) {
-          setupCanvas();
-          intervalId = setInterval(draw, 60);
-          if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
-        } else {
-          clearInterval(intervalId);
-          if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-      }
-
-      document.addEventListener('keydown', e => {
-        const k = e.key;
-        if (k === seq[idx] || k.toLowerCase() === seq[idx]) {
-          idx++;
-          if (idx === seq.length) { idx = 0; toggle(); }
-        } else { idx = 0; }
-      });
-
-      const heroTitle = document.querySelector('.hero-title');
-      if (heroTitle) {
-        const HOLD_MS = 1500;
-        const MOVE_TOLERANCE = 10;
-        let holdTimer = null;
-        let startX = 0, startY = 0;
-        function start(e) {
-          cancel();
-          if (e.touches.length > 1) return;
-          startX = e.touches[0].clientX;
-          startY = e.touches[0].clientY;
-          heroTitle.classList.add('konami-loading');
-          holdTimer = setTimeout(() => {
-            heroTitle.classList.remove('konami-loading');
-            holdTimer = null;
-            toggle();
-          }, HOLD_MS);
-        }
-        function cancel() {
-          if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
-          heroTitle.classList.remove('konami-loading');
-        }
-        heroTitle.addEventListener('touchstart', start, { passive: true });
-        heroTitle.addEventListener('touchmove', e => {
-          const t = e.touches[0];
-          if (Math.hypot(t.clientX - startX, t.clientY - startY) > MOVE_TOLERANCE) cancel();
-        }, { passive: true });
-        heroTitle.addEventListener('touchend', cancel);
-        heroTitle.addEventListener('touchcancel', cancel);
-        heroTitle.addEventListener('contextmenu', e => e.preventDefault());
-      }
-
-      window.addEventListener('resize', () => { if (active) setupCanvas(); });
-    })();
+  <script type="module">
+    import('./Assets/Home/cena.js').catch(erro => {
+      console.error('A cena 3D não abriu', erro);
+      semCena();
+    });
   </script>
-
 </body>
 
 </html>
