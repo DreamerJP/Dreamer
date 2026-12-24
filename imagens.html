@@ -1282,7 +1282,12 @@
       hideTimer: null,
       mouseLastX: -1,
       mouseLastY: -1,
+      probe: null,
+      canLoadFull: false,
     };
+
+    // Menor que a tela, a foto abriria reduzida e saltaria de tamanho na troca pela original.
+    const PREVIEW_SIZE = Math.max(2560, screen.width, screen.height);
 
     const SIZE_KEYS = ["s", "m", "l", "xl"];
 
@@ -1375,6 +1380,7 @@
             name: `Imagem ${i + 1}`,
             originalUrl: url,
             thumbnail: driveThumb(url, "w600"),
+            preview: driveThumb(url, `s${PREVIEW_SIZE}`),
             full: driveThumb(url, "s0"),
           });
         });
@@ -1746,7 +1752,24 @@
       viewer.classList.remove("open");
       document.body.style.overflow = "";
       hideViewerUI(true);
+      cancelProbe();
       if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
+    }
+
+    function cancelProbe() {
+      const probe = VIEWER.probe;
+      VIEWER.probe = null;
+      VIEWER.canLoadFull = false;
+      if (probe) probe.src = "";
+    }
+
+    function startProbe(src) {
+      cancelProbe();
+      const probe = new Image();
+      probe.referrerPolicy = "no-referrer";
+      probe.src = src;
+      VIEWER.probe = probe;
+      return probe;
     }
 
     function loadViewerImage() {
@@ -1759,29 +1782,41 @@
       el.style.transform = "translate(0,0) scale(1) rotate(0deg)";
       loader.style.display = "block";
 
-      const probe = new Image();
-      const isCurrent = () => state.currentImages[VIEWER.index] === img;
-      probe.referrerPolicy = "no-referrer";
+      const probe = startProbe(img.preview);
       probe.onload = () => {
-        if (!isCurrent()) return;
+        if (VIEWER.probe !== probe) return;
         el.src = probe.src;
         el.alt = img.name;
         loader.style.display = "none";
         el.classList.add("loaded");
+        VIEWER.canLoadFull = img.full !== img.preview
+          && Math.max(probe.naturalWidth, probe.naturalHeight) >= PREVIEW_SIZE;
         applyTransform();
         preloadAdjacent();
+        loadFullImage();
       };
       probe.onerror = () => {
-        if (!isCurrent()) return;
+        if (VIEWER.probe !== probe) return;
         loader.style.display = "none";
         el.alt = "Imagem indisponível";
         el.removeAttribute("src");
         el.classList.add("loaded");
       };
-      probe.src = img.full;
 
       document.getElementById("viewerCounter").textContent =
         `${VIEWER.index + 1} / ${state.currentImages.length}`;
+    }
+
+    async function loadFullImage() {
+      if (VIEWER.zoom <= 1 || !VIEWER.canLoadFull) return;
+      const probe = startProbe(state.currentImages[VIEWER.index].full);
+      try {
+        await probe.decode();
+        if (VIEWER.probe === probe) document.getElementById("viewerImage").src = probe.src;
+      } catch {
+        // A prévia continua na tela; o próximo zoom tenta de novo.
+        if (VIEWER.probe === probe) VIEWER.canLoadFull = true;
+      }
     }
 
     function preloadAdjacent() {
@@ -1789,8 +1824,8 @@
       for (let i = 1; i <= N; i++) {
         const next = state.currentImages[VIEWER.index + i];
         const prev = state.currentImages[VIEWER.index - i];
-        if (next) { const img = new Image(); img.referrerPolicy = "no-referrer"; img.src = next.full; }
-        if (prev) { const img = new Image(); img.referrerPolicy = "no-referrer"; img.src = prev.full; }
+        if (next) { const img = new Image(); img.referrerPolicy = "no-referrer"; img.src = next.preview; }
+        if (prev) { const img = new Image(); img.referrerPolicy = "no-referrer"; img.src = prev.preview; }
       }
     }
 
@@ -1842,6 +1877,7 @@
       VIEWER.zoom = Math.min(VIEWER.zoom * 1.2, 6);
       adjustOffsetForZoom(old, focal);
       applyTransform();
+      loadFullImage();
     }
 
     function zoomOut(focal) {
@@ -2012,6 +2048,7 @@
           if (VIEWER.zoom <= 1) { VIEWER.zoom = 1; VIEWER.offsetX = 0; VIEWER.offsetY = 0; }
           VIEWER.lastPinchDist = dist;
           applyTransform();
+          loadFullImage();
         } else if (VIEWER.dragging && e.touches.length === 1) {
           e.preventDefault();
           VIEWER.offsetX = VIEWER.dragBaseX + (e.touches[0].clientX - VIEWER.dragStartX);
