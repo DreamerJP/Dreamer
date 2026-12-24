@@ -480,6 +480,16 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .link-notice {
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      background: var(--bg-1);
+      color: var(--text-2);
+      font-size: 14px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -1480,6 +1490,8 @@
       </span>
     </div>
 
+    <p class="link-notice" id="linkNotice" role="status" hidden>O filme deste link não está na coleção. Pode ter mudado de nome ou saído.</p>
+
     <div class="loading" id="loading">
       <div class="loading-spinner"></div>
       <p>Carregando filmes…</p>
@@ -1764,6 +1776,7 @@
             </button>
           </div>`;
       }
+      openFromUrl();
     }
 
     /* ============================================================
@@ -2269,9 +2282,31 @@
     }
 
     /* ============================================================
+       ENDEREÇO DA FICHA
+       ============================================================ */
+    function slugInUrl() {
+      const raw = location.hash.match(/^#filme=(.+)/)?.[1] ?? "";
+      try { return decodeURIComponent(raw); } catch { return raw; }
+    }
+
+    function clearUrl() {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+
+    function openFromUrl(animate = false) {
+      const slug = slugInUrl();
+      if (!slug || !allMovies.length) return;
+      if (allMovies.some(item => item.slug === slug)) return openMovieModal(slug, animate);
+      const notice = document.getElementById("linkNotice");
+      notice.hidden = false;
+      notice.scrollIntoView({ block: "center" });
+      clearUrl();
+    }
+
+    /* ============================================================
        MODAL: DETALHES
        ============================================================ */
-    function openMovieModal(slug) {
+    function openMovieModal(slug, animate = true) {
       const d = moviesWithDetails.get(slug) || allMovies.find(m => m.slug === slug);
       if (!d) return;
 
@@ -2341,17 +2376,18 @@
 
         <div class="info-grid">${infoItems}</div>`;
 
-      openSlug = slug;
-      moveCover(cardCover(), poster, () => {
+      const show = () => {
         modal.classList.add("open");
         modal.querySelector(".modal-body").scrollTop = 0;
         document.body.style.overflow = "hidden";
         trapFocus(modal);
-      });
+      };
+      openSlug = slug;
+      if (animate) moveCover(cardCover(), poster, show);
+      else show();
 
-      if (window.innerWidth <= 768) {
-        history.pushState({ modalOpen: true }, "", "#movie-modal");
-      }
+      document.getElementById("linkNotice").hidden = true;
+      if (slugInUrl() !== slug) history.pushState({ modalOpen: true }, "", `#filme=${encodeURIComponent(slug)}`);
     }
 
     function toggleCinema() {
@@ -2361,6 +2397,7 @@
     function closeModal(keepHistory = false, animate = true) {
       const modal = document.getElementById("movieModal");
       const hide = () => {
+        if (!modal.classList.contains("open")) return;
         document.getElementById("modalContent")?.classList.remove("cinema-mode");
         modal.classList.remove("open");
         document.body.style.overflow = "";
@@ -2371,10 +2408,11 @@
       else hide();
     }
 
-    /* No celular a ficha ocupa uma entrada do histórico; fechar pelo botão
+    /* A ficha aberta por clique ocupa uma entrada do histórico; fechar pelo botão
        precisa consumi-la, senão o endereço e o "voltar" ficam uma etapa atrás. */
     function leaveModalEntry() {
       if (history.state?.modalOpen) history.back();
+      else if (slugInUrl()) clearUrl();
     }
 
     function modalClickOutside(e) {
@@ -2400,7 +2438,8 @@
       embed += `${sep}autoplay=1&rel=0&modestbranding=1`;
 
       closeModal(true, false); // o trailer herda a entrada do histórico da ficha
-      video.src = embed;
+      // trocar o src criaria uma entrada no histórico, e o "voltar" pararia no vídeo
+      video.contentWindow.location.replace(embed);
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
       trapFocus(modal);
@@ -2410,7 +2449,7 @@
       const modal = document.getElementById("trailerModal");
       const video = document.getElementById("trailerVideo");
       modal.classList.remove("open");
-      video.src = "";
+      video.contentWindow.location.replace("about:blank");
       document.body.style.overflow = "";
       releaseFocus(modal);
       if (!keepHistory) leaveModalEntry();
@@ -2455,9 +2494,13 @@
       }
     });
 
-    window.addEventListener("popstate", () => {
-      if (document.getElementById("movieModal").classList.contains("open")) closeModal(true);
+    window.addEventListener("popstate", e => {
+      const isOpen = document.getElementById("movieModal").classList.contains("open");
+      const animate = !e.hasUAVisualTransition;
       if (document.getElementById("trailerModal").classList.contains("open")) closeTrailerModal(true);
+      if (!slugInUrl()) {
+        if (isOpen) closeModal(true, animate);
+      } else if (!isOpen || slugInUrl() !== openSlug) openFromUrl(animate);
     });
 
     /* ============================================================

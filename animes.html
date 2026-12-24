@@ -497,6 +497,16 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .link-notice {
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      background: var(--bg-1);
+      color: var(--text-2);
+      font-size: 14px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -1276,6 +1286,8 @@
       <span class="section-meta" id="resultMeta">—</span>
     </div>
 
+    <p class="link-notice" id="linkNotice" role="status" hidden>O anime deste link não está na coleção. Pode ter mudado de nome ou saído.</p>
+
     <div class="grid" id="animesGrid">
       <div class="loading">
         <div class="loading-spinner"></div>
@@ -1359,6 +1371,7 @@
             </button>
           </div>`;
       }
+      openFromUrl();
     }
 
     /* ============================================================
@@ -1777,12 +1790,37 @@
     }
 
     /* ============================================================
+       ENDEREÇO DA FICHA
+       ============================================================ */
+    const animeSlug = anime => foldText(anime.title).replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+
+    function slugInUrl() {
+      const raw = location.hash.match(/^#anime=(.+)/)?.[1] ?? "";
+      try { return decodeURIComponent(raw); } catch { return raw; }
+    }
+
+    function clearUrl() {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+
+    function openFromUrl(animate = false) {
+      const slug = slugInUrl();
+      if (!slug || !allAnimes.length) return;
+      const anime = allAnimes.find(a => animeSlug(a) === slug);
+      if (anime) return openFamily(anime.id, animate);
+      const notice = document.getElementById("linkNotice");
+      notice.hidden = false;
+      notice.scrollIntoView({ block: "center" });
+      clearUrl();
+    }
+
+    /* ============================================================
        PAINEL DA FAMÍLIA
        ============================================================ */
     // filme não tem contagem de episódios: o rótulo já diz o que é
     const TYPE_EPS = { MOVIE: "" };
 
-    function openFamily(id) {
+    function openFamily(id, animate = true) {
       const anime = allAnimes.find(a => String(a.id) === String(id));
       if (!anime) return;
       const parts = anime.parts, n = parts.length, info = familyInfo(anime);
@@ -1825,17 +1863,39 @@
           </div>
         </div>`;
       const sheet = document.getElementById("sheet");
-      openId = String(id);
-      moveCover(cardCover(), sheet.querySelector(".sheet-hero"), () => {
+      const show = () => {
         if (!sheet.open) sheet.showModal();
         document.getElementById("sheetContent").scrollTop = 0;
-      });
+      };
+      openId = String(id);
+      if (animate) moveCover(cardCover(), sheet.querySelector(".sheet-hero"), show);
+      else show();
+
+      document.getElementById("linkNotice").hidden = true;
+      const slug = animeSlug(anime);
+      if (slugInUrl() !== slug) history.pushState({ familyOpen: true }, "", `#anime=${encodeURIComponent(slug)}`);
     }
 
-    function closeFamily() {
+    function closeFamily(animate = true) {
       const sheet = document.getElementById("sheet");
-      moveCover(sheet.querySelector(".sheet-hero"), cardCover(), () => sheet.close());
+      const hide = () => sheet.close();
+      if (animate) moveCover(sheet.querySelector(".sheet-hero"), cardCover(), hide);
+      else hide();
     }
+
+    // O navegador pode fechar a ficha por conta própria (voltar do Android); o endereço é acertado aqui.
+    document.getElementById("sheet").addEventListener("close", () => {
+      if (history.state?.familyOpen) history.back();
+      else if (slugInUrl()) clearUrl();
+    });
+
+    window.addEventListener("popstate", e => {
+      const isOpen = document.getElementById("sheet").open;
+      const animate = !e.hasUAVisualTransition;
+      if (!slugInUrl()) {
+        if (isOpen) closeFamily(animate);
+      } else if (!isOpen || slugInUrl() !== animeSlug(allAnimes.find(a => String(a.id) === openId))) openFromUrl(animate);
+    });
 
     document.getElementById("sheet").addEventListener("cancel", e => {
       e.preventDefault();
