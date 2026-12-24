@@ -1126,6 +1126,12 @@
       .modal-body { padding: 56px 32px 32px; }
     }
 
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .stats { display: grid; grid-template-columns: auto auto; gap: 14px 24px; padding: 16px 20px; }
+      .field { flex: 1 1 90px; }
+      .field:first-child { flex-basis: 100%; }
+    }
+
     @media (max-width: 768px) {
       .container { padding: 80px 16px 64px; }
 
