@@ -1768,6 +1768,7 @@
       .field:first-child { flex-basis: 100%; }
 
       .nav:has(.nav-links.open) { background: var(--bg-0); }
+      .nav:has(.nav-links.open)::before { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 100vh; }
       .nav-links { display: none; }
 
       .nav-links.open {
@@ -3699,7 +3700,7 @@
     document.addEventListener("click", e => {
       const toggle = e.target.closest("#menuToggle");
       if (toggle) setMenuOpen(toggle.getAttribute("aria-expanded") === "false");
-      else if (!e.target.closest(".nav")) setMenuOpen(false);
+      else if (!e.target.closest(".nav-inner")) setMenuOpen(false);
     });
 
     function init() {

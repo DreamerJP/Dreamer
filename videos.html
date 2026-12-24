@@ -712,6 +712,7 @@
         .search-wrap { max-width: none; }
 
         .nav:has(.nav-links.open) { background: var(--bg-0); }
+        .nav:has(.nav-links.open)::before { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 100vh; }
         .nav-links { display: none; }
 
         .nav-links.open {
@@ -843,7 +844,7 @@
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
-        <iframe id="videoPlayer" allowfullscreen allow="autoplay *; fullscreen *"></iframe>
+        <iframe id="videoPlayer" allow="autoplay *; fullscreen *"></iframe>
       </div>
     </div>
 
@@ -1098,7 +1099,7 @@
       document.addEventListener("click", e => {
         const toggle = e.target.closest("#menuToggle");
         if (toggle) setMenuOpen(toggle.getAttribute("aria-expanded") === "false");
-        else if (!e.target.closest(".nav")) setMenuOpen(false);
+        else if (!e.target.closest(".nav-inner")) setMenuOpen(false);
       });
 
       function createStarfield() {
