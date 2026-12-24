@@ -35,6 +35,23 @@ Mapas do dia e das nuvens da Terra, da Lua, de Marte, Júpiter, Saturno, Urano e
 
 ---
 
+## 🚪 Corredor
+
+A cena 3D de `dreamer.html` fica em `Assets/Dreamer`:
+
+- `cena.js`: arquivo que o site carrega, gerado a partir de `Fonte/`. Não editar direto.
+- `Fonte/`: código da cena. Depois de mudar algo, rodar `node Assets/Dreamer/Fonte/gerar.mjs`.
+- `fragmentos.json`: os textos. O campo `at` diz em que ponto do corredor o objeto fica; um texto novo sem objeto próprio vira uma folha presa na parede.
+- `audio/`: as músicas e o tempo de cada verso.
+- `Materiais/`: superfícies e objetos, gerados por `python Assets/Dreamer/Fonte/materiais.py` e depois `node Assets/Dreamer/Fonte/modelos.mjs`.
+- `Materiais/luz_parede.avif` e `luz_piso.avif`: a luz do corredor antes da mudança, calculada por `node Assets/Dreamer/Fonte/luz/assar.mjs`. Só precisa ser refeita quando mudam as portas, as peças ou as medidas dele.
+
+As ferramentas (three.js 0.188.0, esbuild 0.28.2, three-mesh-bvh 0.10.1, glTF Transform e meshoptimizer, do npm) e os originais também ficam em `.cache/`. As imagens pedem Python com Pillow 11.3 ou mais novo.
+
+Superfícies, objetos e luz ambiente: [Poly Haven](https://polyhaven.com), CC0, reduzidos e recomprimidos. A lista de nomes está em `Fonte/materiais.py`.
+
+---
+
 ## 💀 Disclaimer
 
 Este arquivo representa uma coleção pessoal de experiências e não tem pretensões além de preservar e compartilhar momentos que ressoaram através das dimensões do tempo e espaço.

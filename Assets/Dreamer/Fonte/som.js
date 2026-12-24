@@ -1,0 +1,110 @@
+import { limita } from './base.js';
+import { andaEscrita, apagaEscrita, diagrama, escrevePagina, escreveVerso, folhaLivre } from './letreiro.js';
+
+/* Faixas em ciclo. "inicio" pula a introdução sem tocar no arquivo: os tempos da letra continuam absolutos. */
+const PASTA = new URL('./audio/', import.meta.url).href, VOLUME = .5, ENTRADA = 1600, RECUO = .6, RESPIRO = 3;
+const FAIXAS = [
+  { arquivo: 'Letter - From the Lost Days.mp3', letra: 'Letter - From the Lost Days.json', traducao: 'Letter - From the Lost Days.pt.json', inicio: 22 },
+  { arquivo: 'Rain of Brass Petals - Three Voices Edit.mp3', letra: 'Rain of Brass Petals - Three Voices Edit.json', inicio: 52 }
+];
+const endereco = nome => PASTA + encodeURIComponent(nome);
+
+let faixa = null, indice = 0, carregada = '', tocando = false, recolhido = false, pulso = 0, quebrou = false;
+let blocos = [], tema = '', bloco = -1, verso = -1, pagina = null, pedido = 0, parado = 0;
+export const som = { quer: true, traduzido: true, aoMudar() {}, aoFalhar() {}, aviso() {} };
+export const temTraducao = () => !!FAIXAS[indice].traducao;
+export const estaTocando = () => tocando;
+
+async function abreLetra() {
+  const meu = ++pedido, { letra, traducao } = FAIXAS[indice], nome = som.traduzido && traducao ? traducao : letra;
+  if (!nome) { blocos = []; bloco = verso = -1; pagina = null; apagaEscrita(); return; }
+  try {
+    const r = await fetch(endereco(nome)); if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); if (meu !== pedido) return;
+    tema = d.tema ?? ''; blocos = agrupa((d.linhas ?? []).slice().sort((a, b) => a.t - b.t));
+  } catch (erro) { if (meu !== pedido) return; console.error(erro); blocos = []; som.aviso('A letra desta música não carregou. A música continua.'); }
+  bloco = verso = -1; pagina = null; apagaEscrita();
+}
+// Estrofes são versos separados por mais de RESPIRO segundos de silêncio.
+function agrupa(linhas) {
+  const b = [];
+  for (const l of linhas) { const p = b.at(-1)?.linhas.at(-1); if (p && l.t - (p.fim ?? p.t) <= RESPIRO) b.at(-1).linhas.push(l); else b.push({ linhas: [l] }); }
+  return b.map(({ linhas }) => ({ linhas, t: linhas[0].t, fim: linhas.at(-1).fim ?? linhas.at(-1).t + 6, espelhado: linhas.some(l => l.reverso) }));
+}
+
+// Acima desta altura passam os canos e os fios.
+const TETO = 2.74;
+/* Procura parede livre à vista. "vista" traz o centro da tela, onde ela vai parar, a meia largura e os retângulos que cortariam a letra: portas, ventilador, arandelas e objetos.
+   Quando nada livre cabe ao lado, a página estreita, encurta ou sobe para cima das portas. */
+function ondeEscrever(versos, vista, espelhado) {
+  const estreita = vista.meia < 1.5, corpo = (tema === 'vozes' ? .122 : .150) * (estreita ? .74 : 1) * (espelhado ? 1.15 : 1), cheia = estreita ? vista.meia * 2 - .5 : espelhado ? 3.4 : 3.2;
+  let melhor = null, custo = 1e9;
+  for (const parte of [1, .8, .64]) for (const linhas of [6, 3]) {
+    const d = diagrama(versos, tema, cheia * parte, corpo, linhas), folga = Math.max(0, vista.meia - d.largura / 2 - .2);
+    for (const y of [1.6, 1.75, 1.95, TETO - d.altura / 2]) for (let k = -16; k <= 16; k++) {
+      const x = vista.vai + folga * k / 16, [a, b, c, e] = [x - d.largura / 2 - .06, x + d.largura / 2 + .06, y - d.altura / 2, y + d.altura / 2];
+      const cobre = vista.ocupado.reduce((s, o) => s + Math.max(0, Math.min(b, o[1]) - Math.max(a, o[0])) * Math.max(0, Math.min(e, o[3]) - Math.max(c, o[2])), (b - a) * Math.max(0, e - TETO));
+      const n = cobre * 30 + Math.abs(x - vista.vai) * .22 + (1 - parte) * 1.2 + Math.abs(y - 1.7) * .9 + (linhas < 6 ? .5 : 0); if (n < custo) { custo = n; melhor = { ...d, x, y, corpo }; }
+    }
+  }
+  return melhor;
+}
+function abrePagina(b, i, vista) {
+  const lugar = ondeEscrever(b.linhas.slice(i).map(l => l.texto), vista, b.espelhado);
+  escrevePagina(lugar.blocos, { ...lugar, tema, espelhado: b.espelhado });
+  pagina = { de: i, ate: i + lugar.blocos.length, esq: lugar.x - lugar.largura / 2, dir: lugar.x + lugar.largura / 2 };
+}
+let vistaAtual = null;
+function acompanha(dt) {
+  if (!faixa || !vistaAtual || recolhido) return;
+  const v = vistaAtual, t = faixa.currentTime, novo = blocos.findIndex(b => t >= b.t - .3 && t <= b.fim + 1.6);
+  parado = Math.abs(v.vai - v.x) < .1 ? parado + dt : 0;
+  if (novo !== bloco) { bloco = novo; verso = -1; pagina = null; if (novo < 0) apagaEscrita(); }
+  if (bloco < 0) return;
+  const { linhas } = blocos[bloco], i = linhas.findLastIndex(l => l.t <= t + .12); if (i < 0) return;
+  const l = linhas[i], fim = l.fim ?? linhas[i + 1]?.t ?? l.t + 3, cortada = pagina && (pagina.esq < v.vai - v.meia + .1 || pagina.dir > v.vai + v.meia - .1);
+  // Quem andou deixa a página para trás: ela recomeça inteira onde a pessoa parou, no verso que está sendo cantado.
+  const abre = !pagina || i < pagina.de || i >= pagina.ate || cortada && (i !== verso || parado > .25 && fim - t > .8);
+  if (i === verso && !abre || abre && !folhaLivre()) return;
+  if (abre) abrePagina(blocos[bloco], i, v);
+  verso = i; escreveVerso(i - pagina.de, Math.max(.7, Math.min((fim - l.t) * .82, 4.5) - Math.max(0, t - l.t)));
+}
+
+function esmaece(alvo, ms) {
+  clearInterval(pulso); const de = faixa.volume, t0 = performance.now();
+  pulso = setInterval(() => { const k = limita((performance.now() - t0) / ms); faixa.volume = limita(de + (alvo - de) * k); if (k >= 1) clearInterval(pulso); }, 40);
+}
+const altura = () => recolhido ? VOLUME * RECUO : VOLUME;
+const vaiPara = t => { if (faixa.readyState >= 1) faixa.currentTime = t; else faixa.addEventListener('loadedmetadata', () => { faixa.currentTime = t; }, { once: true }); };
+function falhou(erro) {
+  // Pausar durante o carregamento e o bloqueio de som antes de um gesto não são defeito do arquivo.
+  if (erro?.name === 'AbortError') return;
+  tocando = false; clearInterval(pulso); som.aoMudar(false);
+  if (erro?.name === 'NotAllowedError') return;
+  quebrou = true; faixa.pause(); apagaEscrita(); som.aoFalhar(); som.aviso('A música não carregou. O corredor continua sem som.');
+}
+function toca(doComeco) {
+  if (!faixa) { faixa = new Audio(); faixa.preload = 'auto'; faixa.addEventListener('ended', () => { indice = (indice + 1) % FAIXAS.length; toca(true); }); faixa.addEventListener('error', falhou); }
+  const { arquivo, inicio = 0 } = FAIXAS[indice];
+  if (carregada !== arquivo) { carregada = arquivo; faixa.src = endereco(arquivo); abreLetra(); doComeco = true; }
+  if (doComeco) vaiPara(inicio);
+  faixa.volume = 0; tocando = true;
+  faixa.play().then(() => { esmaece(altura(), ENTRADA); som.aoMudar(true); }).catch(falhou);
+}
+export function retoma() { if (!tocando && som.quer && !quebrou) toca(!faixa); }
+export function alternaSom() {
+  if (tocando) { tocando = false; som.quer = false; clearInterval(pulso); faixa.pause(); som.aoMudar(false); } else { som.quer = true; toca(!faixa); }
+}
+export function traduz(v) { som.traduzido = v; if (faixa) abreLetra(); }
+// Enquanto se lê, nada é escrito atrás do texto; ao fechar, a letra retoma no verso que está tocando.
+export function recolhe(v) { recolhido = v; bloco = verso = -1; pagina = null; apagaEscrita(); if (tocando) esmaece(altura(), 500); }
+export function andamento() {
+  const { inicio = 0 } = FAIXAS[indice], total = faixa && isFinite(faixa.duration) ? faixa.duration - inicio : 0;
+  return { atual: faixa ? Math.max(0, faixa.currentTime - inicio) : 0, total };
+}
+export function busca(fracao) {
+  const { total } = andamento(); if (total <= 0) return;
+  vaiPara((FAIXAS[indice].inicio ?? 0) + limita(fracao) * total); bloco = verso = -1; pagina = null; apagaEscrita();
+}
+export function andaSom(dt, vista, semMovimento) { vistaAtual = vista; if (tocando) acompanha(dt); andaEscrita(dt, semMovimento); }
+export const faixaDeTeste = () => faixa;
