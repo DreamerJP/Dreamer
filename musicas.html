@@ -23,9 +23,6 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <style>
-    /* ============================================================
-       DESIGN TOKENS
-       ============================================================ */
     :root {
       --bg-0: #07070d;
       --bg-1: #0c0c14;
@@ -90,7 +87,6 @@
 
     body.player-hidden { padding-bottom: 0; }
 
-    /* Mini cover só aparece quando tem src real (evita "imagem quebrada" antes da 1ª faixa) */
     .np-mini-cover:not([src]),
     .np-mini-cover[src=""] { display: none; }
 
@@ -106,9 +102,6 @@
 
     .icon-stroke { fill: none; }
 
-    /* ============================================================
-       NAVEGAÇÃO
-       ============================================================ */
     .nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -189,9 +182,6 @@
       justify-content: center;
     }
 
-    /* ============================================================
-       CONTAINER + HERO
-       ============================================================ */
     .container {
       max-width: 1400px;
       margin: 0 auto;
@@ -288,9 +278,6 @@
       margin-bottom: 36px;
     }
 
-    /* ============================================================
-       CONTROLES
-       ============================================================ */
     .controls {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -437,9 +424,6 @@
       white-space: nowrap;
     }
 
-    /* ============================================================
-       SECTION HEAD + SHUFFLE-ALL
-       ============================================================ */
     .section-head {
       display: flex;
       align-items: center;
@@ -511,9 +495,6 @@
       padding: 0;
     }
 
-    /* ============================================================
-       ARTIST GRID
-       ============================================================ */
     .grid-artists {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -633,9 +614,6 @@
       color: transparent;
     }
 
-    /* ============================================================
-       ARTIST DETAIL VIEW (when entering one)
-       ============================================================ */
     .artist-header {
       display: grid;
       grid-template-columns: 220px 1fr;
@@ -718,9 +696,6 @@
 
     .back-btn:hover { color: var(--text-1); border-color: var(--border-strong); background: var(--bg-2); }
 
-    /* ============================================================
-       TRACK LIST
-       ============================================================ */
     .track-list-head {
       display: grid;
       grid-template-columns: 32px 1fr 140px 60px 32px;
@@ -895,9 +870,6 @@
       font-family: var(--font-mono);
     }
 
-    /* ============================================================
-       CONTEXT MENU (Tocar agora / Em seguida / Adicionar à fila)
-       ============================================================ */
     .context-menu {
       position: fixed;
       min-width: 220px;
@@ -963,9 +935,6 @@
       font-weight: 600;
     }
 
-    /* ============================================================
-       QUEUE: sections (Tocando agora / Próximas / Histórico)
-       ============================================================ */
     .np-queue-section {
       display: flex;
       align-items: center;
@@ -1032,9 +1001,6 @@
       .track-menu-btn { opacity: 1; }
     }
 
-    /* ============================================================
-       LOADING / EMPTY / ERROR
-       ============================================================ */
     .loading,
     .empty,
     .error-state {
@@ -1077,9 +1043,6 @@
 
     .error-action { margin-top: 16px; }
 
-    /* ============================================================
-       PLAYER BAR
-       ============================================================ */
     .player {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -1428,9 +1391,6 @@
 
     .volume-bar:hover .volume-fill { background: var(--accent); }
 
-    /* ============================================================
-       NOW PLAYING OVERLAY
-       ============================================================ */
     .np-overlay {
       position: fixed;
       inset: 0;
@@ -1724,9 +1684,6 @@
     .np-q-handle:hover { opacity: 1; color: var(--text-1); }
     .np-q-handle:active { cursor: grabbing; }
 
-    /* ============================================================
-       TOAST
-       ============================================================ */
     .toast {
       position: fixed;
       bottom: calc(var(--player-h) + 16px);
@@ -1750,9 +1707,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ============================================================
-       RESPONSIVO
-       ============================================================ */
     @media (max-width: 1024px) {
       .player {
         grid-template-columns: 1fr 1fr;
@@ -2198,9 +2152,6 @@
   <audio id="preload" preload="none" crossorigin="anonymous"></audio>
 
   <script>
-    /* ============================================================
-       UTILITÁRIOS
-       ============================================================ */
     const $  = (id) => document.getElementById(id);
     const $$ = (sel, root = document) => root.querySelectorAll(sel);
 
@@ -2272,9 +2223,6 @@
       return Math.round(minutes / 60);
     };
 
-    /* ============================================================
-       PERSISTÊNCIA
-       ============================================================ */
     const STORAGE_KEY = 'dreamer.musicas.prefs.v1';
     const Prefs = {
       load() {
@@ -2284,13 +2232,10 @@
       save(patch) {
         const cur = Prefs.load();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...cur, ...patch })); }
-        catch { /* storage unavailable, silently ignore */ }
+        catch { }
       }
     };
 
-    /* ============================================================
-       ESTADO
-       ============================================================ */
     const State = {
       raw: {},
       artists: [],
@@ -2327,9 +2272,6 @@
       visTickActive: false,
     };
 
-    /* ============================================================
-       CARREGAMENTO INICIAL
-       ============================================================ */
     async function loadLibrary() {
       const content = $('content');
       content.innerHTML = `<div class="loading"><div class="loading-spinner"></div><p>Carregando biblioteca…</p></div>`;
@@ -2378,9 +2320,6 @@
       });
     }
 
-    /* ============================================================
-       CATEGORIAS / FILTROS / ORDENAÇÃO
-       ============================================================ */
     function renderCategoryChips() {
       const counts = { todos: State.artists.length };
       for (const a of State.artists) counts[a.category] = (counts[a.category] || 0) + 1;
@@ -2408,9 +2347,6 @@
       return list;
     }
 
-    /* ============================================================
-       VIEWS
-       ============================================================ */
     function applyView() {
       if (State.searchQuery) renderSearch();
       else if (State.currentArtistKey) renderArtistDetail(State.currentArtistKey);
@@ -2608,9 +2544,6 @@
       renderHome();
     }
 
-    /* ============================================================
-       SEARCH
-       ============================================================ */
     function renderSearch() {
       const q = foldText(State.searchQuery);
 
@@ -2672,9 +2605,6 @@
       syncTrackUI();
     }
 
-    /* ============================================================
-       PLAYER CORE
-       ============================================================ */
     function buildQueueFromArtist(key) {
       const artist = State.artists.find(a => a.key === key);
       if (!artist) return [];
@@ -2910,7 +2840,6 @@
       if (Player.shuffle) {
         if (!getUpcoming().length && Player.repeat === 1) {
           const round = shuffleArr(Player.queue);
-          // A rodada nova nao comeca pela faixa que acabou de tocar.
           if (round[0] === Player.queue[Player.index]) round.push(round.shift());
           Player.upcoming = round;
         }
@@ -2961,10 +2890,6 @@
       syncTrackUI();
     }
 
-    /* ============================================================
-       AUDIO EVENTS: listeners ligados a AMBOS os elementos.
-       Cada handler ignora eventos do elemento inativo (preloadEl).
-       ============================================================ */
     function bindAudioEvents(el) {
       const ifActive = (fn) => (e) => { if (e.target === Player.audio) fn(e); };
 
@@ -3025,9 +2950,6 @@
     bindAudioEvents($('audio'));
     bindAudioEvents($('preload'));
 
-    /* ============================================================
-       UI SYNC
-       ============================================================ */
     function updatePlayUI() {
       const btn = $('btnPlay');
       const icon = $('btnPlayIcon');
@@ -3075,9 +2997,6 @@
       });
     }
 
-    /* ============================================================
-       VISUALIZER (Web Audio API)
-       ============================================================ */
     function ensureAudioContext() {
       try {
         if (!Player.audioCtx) {
@@ -3107,7 +3026,6 @@
       }
     }
 
-    // Bandas de frequência mapeadas pra cobrir grave→agudo
     const VIS_RANGES = [
       [1, 1, 0.85], [2, 2, 0.95], [3, 4, 1.0], [5, 7, 1.1],
       [8, 12, 1.25], [13, 18, 1.4], [19, 25, 1.55], [26, 35, 1.75],
@@ -3141,9 +3059,6 @@
       tick();
     }
 
-    /* ============================================================
-       PROGRESS / VOLUME (scrub support)
-       ============================================================ */
     function setupSlider(barEl, onCommit, onPreview, getValueFn) {
       let dragging = false;
 
@@ -3255,19 +3170,11 @@
       $('volumeFill').style.width = ((Player.muted ? 0 : Player.volume) * 100) + '%';
     }
 
-    /* ============================================================
-       FILA / NOW PLAYING
-       ============================================================ */
     function toggleNowPlaying() {
       if ($('npOverlay').classList.contains('is-open')) closeNowPlaying();
       else openNowPlaying();
     }
 
-    /* ============================================================
-       FOCO DO TECLADO NA TELA CHEIA
-       Com a tela cheia aberta o Tab circula dentro dela; ao fechar, o foco
-       volta para o controle que a abriu.
-       ============================================================ */
     const focusTrap = { container: null, previous: null, onKeydown: null };
 
     function focusablesIn(container) {
@@ -3519,9 +3426,6 @@
       loadTrack(Player.index);
     }
 
-    /* ============================================================
-       CONTROLES: bind
-       ============================================================ */
     function setupControls() {
       $('btnPlay').addEventListener('click', togglePlay);
       $('btnPrev').addEventListener('click', prevTrack);
@@ -3652,7 +3556,6 @@
         navigator.mediaSession.setActionHandler('nexttrack',     nextTrack);
       }
 
-      // Pausa visualizer quando aba fica oculta (economia de bateria).
       // Ao voltar, força reinício limpo: o tick antigo pode estar paralisado
       // pelo RAF do navegador enquanto a aba estava oculta.
       document.addEventListener('visibilitychange', () => {
@@ -3669,9 +3572,6 @@
       window.addEventListener('popstate', () => { if (State.artists.length) openFromUrl(); });
     }
 
-    /* ============================================================
-       TOAST
-       ============================================================ */
     let toastTimer;
     function toast(msg) {
       const el = $('toast');
@@ -3681,9 +3581,6 @@
       toastTimer = setTimeout(() => el.classList.remove('is-visible'), 1800);
     }
 
-    /* ============================================================
-       CONTEXT MENU: reusable
-       ============================================================ */
     let activeMenuAnchor = null;
 
     function closeContextMenu() {
@@ -3756,9 +3653,6 @@
       if ($('contextMenu').classList.contains('is-open')) closeContextMenu();
     });
 
-    /* ============================================================
-       DISCOVERY CUE: pulse no mini player ao iniciar nova faixa
-       ============================================================ */
     let cueTimer;
     function cueMiniPlayer() {
       if ($('npOverlay').classList.contains('is-open')) return;
@@ -3771,9 +3665,6 @@
       cueTimer = setTimeout(() => el.classList.remove('is-cued'), 3400);
     }
 
-    /* ============================================================
-       INIT
-       ============================================================ */
     function restorePrefs() {
       const p = Prefs.load();
       if (typeof p.volume === 'number') {

@@ -21,9 +21,6 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <style>
-    /* ============================================================
-         DESIGN TOKENS
-         ============================================================ */
     :root {
       --bg-0: #07070d;
       --bg-1: #0c0c14;
@@ -98,9 +95,6 @@
       fill: none;
     }
 
-    /* ============================================================
-         STARFIELD
-         ============================================================ */
     .starfield {
       position: fixed;
       inset: 0;
@@ -158,9 +152,6 @@
       }
     }
 
-    /* ============================================================
-         NAVEGAÇÃO
-         ============================================================ */
     .nav {
       position: fixed;
       top: 0;
@@ -252,9 +243,6 @@
       justify-content: center;
     }
 
-    /* ============================================================
-         CONTAINER + HERO
-         ============================================================ */
     .container {
       max-width: 1400px;
       margin: 0 auto;
@@ -384,9 +372,6 @@
       margin-bottom: 36px;
     }
 
-    /* ============================================================
-         CONTROLES
-         ============================================================ */
     .controls {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -534,9 +519,6 @@
       white-space: nowrap;
     }
 
-    /* ============================================================
-         SECTION HEAD + GRID
-         ============================================================ */
     .section-head {
       display: flex;
       align-items: baseline;
@@ -572,9 +554,6 @@
       gap: 24px;
     }
 
-    /* ============================================================
-         GAME CARD (poster vertical 2:3)
-         ============================================================ */
     .game-card {
       position: relative;
       cursor: pointer;
@@ -700,9 +679,6 @@
       width: 50%;
     }
 
-    /* ============================================================
-         LOADING / EMPTY
-         ============================================================ */
     .loading {
       text-align: center;
       padding: 60px 24px;
@@ -748,9 +724,6 @@
       font-size: 13px;
     }
 
-    /* ============================================================
-         PAGINAÇÃO
-         ============================================================ */
     .pagination {
       grid-column: 1 / -1;
       display: flex;
@@ -815,9 +788,6 @@
       align-self: center;
     }
 
-    /* ============================================================
-         MODAL: detalhes do jogo (full-bleed backdrop)
-         ============================================================ */
     .modal {
       display: none;
       position: fixed;
@@ -1050,9 +1020,6 @@
       font-weight: 500;
     }
 
-    /* ============================================================
-         MODO CINEMA
-         ============================================================ */
     .cinema-btn {
       position: absolute;
       bottom: 16px;
@@ -1136,9 +1103,6 @@
     .modal-backdrop { transition: filter 0.6s ease; }
     .modal-backdrop::after { transition: background 0.6s ease; }
 
-    /* ============================================================
-         MODAL DE TRAILER (secundário)
-         ============================================================ */
     .trailer-modal {
       display: none;
       position: fixed;
@@ -1193,9 +1157,6 @@
       background: var(--bg-3);
     }
 
-    /* ============================================================
-         RESPONSIVO
-         ============================================================ */
     @media (max-width: 1024px) {
       .modal-info {
         grid-template-columns: 220px 1fr;
@@ -1655,9 +1616,6 @@
   </div>
 
   <script>
-    /* ============================================================
-       ESTADO GLOBAL
-       ============================================================ */
     const gamesPerPage = 24;
     let allGames = [];
     let displayedGames = [];
@@ -1666,9 +1624,6 @@
     let gamesWithDetails = new Map();
     let infiniteObserver = null;
 
-    /* ============================================================
-       HELPERS
-       ============================================================ */
     function escapeHtml(s) {
       return String(s ?? "").replace(/[&<>"']/g, (c) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -1703,7 +1658,7 @@
     }
 
     function upgradeCoverFallback(el, originalUrl) {
-      el.onerror = null; // evita loop infinito
+      el.onerror = null;
       if (el.tagName === "IMG") {
         el.src = originalUrl;
       } else {
@@ -1743,9 +1698,6 @@
         .slice(0, 24);
     }
 
-    /* ============================================================
-       CARREGAMENTO INICIAL
-       ============================================================ */
     async function loadGames() {
       try {
         const res = await fetch("./Assets/Jogos/minha_lista_jogos.json");
@@ -1774,9 +1726,6 @@
       openFromUrl();
     }
 
-    /* ============================================================
-       RENDER: cards individuais
-       ============================================================ */
     function cardHTML(game) {
       const details = gamesWithDetails.get(game.slug);
       const slug = escapeHtml(game.slug);
@@ -1904,9 +1853,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* ============================================================
-       FILTROS
-       ============================================================ */
     function filterByCategory(category, btn) {
       currentCategory = category;
 
@@ -1993,9 +1939,6 @@
       yearSel.value = curYear;
     }
 
-    /* ============================================================
-       STATS
-       ============================================================ */
     function updateStats() {
       const total = allGames.length;
       const current = displayedGames.length;
@@ -2024,11 +1967,7 @@
       document.getElementById("currentGames").textContent = count;
     }
 
-    /* ============================================================
-       FOCO DO TECLADO NAS FICHAS
-       Pilha porque uma ficha pode abrir sobre a outra; cada entrada guarda
-       o elemento que tinha o foco antes, para devolver ao fechar.
-       ============================================================ */
+    /* Pilha porque uma ficha pode abrir sobre a outra. */
     const focusStack = [];
 
     function focusablesIn(container) {
@@ -2074,9 +2013,6 @@
       if (entry.previous && document.contains(entry.previous)) entry.previous.focus();
     }
 
-    /* ============================================================
-       CAPA: ENTRE O CARTÃO E A FICHA
-       ============================================================ */
     let openSlug = null, movingCover = null, coverMove = null;
 
     const cardCover = () => document.querySelector(`.game-card[data-slug="${CSS.escape(openSlug)}"] .poster`);
@@ -2109,9 +2045,6 @@
       });
     }
 
-    /* ============================================================
-       ENDEREÇO DA FICHA
-       ============================================================ */
     function slugInUrl() {
       const raw = location.hash.match(/^#jogo=(.+)/)?.[1] ?? "";
       try { return decodeURIComponent(raw); } catch { return raw; }
@@ -2131,9 +2064,6 @@
       clearUrl();
     }
 
-    /* ============================================================
-       MODAL: DETALHES
-       ============================================================ */
     function openGameModal(slug, animate = true) {
       const details = gamesWithDetails.get(slug);
       if (!details) return;
@@ -2259,9 +2189,6 @@
       if (e.target.id === "gameModal") closeModal();
     }
 
-    /* ============================================================
-       MODAL: TRAILER
-       ============================================================ */
     function openTrailerModal(trailerUrl, gameTitle) {
       const modal = document.getElementById("trailerModal");
       const video = document.getElementById("trailerVideo");
@@ -2299,9 +2226,6 @@
       if (e.target.id === "trailerModal") closeTrailerModal();
     }
 
-    /* ============================================================
-       MENU MOBILE
-       ============================================================ */
     function toggleMenu() {
       document.getElementById("navLinks").classList.toggle("open");
     }
@@ -2311,9 +2235,6 @@
       if (nav && !nav.contains(e.target)) navLinks.classList.remove("open");
     });
 
-    /* ============================================================
-       ATALHOS DE TECLADO
-       ============================================================ */
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (document.getElementById("trailerModal").classList.contains("open")) {
@@ -2342,9 +2263,6 @@
       } else if (!isOpen || slugInUrl() !== openSlug) openFromUrl(animate);
     });
 
-    /* ============================================================
-       LAZY LOAD INFINITO (categoria=all)
-       ============================================================ */
     function setupInfinite() {
       teardownInfinite();
       const grid = document.getElementById("gamesGrid");
@@ -2392,9 +2310,6 @@
       if (currentPage >= totalPages) teardownInfinite();
     }
 
-    /* ============================================================
-       STARFIELD
-       ============================================================ */
     function createStarfield() {
       const sf = document.getElementById("starfield");
       const w = window.innerWidth, h = window.innerHeight;
@@ -2427,9 +2342,6 @@
       sf.appendChild(frag);
     }
 
-    /* ============================================================
-       INIT
-       ============================================================ */
     window.addEventListener("DOMContentLoaded", () => {
       createStarfield();
       loadGames();

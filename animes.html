@@ -21,9 +21,6 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <style>
-    /* ============================================================
-       DESIGN TOKENS
-       ============================================================ */
     :root {
       --bg-0: #07070d;
       --bg-1: #0c0c14;
@@ -86,9 +83,6 @@
 
     .icon-stroke { fill: none; }
 
-    /* ============================================================
-       STARFIELD
-       ============================================================ */
     .starfield {
       position: fixed;
       inset: 0;
@@ -117,9 +111,6 @@
       100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
     }
 
-    /* ============================================================
-       NAVEGAÇÃO
-       ============================================================ */
     .nav {
       position: fixed;
       top: 0;
@@ -204,9 +195,6 @@
       justify-content: center;
     }
 
-    /* ============================================================
-       CONTAINER + HERO
-       ============================================================ */
     .container {
       max-width: 1400px;
       margin: 0 auto;
@@ -305,9 +293,6 @@
       margin-bottom: 36px;
     }
 
-    /* ============================================================
-       CONTROLES
-       ============================================================ */
     .controls {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -473,9 +458,6 @@
       white-space: nowrap;
     }
 
-    /* ============================================================
-       SECTION HEAD + GRID
-       ============================================================ */
     .section-head {
       display: flex;
       align-items: baseline;
@@ -513,9 +495,6 @@
       gap: 28px;
     }
 
-    /* ============================================================
-       ANIME CARD
-       ============================================================ */
     .anime-card {
       position: relative;
       display: flex;
@@ -793,9 +772,6 @@
       box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
     }
 
-    /* ============================================================
-       FAMÍLIA: selo de novidade, botões do card
-       ============================================================ */
     .family-line {
       font-size: 12px;
       color: var(--text-3);
@@ -821,9 +797,6 @@
 
     .btn-parts { flex: 0 0 auto; white-space: nowrap; }
 
-    /* ============================================================
-       PAINEL DA FAMÍLIA
-       ============================================================ */
     .sheet {
       border: 1px solid var(--border-default);
       border-radius: var(--radius-xl);
@@ -1021,9 +994,6 @@
     .sheet-actions { display: flex; gap: 10px; }
     .sheet-actions .btn-primary { width: auto; flex: 1; padding: 12px 18px; font-size: 14px; }
 
-    /* ============================================================
-       LOADING / EMPTY
-       ============================================================ */
     .loading {
       grid-column: 1 / -1;
       text-align: center;
@@ -1058,9 +1028,6 @@
       margin-bottom: 8px;
     }
 
-    /* ============================================================
-       RESPONSIVO
-       ============================================================ */
     @media (max-width: 768px) {
       .container { padding: 80px 16px 64px; }
       .hero { padding: 32px 24px; min-height: 380px; }
@@ -1301,25 +1268,18 @@
   </dialog>
 
   <script>
-    /* ============================================================
-       ESTADO GLOBAL
-       ============================================================ */
     let allAnimes = [];
     let displayedAnimes = [];
     let currentCategory = "todos";
     let currentRating = "";
     let searchQuery = "";
 
-    // Estado dos carrosseis: { [animeId]: { index, intervalId, lazyLoaded } }
     const carouselState = new Map();
     const SLIDE_INTERVAL = 4000;
 
     let searchDebounceTimer;
     let visibilityObserver = null;
 
-    /* ============================================================
-       HELPERS
-       ============================================================ */
     function escapeHtml(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -1345,9 +1305,6 @@
       }
     }
 
-    /* ============================================================
-       CARREGAMENTO INICIAL
-       ============================================================ */
     async function loadAnimes() {
       try {
         const res = await fetch("./Assets/Animes/animes.json");
@@ -1374,9 +1331,6 @@
       openFromUrl();
     }
 
-    /* ============================================================
-       CHIPS DE CATEGORIA: gerados a partir do JSON
-       ============================================================ */
     function renderCategoryChips() {
       const counts = { todos: allAnimes.length };
       allAnimes.forEach(a => {
@@ -1396,9 +1350,6 @@
       `).join("");
     }
 
-    /* ============================================================
-       FILTROS
-       ============================================================ */
     function filterByCategory(category, btn) {
       currentCategory = category;
       document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
@@ -1440,15 +1391,8 @@
       updateStats();
     }
 
-    /* ============================================================
-       RENDER: cards
-       ============================================================ */
-    /* ============================================================
-       FAMÍLIA: resumo das partes
-       ============================================================ */
     const HOLO_STOPS = [[255, 109, 181], [182, 156, 255], [109, 212, 255], [132, 255, 209]];
 
-    // cor do gradiente holográfico na posição t (0 a 1), para cada parte da linha do tempo
     function holoAt(t) {
       const x = Math.min(Math.max(t, 0), 1) * (HOLO_STOPS.length - 1);
       const i = Math.min(Math.floor(x), HOLO_STOPS.length - 2), f = x - i;
@@ -1483,7 +1427,6 @@
       const rating = Number(anime.rating) || 0;
       const info = familyInfo(anime);
 
-      // Apenas a primeira imagem renderiza inicialmente (lazy do resto via setupCarousel)
       const coverHtml = hasImages
         ? `<div class="slides">
              <div class="slide active">
@@ -1558,9 +1501,6 @@
       setupAllCarousels(list);
     }
 
-    /* ============================================================
-       CARROSSEL: lazy load + auto-slide via IntersectionObserver
-       ============================================================ */
     function setupAllCarousels(list) {
       if (visibilityObserver) visibilityObserver.disconnect();
       visibilityObserver = new IntersectionObserver(entries => {
@@ -1702,9 +1642,6 @@
       goToSlide(id, (state.index - 1 + total) % total, ev);
     }
 
-    /* ============================================================
-       TOUCH SWIPE: mobile
-       ============================================================ */
     function attachSwipe(card, id) {
       const cover = card.querySelector(".anime-cover");
       if (!cover) return;
@@ -1733,9 +1670,6 @@
       });
     }
 
-    /* ============================================================
-       STATS
-       ============================================================ */
     function updateStats() {
       let sum = 0, n = 0, seasons = 0, extras = 0;
       allAnimes.forEach(a => {
@@ -1757,9 +1691,6 @@
       meta.textContent = (count === total) ? `${total} animes` : `${count} de ${total}`;
     }
 
-    /* ============================================================
-       CAPA: ENTRE O CARTÃO E A FICHA
-       ============================================================ */
     let openId = null, movingCover = null, coverMove = null;
 
     const cardCover = () => document.querySelector(`.anime-card[data-id="${CSS.escape(openId)}"] .anime-cover`);
@@ -1789,9 +1720,6 @@
       });
     }
 
-    /* ============================================================
-       ENDEREÇO DA FICHA
-       ============================================================ */
     const animeSlug = anime => foldText(anime.title).replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
 
     function slugInUrl() {
@@ -1814,9 +1742,6 @@
       clearUrl();
     }
 
-    /* ============================================================
-       PAINEL DA FAMÍLIA
-       ============================================================ */
     // filme não tem contagem de episódios: o rótulo já diz o que é
     const TYPE_EPS = { MOVIE: "" };
 
@@ -1906,9 +1831,6 @@
       if (e.target === e.currentTarget) closeFamily();
     });
 
-    /* ============================================================
-       MENU MOBILE
-       ============================================================ */
     function toggleMenu() {
       document.getElementById("navLinks").classList.toggle("open");
     }
@@ -1919,9 +1841,6 @@
       if (nav && !nav.contains(e.target)) navLinks.classList.remove("open");
     });
 
-    /* ============================================================
-       ATALHOS: "/" foca busca
-       ============================================================ */
     document.addEventListener("keydown", e => {
       if (e.key === "/" && !e.ctrlKey && !e.altKey && !e.metaKey) {
         const tag = (e.target.tagName || "").toLowerCase();
@@ -1932,9 +1851,6 @@
       }
     });
 
-    /* ============================================================
-       STARFIELD
-       ============================================================ */
     function createStarfield() {
       const sf = document.getElementById("starfield");
       const w = window.innerWidth, h = window.innerHeight;
@@ -1967,9 +1883,6 @@
       sf.appendChild(frag);
     }
 
-    /* ============================================================
-       INIT
-       ============================================================ */
     window.addEventListener("DOMContentLoaded", () => {
       createStarfield();
       loadAnimes();
@@ -1985,7 +1898,6 @@
       if (document.hidden) {
         carouselState.forEach((_, id) => stopAutoSlide(id));
       } else {
-        // Retoma só os que estão na viewport (o IntersectionObserver cuida)
         carouselState.forEach((state, id) => {
           const card = document.querySelector(`.anime-card[data-id="${CSS.escape(id)}"]`);
           if (card) {

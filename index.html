@@ -67,7 +67,6 @@
       }
     }
 
-    /* ─── grain ─────────────────────── */
     body::after {
       content: "";
       position: fixed;
@@ -79,7 +78,6 @@
       background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/></filter><rect width="200" height="200" filter="url(%23n)"/></svg>');
     }
 
-    /* ─── background image ────────────── */
     .bg-image {
       position: fixed;
       inset: 0;
@@ -88,7 +86,6 @@
       pointer-events: none;
     }
 
-    /* ─── starfield ─────────────────── */
     .starfield {
       position: fixed;
       inset: 0;
@@ -109,7 +106,6 @@
         radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.7) 100%);
     }
 
-    /* ─── nav ──────────────────────── */
     .nav {
       position: fixed;
       top: 0;
@@ -191,7 +187,6 @@
       }
     }
 
-    /* ─── content base ──────────────── */
     main {
       position: relative;
       z-index: 2;
@@ -209,7 +204,6 @@
       }
     }
 
-    /* ─── hero ──────────────────────── */
     .hero {
       min-height: 100vh;
       display: grid;
@@ -487,7 +481,6 @@
       transform: translate(2px, -2px);
     }
 
-    /* ─── quote section ──────────────── */
     .quote-section {
       padding: 120px 40px;
       position: relative;
@@ -645,7 +638,6 @@
       }
     }
 
-    /* ─── portfolio editorial list ─── */
     .portfolio {
       padding: 60px 40px 120px;
     }
@@ -856,7 +848,6 @@
       }
     }
 
-    /* ─── footer ─────────────────────── */
     .footer {
       padding: 120px 40px 60px;
       border-top: 1px solid var(--line);
@@ -952,7 +943,6 @@
       }
     }
 
-    /* ─── scroll progress (right side) ───────── */
     .scroll-rail {
       position: fixed;
       right: 32px;
@@ -1037,7 +1027,6 @@
       }
     }
 
-    /* ─── matrix mode (easter egg: subtle code rain overlay) ─── */
     .matrix-canvas {
       position: fixed;
       inset: 0;
@@ -1322,12 +1311,11 @@
   </aside>
 
   <script>
-    /* ───────── Starfield (canvas particle system) ───────── */
     (function starfield() {
       const STAR_COUNT_DESKTOP = 160;
       const STAR_COUNT_MOBILE = 70;
       const TRAVEL_BASE_SPEED = 0.55;
-      const WARM_UP_FRAMES = 180;   // simulated frames before first paint (no center pile-up)
+      const WARM_UP_FRAMES = 180;
 
       const canvas = document.getElementById('starfield');
       const ctx = canvas.getContext('2d');
@@ -1352,7 +1340,6 @@
         stars = [];
         const cx = W / 2, cy = H / 2;
         for (let i = 0; i < count; i++) {
-          // depth: 0 (far) → 1 (near), controls speed of hyperspace travel
           const depth = Math.pow(Math.random(), 1.4);
           const tint = Math.random();
           let color = 'rgba(255,255,255,';
@@ -1379,7 +1366,6 @@
             speed: 0.015 + Math.pow(depth, 2.2) * TRAVEL_BASE_SPEED
           });
         }
-        // warm up: simulate ~3 seconds of travel so the field is already in motion on first paint
         for (let f = 0; f < WARM_UP_FRAMES; f++) {
           for (let i = 0; i < stars.length; i++) {
             const s = stars[i];
@@ -1453,7 +1439,6 @@
       }
     })();
 
-    /* ───────── Auto glitch on hero title ───────── */
     (function autoGlitch() {
       const title = document.querySelector('.hero-title');
       if (!title) return;
@@ -1474,7 +1459,6 @@
       setTimeout(pulse, 1200);
     })();
 
-    /* ───────── Fundo da barra ao sair do topo ───────── */
     (function navScroll() {
       const nav = document.querySelector('.nav');
       if (!nav) return;
@@ -1490,7 +1474,6 @@
       update();
     })();
 
-    /* ───────── Clock ───────── */
     (function clock() {
       const el = document.getElementById('navTime');
       function tick() {
@@ -1500,7 +1483,6 @@
       tick(); setInterval(tick, 30000);
     })();
 
-    /* ───────── Audio toggle (controls quote video sound) ───────── */
     (function audio() {
       const btn = document.getElementById('audioControl');
       const icon = document.getElementById('audioIcon');
@@ -1516,7 +1498,6 @@
       });
     })();
 
-    /* ───────── Scroll rail ───────── */
     (function scrollRail() {
       const dots = document.querySelectorAll('.scroll-dot');
       dots.forEach(d => d.addEventListener('click', () => {
@@ -1546,7 +1527,6 @@
       }
     })();
 
-    /* ───────── Konami → Matrix code rain ───────── */
     (function konami() {
       const seq = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
       let idx = 0;

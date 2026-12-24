@@ -21,9 +21,6 @@
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <style>
-    /* ============================================================
-       DESIGN TOKENS
-       ============================================================ */
     :root {
       --bg-0: #07070d;
       --bg-1: #0c0c14;
@@ -86,9 +83,6 @@
 
     .icon-stroke { fill: none; }
 
-    /* ============================================================
-       STARFIELD
-       ============================================================ */
     .starfield {
       position: fixed;
       inset: 0;
@@ -117,9 +111,6 @@
       100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1); }
     }
 
-    /* ============================================================
-       NAVEGAÇÃO
-       ============================================================ */
     .nav {
       position: fixed;
       top: 0;
@@ -204,9 +195,6 @@
       justify-content: center;
     }
 
-    /* ============================================================
-       CONTAINER + HERO
-       ============================================================ */
     .container {
       max-width: 1400px;
       margin: 0 auto;
@@ -305,9 +293,6 @@
       margin-bottom: 36px;
     }
 
-    /* ============================================================
-       CONTROLES
-       ============================================================ */
     .controls {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -496,9 +481,6 @@
       white-space: nowrap;
     }
 
-    /* ============================================================
-       SECTION HEAD
-       ============================================================ */
     .section-head {
       display: flex;
       align-items: baseline;
@@ -520,9 +502,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* ============================================================
-       FOLDER GRID
-       ============================================================ */
     .folder-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -618,9 +597,6 @@
       gap: 6px;
     }
 
-    /* ============================================================
-       IMAGE GRID
-       ============================================================ */
     .image-grid {
       display: grid;
       gap: 12px;
@@ -691,9 +667,6 @@
       100% { background-position: -200% 0; }
     }
 
-    /* ============================================================
-       PAGINATION
-       ============================================================ */
     .pagination {
       display: flex;
       justify-content: center;
@@ -746,9 +719,6 @@
       margin-left: 12px;
     }
 
-    /* ============================================================
-       LOADING / EMPTY / ERROR
-       ============================================================ */
     .loading,
     .empty {
       grid-column: 1 / -1;
@@ -797,9 +767,6 @@
 
     .error-action:hover { background: #ffffff; }
 
-    /* ============================================================
-       VIEWER (LIGHTBOX)
-       ============================================================ */
     .viewer {
       display: none;
       position: fixed;
@@ -973,9 +940,6 @@
 
     .viewer-btn svg { width: 18px; height: 18px; }
 
-    /* ============================================================
-       RESPONSIVO
-       ============================================================ */
     @media (max-width: 768px) {
       .container { padding: 80px 16px 64px; }
       .hero { padding: 32px 24px; min-height: 380px; }
@@ -1034,9 +998,6 @@
       .viewer-nav.next { right: 10px; }
     }
 
-    /* ============================================================
-       ACESSIBILIDADE
-       ============================================================ */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1286,9 +1247,6 @@
   </div>
 
   <script>
-    /* ============================================================
-       ESTADO GLOBAL
-       ============================================================ */
     const state = {
       rawIndex: null,
       pathMap: { "/": null },
@@ -1328,9 +1286,6 @@
 
     const SIZE_KEYS = ["s", "m", "l", "xl"];
 
-    /* ============================================================
-       HELPERS
-       ============================================================ */
     function escapeHtml(s) {
       return String(s ?? "").replace(/[&<>"']/g, c => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -1349,9 +1304,6 @@
       return parent === "/" ? `/${slug(key)}` : `${parent}/${slug(key)}`;
     }
 
-    /* ============================================================
-       GOOGLE DRIVE LINKS
-       ============================================================ */
     function driveIdFromUrl(url) {
       if (!url) return null;
       const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -1368,9 +1320,6 @@
       return id ? `https://drive.google.com/file/d/${id}/view?usp=drive_link` : url;
     }
 
-    /* ============================================================
-       PROCESSAMENTO DE DADOS
-       ============================================================ */
     function countImages(folder) {
       if (!folder || typeof folder !== "object") return 0;
       let n = Array.isArray(folder._files) ? folder._files.length : 0;
@@ -1456,9 +1405,6 @@
       return folder;
     }
 
-    /* ============================================================
-       CARREGAMENTO INICIAL
-       ============================================================ */
     async function loadIndex() {
       try {
         const res = await fetch("./Assets/Imagens/images-index.json");
@@ -1479,9 +1425,6 @@
       }
     }
 
-    /* ============================================================
-       NAVEGAÇÃO + URL STATE
-       ============================================================ */
     function openFromUrl() {
       const params = new URLSearchParams(window.location.search);
       state.currentFolder = params.get("folder") || "/";
@@ -1520,9 +1463,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* ============================================================
-       RENDER
-       ============================================================ */
     function render() {
       const folder = getFolderData(state.currentFolder);
       if (!folder) {
@@ -1740,7 +1680,6 @@
       document.getElementById("totalImages").textContent = state.totalImages.toLocaleString("pt-BR");
       document.getElementById("totalFolders").textContent = state.totalFolders;
 
-      // "Aqui": imagens visíveis (após filtro) + total descendente das subpastas
       let here = images.length;
       if (state.currentFolder !== "/") {
         const data = state.pathMap[state.currentFolder];
@@ -1761,9 +1700,6 @@
       meta.textContent = parts2.length ? parts2.join(" · ") : "—";
     }
 
-    /* ============================================================
-       PREFETCH
-       ============================================================ */
     function prefetchSubfolders(folder) {
       if (!folder.folders.length) return;
       const run = () => {
@@ -1781,9 +1717,6 @@
       }
     }
 
-    /* ============================================================
-       BUSCA
-       ============================================================ */
     let searchDebounceTimer;
     function onSearchInput() {
       clearTimeout(searchDebounceTimer);
@@ -1794,9 +1727,6 @@
       }, 200);
     }
 
-    /* ============================================================
-       VISUALIZADOR (LIGHTBOX)
-       ============================================================ */
     function openViewer(index) {
       if (index < 0 || index >= state.currentImages.length) return;
       VIEWER.open = true;
@@ -1954,7 +1884,6 @@
       }
     }
 
-    /* ----- UI auto-hide ----- */
     function showViewerUI() {
       const v = document.getElementById("viewer");
       if (!v.classList.contains("open")) return;
@@ -1980,7 +1909,6 @@
       VIEWER.hideTimer = setTimeout(() => hideViewerUI(), 2500);
     }
 
-    /* ----- Eventos do viewer ----- */
     function setupViewerEvents() {
       const viewer = document.getElementById("viewer");
       const stage = document.getElementById("viewerStage");
@@ -2131,9 +2059,6 @@
       return Math.hypot(dx, dy);
     }
 
-    /* ============================================================
-       MENU MOBILE
-       ============================================================ */
     function setupMenu() {
       const toggle = document.getElementById("menuToggle");
       const links = document.getElementById("navLinks");
@@ -2150,9 +2075,6 @@
       });
     }
 
-    /* ============================================================
-       ATALHO "/": foco na busca
-       ============================================================ */
     function setupSearchShortcut() {
       document.addEventListener("keydown", e => {
         if (e.key === "/" && !e.ctrlKey && !e.altKey && !e.metaKey && !VIEWER.open) {
@@ -2168,9 +2090,6 @@
       });
     }
 
-    /* ============================================================
-       CONTROLES (busca, tamanho, por página)
-       ============================================================ */
     function setupControls() {
       document.getElementById("searchInput").addEventListener("input", onSearchInput);
 
@@ -2192,9 +2111,6 @@
       });
     }
 
-    /* ============================================================
-       STARFIELD
-       ============================================================ */
     function createStarfield() {
       const sf = document.getElementById("starfield");
       const w = window.innerWidth, h = window.innerHeight;
@@ -2227,9 +2143,6 @@
       sf.appendChild(frag);
     }
 
-    /* ============================================================
-       INIT
-       ============================================================ */
     window.addEventListener("DOMContentLoaded", () => {
       createStarfield();
       setupMenu();
