@@ -2454,7 +2454,8 @@
       overlay.setAttribute('aria-hidden', 'false');
       overlay.setAttribute('role', 'dialog');
       overlay.setAttribute('aria-modal', 'true');
-      document.body.style.overflow = 'hidden';
+      // extensões do navegador podem forçar a rolagem da página com !important
+      document.body.style.setProperty('overflow', 'hidden', 'important');
       trapFocus(overlay);
       $('npInner').scrollTop = 0;
       revealCurrentRow();

@@ -778,7 +778,8 @@
         // sem src, o allow do iframe só vale para o YouTube com o *
         player.contentWindow.location.replace(normalizeYouTube(url) || "about:blank");
         modal.classList.add("open");
-        document.body.style.overflow = "hidden";
+        // extensões do navegador podem forçar a rolagem da página com !important
+        document.body.style.setProperty("overflow", "hidden", "important");
         trapFocus(modal);
         if (!history.state?.videoOpen) history.pushState({ videoOpen: true }, "");
       }

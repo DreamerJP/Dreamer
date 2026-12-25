@@ -1986,7 +1986,8 @@
       const show = () => {
         modal.classList.add("open");
         modal.querySelector(".modal-body").scrollTop = 0;
-        document.body.style.overflow = "hidden";
+        // extensões do navegador podem forçar a rolagem da página com !important
+        document.body.style.setProperty("overflow", "hidden", "important");
         trapFocus(modal);
       };
       openSlug = slug;
@@ -2046,7 +2047,7 @@
       // sem src, o allow do iframe só vale para o YouTube com o *
       video.contentWindow.location.replace(embed);
       modal.classList.add("open");
-      document.body.style.overflow = "hidden";
+      document.body.style.setProperty("overflow", "hidden", "important");
       trapFocus(modal);
     }
 

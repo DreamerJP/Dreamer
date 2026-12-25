@@ -1517,7 +1517,8 @@
       VIEWER.returnUrl = window.location.href;
       if (!window.history.state?.viewerOpen) window.history.pushState({ viewerOpen: true }, "");
       document.getElementById("viewer").classList.add("open");
-      document.body.style.overflow = "hidden";
+      // extensões do navegador podem forçar a rolagem da página com !important
+      document.body.style.setProperty("overflow", "hidden", "important");
       showImage(index, true);
     }
 
