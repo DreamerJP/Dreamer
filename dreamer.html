@@ -81,6 +81,7 @@
     .pronta .abrindo { opacity: 0; visibility: hidden; }
     .pronta:not(.dentro) .convite { opacity: .7; visibility: visible; transition-delay: .3s; }
     .dentro .topo, .dentro .corda, .dentro .trilho { opacity: 1; transition-delay: 6.5s; }
+    .leu .topo, .leu .corda, .leu .trilho { transition: opacity .5s; }
     .dentro .dica { animation: dica 9s 8s both; }
     @keyframes dica { 12%, 82% { opacity: .9; } }
     .lendo .topo, .lendo .corda, .lendo .trilho, .lendo .objetos, .lendo .dica { opacity: 0; transition: opacity .4s; animation: none; pointer-events: none; }
@@ -88,7 +89,8 @@
 
     .leitor { position: fixed; inset: 0; z-index: 4; opacity: 0; visibility: hidden; background: linear-gradient(90deg, transparent 30%, rgba(2, 2, 3, .82) 58%, rgba(2, 2, 3, .94)); transition: opacity .6s var(--ritmo), visibility .6s; }
     .lendo .leitor { opacity: 1; visibility: visible; transition: opacity .9s .25s var(--ritmo), visibility 0s; }
-    .folha { position: absolute; right: max(6vw, 40px); top: 50%; width: min(560px, 42vw); max-height: 84vh; padding: 4px 18px 24px 4px; overflow-y: auto; overscroll-behavior: contain; transform: translateY(-50%); touch-action: pan-y; }
+    .coluna { position: absolute; right: max(6vw, 40px); top: 50%; display: flex; flex-direction: column; align-items: flex-start; width: min(560px, 42vw); max-height: 88vh; transform: translateY(-50%); }
+    .folha { width: 100%; min-height: 0; padding: 4px 18px 24px 4px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
     .folha::-webkit-scrollbar { width: 3px; }
     .folha::-webkit-scrollbar-track { background: transparent; }
     .folha::-webkit-scrollbar-button { display: none; }
@@ -100,8 +102,8 @@
     @keyframes surge { from { opacity: 0; } }
     .elo { padding: 0 1px; border-bottom: 1px solid var(--brasa); transition: background .25s, color .25s; }
     .elo:hover { background: var(--brasa); color: #0a0705; }
-    .fecha { position: absolute; right: 22px; top: 18px; width: 48px; height: 48px; font-size: 24px; line-height: 1; color: var(--meia); transition: color .25s; }
-    .fecha:hover { color: var(--tinta); }
+    .fecha { flex: none; height: 44px; margin-bottom: 10px; padding: 0 4px; font-size: 15px; letter-spacing: .04em; text-decoration: underline 1px var(--brasa); text-underline-offset: 7px; transition: color .25s; }
+    .fecha:hover { color: var(--brasa); }
 
     .aviso { position: fixed; inset: 0; z-index: 8; display: none; place-items: center; padding: 30px; text-align: center; background: var(--fundo); }
     .falhou .aviso { display: grid; }
@@ -117,10 +119,11 @@
       .topo { padding: 12px 14px; }
       .corda { right: 14px; top: 58px; height: 46vh; }
       .leitor { background: linear-gradient(180deg, transparent 24%, rgba(2, 2, 3, .86) 46%, rgba(2, 2, 3, .96)); }
-      .folha { left: 0; right: 0; top: 44vh; bottom: 0; width: auto; max-width: 620px; max-height: none; margin: auto; padding: 0 24px 40px; transform: none; }
-      .fecha { right: 6px; top: 8px; }
+      .coluna { left: 0; right: 0; top: calc(44vh - 48px); bottom: 0; width: auto; max-width: 620px; max-height: none; margin: auto; transform: none; }
+      .folha { padding: 0 24px 40px; }
+      .fecha { margin: 0 20px 4px; text-shadow: 0 0 10px #000, 0 0 20px #000; }
     }
-    @media (max-height: 560px) and (min-aspect-ratio: 1/1) { .topo { padding: 6px 14px; } .corda { right: 14px; top: 50px; height: 58vh; } .trilho { bottom: 16px; } .dica { bottom: 28px; } .folha { max-height: 92vh; } }
+    @media (max-height: 560px) and (min-aspect-ratio: 1/1) { .topo { padding: 6px 14px; } .corda { right: 14px; top: 50px; height: 58vh; } .trilho { bottom: 16px; } .dica { bottom: 28px; } .coluna { max-height: 96vh; } .fecha { margin-bottom: 0; } }
     @media (prefers-reduced-motion: reduce) { .folha p { animation: none; } * { transition-duration: .01s !important; } }
   </style>
 </head>
@@ -150,8 +153,10 @@
   <div class="nota" role="status"></div>
 
   <div class="leitor" role="dialog" aria-modal="true" aria-labelledby="tituloDaFolha" inert>
-    <article class="folha" tabindex="-1"></article>
-    <button class="fecha" type="button" aria-label="Fechar">&#215;</button>
+    <div class="coluna">
+      <button class="fecha" type="button">Voltar</button>
+      <article class="folha" tabindex="-1"></article>
+    </div>
   </div>
 
   <div class="abrindo">abrindo</div>

@@ -76,7 +76,7 @@ export function abre(id) {
   const h = cria('h2', '', f.titulo); h.id = 'tituloDaFolha';
   folha.replaceChildren(h, cria('div', 'dados', [f.tipo, f.data, f.rascunho && 'rascunho', denovo && 'segunda leitura'].filter(Boolean).join(', ')), ...linhas);
   folha.scrollTop = 0; estado.peloTeclado = !!document.activeElement?.matches(':focus-visible'); estado.aberto = o;
-  document.body.classList.add('lendo'); for (const e of [camada, $('.topo'), corda]) e.inert = true;
+  document.body.classList.add('lendo', 'leu'); for (const e of [camada, $('.topo'), corda]) e.inert = true;
   leitor.inert = false; fecha.focus({ preventScroll: true }); recolhe(true); vaiAte(o);
   if (!noHistorico()) history.pushState({ lendo: true }, '');
   if (!lidos.has(id)) { lidos.add(id); guarda(); renomeia(); }
