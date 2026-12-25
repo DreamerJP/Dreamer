@@ -1,5 +1,5 @@
 import { aproxima, limita, semMovimento, suaviza, u } from './base.js';
-import { alternaSom, andamento, busca, estaTocando, recolhe, retoma, som, temTraducao, traduz } from './som.js';
+import { alternaSom, andamento, busca, estaTocando, recolhe, retoma, som, suspende, temTraducao, traduz, volta } from './som.js';
 
 const $ = s => document.querySelector(s), GUARDADO = 'dreamer.progress';
 const camada = $('.objetos'), leitor = $('.leitor'), folha = $('.folha'), fecha = $('.fecha'), trilho = $('.trilho'), nota = $('.nota'), botaoSom = $('.som'), titulo = $('.titulo'), corda = $('.corda');
@@ -126,6 +126,8 @@ som.aoMudar = v => botaoSom.setAttribute('aria-pressed', v);
 som.aoFalhar = () => { corda.hidden = true; botaoSom.hidden = true; };
 
 botaoSom.addEventListener('click', alternaSom);
+// No computador a música segue tocando em segundo plano; no celular ela para com a tela bloqueada ou em outro aplicativo.
+if (toque) document.addEventListener('visibilitychange', () => { if (document.hidden) suspende(); else volta(); });
 titulo.addEventListener('click', () => {
   if (!document.body.classList.contains('dentro')) return;
   if (!temTraducao()) { avisaRapido('Esta música só tem a letra original.'); return; }

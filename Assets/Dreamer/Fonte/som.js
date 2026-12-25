@@ -9,7 +9,7 @@ const FAIXAS = [
 ];
 const endereco = nome => PASTA + encodeURIComponent(nome);
 
-let faixa = null, indice = 0, carregada = '', tocando = false, recolhido = false, pulso = 0, quebrou = false;
+let faixa = null, indice = 0, carregada = '', tocando = false, recolhido = false, pulso = 0, quebrou = false, suspensa = false;
 let blocos = [], tema = '', bloco = -1, verso = -1, pagina = null, pedido = 0, parado = 0;
 export const som = { quer: true, traduzido: true, aoMudar() {}, aoFalhar() {}, aviso() {} };
 export const temTraducao = () => !!FAIXAS[indice].traducao;
@@ -38,13 +38,15 @@ const TETO = 2.74;
    Quando nada livre cabe ao lado, a página estreita, encurta ou sobe para cima das portas. */
 function ondeEscrever(versos, vista, espelhado) {
   const estreita = vista.meia < 1.5, corpo = (tema === 'vozes' ? .130 : .215) * (estreita ? .74 : 1) * (espelhado ? 1.15 : 1), cheia = estreita ? vista.meia * 2 - .5 : espelhado ? 3.4 : 3.2;
+  // Com o celular em pé, a porta e a arandela só deixam livre uma coluna: a letra diminui para caber nela. À direita desce o fio que marca o andamento da música.
+  const tamanhos = [[1, 1], [.8, 1], [.64, 1], ...(estreita ? [[.46, .76], [.46, .64]] : [])], peso = estreita ? 90 : 30, borda = estreita ? .12 : .2, fio = estreita ? .13 : 0;
   let melhor = null, custo = 1e9;
-  for (const parte of [1, .8, .64]) for (const linhas of [6, 3]) {
-    const d = diagrama(versos, tema, cheia * parte, corpo, linhas), folga = Math.max(0, vista.meia - d.largura / 2 - .2);
+  for (const [parte, reduz] of tamanhos) for (const linhas of [6, 3]) {
+    const d = diagrama(versos, tema, cheia * parte, corpo * reduz, linhas), folga = Math.max(0, vista.meia - d.largura / 2 - borda);
     for (const y of [1.6, 1.75, 1.95, TETO - d.altura / 2]) for (let k = -16; k <= 16; k++) {
-      const x = vista.vai + folga * k / 16, [a, b, c, e] = [x - d.largura / 2 - .06, x + d.largura / 2 + .06, y - d.altura / 2, y + d.altura / 2];
+      const x = vista.vai + (k > 0 ? Math.max(0, folga - fio) : folga) * k / 16, [a, b, c, e] = [x - d.largura / 2 - .06, x + d.largura / 2 + .06, y - d.altura / 2, y + d.altura / 2];
       const cobre = vista.ocupado.reduce((s, o) => s + Math.max(0, Math.min(b, o[1]) - Math.max(a, o[0])) * Math.max(0, Math.min(e, o[3]) - Math.max(c, o[2])), (b - a) * Math.max(0, e - TETO));
-      const n = cobre * 30 + Math.abs(x - vista.vai) * .22 + (1 - parte) * 1.2 + Math.abs(y - 1.7) * .9 + (linhas < 6 ? .5 : 0); if (n < custo) { custo = n; melhor = { ...d, x, y, corpo }; }
+      const n = cobre * peso + Math.abs(x - vista.vai) * .22 + (1 - parte) * 1.2 + (1 - reduz) * 1.5 + Math.abs(y - 1.7) * .9 + (linhas < 6 ? .5 : 0); if (n < custo) { custo = n; melhor = { ...d, x, y, corpo: corpo * reduz }; }
     }
   }
   return melhor;
@@ -95,6 +97,8 @@ export function retoma() { if (!tocando && som.quer && !quebrou) toca(!faixa); }
 export function alternaSom() {
   if (tocando) { tocando = false; som.quer = false; clearInterval(pulso); faixa.pause(); som.aoMudar(false); } else { som.quer = true; toca(!faixa); }
 }
+export function suspende() { if (!tocando) return; suspensa = true; tocando = false; clearInterval(pulso); faixa.pause(); }
+export function volta() { if (suspensa) { suspensa = false; toca(false); } }
 export function traduz(v) { som.traduzido = v; if (faixa) abreLetra(); }
 // Enquanto se lê, nada é escrito atrás do texto; ao fechar, a letra retoma no verso que está tocando.
 export function recolhe(v) { recolhido = v; bloco = verso = -1; pagina = null; apagaEscrita(); if (tocando) esmaece(altura(), 500); }
