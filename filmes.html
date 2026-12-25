@@ -1085,7 +1085,7 @@
     .trailer-content {
       position: relative;
       width: 100%;
-      max-width: 1100px;
+      max-width: min(1100px, (100dvh - 48px) * 16 / 9);
       aspect-ratio: 16 / 9;
       background: #000;
       border-radius: var(--radius-lg);
@@ -1093,30 +1093,13 @@
       box-shadow: var(--shadow-3);
     }
 
+    .trailer-content:fullscreen { border-radius: 0; }
+
     .trailer-content iframe {
       width: 100%;
       height: 100%;
       border: none;
     }
-
-    .trailer-close {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      width: 32px;
-      height: 32px;
-      border: 1px solid var(--border-default);
-      background: var(--bg-1);
-      color: var(--text-1);
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease;
-    }
-
-    .trailer-close:hover { background: var(--bg-3); }
 
     @media (max-width: 1024px) {
       .modal-info {
@@ -1197,8 +1180,6 @@
       .modal-body { padding: 64px 20px 32px; }
 
       .info-grid { grid-template-columns: 1fr; gap: 14px; }
-
-      .trailer-close { position: absolute; top: 8px; right: 8px; }
 
       .cinema-btn { display: none !important; }
       .cinema-hint { display: none !important; }
@@ -1497,9 +1478,6 @@
 
   <div class="trailer-modal" id="trailerModal" onclick="trailerClickOutside(event)">
     <div class="trailer-content">
-      <button class="trailer-close" onclick="closeTrailerModal()" aria-label="Fechar trailer">
-        <svg class="icon icon-stroke"><use href="#i-x" /></svg>
-      </button>
       <iframe id="trailerVideo" src="" allow="autoplay *; encrypted-media *; fullscreen *; picture-in-picture *"></iframe>
     </div>
   </div>
@@ -2164,7 +2142,8 @@
 
       requestAnimationFrame(() => {
         const list = focusablesIn(container);
-        if (list.length) list[0].focus();
+        // com o foco dentro do vídeo, o Esc iria para o YouTube e não fecharia nada
+        if (list.length && list[0].tagName !== "IFRAME") list[0].focus();
         else { container.tabIndex = -1; container.focus(); }
       });
     }
@@ -2376,6 +2355,15 @@
       releaseFocus(modal);
       if (!keepHistory) leaveModalEntry();
     }
+
+    // O navegador só deixa a página pedir tela cheia sem um toque dentro do aviso de que o aparelho girou.
+    screen.orientation?.addEventListener("change", () => {
+      const box = document.querySelector("#trailerModal.open .trailer-content");
+      if (!box || !matchMedia("(hover: none)").matches) return;
+      if (screen.orientation.type.startsWith("landscape")) {
+        if (!document.fullscreenElement) box.requestFullscreen?.().catch(() => {});
+      } else if (document.fullscreenElement === box) document.exitFullscreen();
+    });
 
     function trailerClickOutside(e) {
       if (e.target.id === "trailerModal") closeTrailerModal();

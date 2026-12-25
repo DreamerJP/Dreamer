@@ -664,7 +664,7 @@
       .modal-content {
         position: relative;
         width: 100%;
-        max-width: 1200px;
+        max-width: min(1200px, (100dvh - 48px) * 16 / 9);
         aspect-ratio: 16 / 9;
         background: #000;
         border-radius: var(--radius-lg);
@@ -672,26 +672,7 @@
         box-shadow: var(--shadow-3);
       }
 
-      .modal-close {
-        position: fixed;
-        top: 16px;
-        right: 16px;
-        width: 32px;
-        height: 32px;
-        border: 1px solid var(--border-default);
-        background: var(--bg-1);
-        color: var(--text-1);
-        border-radius: 8px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.15s ease;
-      }
-
-      .modal-close:hover {
-        background: var(--bg-3);
-      }
+      .modal-content:fullscreen { border-radius: 0; }
 
       #videoPlayer {
         width: 100%;
@@ -735,7 +716,6 @@
         .nav-links a.active::before { order: 1; margin-left: auto; }
         .menu-toggle { display: inline-flex; }
         .grid { grid-template-columns: 1fr; gap: 22px; }
-        .modal-close { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.6); }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -842,12 +822,6 @@
 
     <div class="modal" id="videoModal" onclick="modalClickOutside(event)">
       <div class="modal-content">
-        <button class="modal-close" onclick="closeVideo()" aria-label="Fechar">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
         <iframe id="videoPlayer" allow="autoplay *; fullscreen *"></iframe>
       </div>
     </div>
@@ -1032,7 +1006,8 @@
 
         requestAnimationFrame(() => {
           const list = focusablesIn(container);
-          if (list.length) list[0].focus();
+          // com o foco dentro do vídeo, o Esc iria para o YouTube e não fecharia nada
+          if (list.length && list[0].tagName !== "IFRAME") list[0].focus();
           else { container.tabIndex = -1; container.focus(); }
         });
       }
@@ -1086,6 +1061,15 @@
       window.addEventListener("popstate", closeVideo);
       // recarregar com o vídeo aberto mantém a entrada dele no histórico, já sem vídeo
       if (history.state?.videoOpen) history.back();
+
+      // O navegador só deixa a página pedir tela cheia sem um toque dentro do aviso de que o aparelho girou.
+      screen.orientation?.addEventListener("change", () => {
+        const box = document.querySelector("#videoModal.open .modal-content");
+        if (!box || !matchMedia("(hover: none)").matches) return;
+        if (screen.orientation.type.startsWith("landscape")) {
+          if (!document.fullscreenElement) box.requestFullscreen?.().catch(() => {});
+        } else if (document.fullscreenElement === box) document.exitFullscreen();
+      });
 
       function modalClickOutside(e) {
         if (e.target.id === "videoModal") closeVideo();
