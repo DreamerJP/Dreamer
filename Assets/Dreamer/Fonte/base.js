@@ -70,7 +70,7 @@ const le = (x, y, z, canal) => {
 // uFrente: metros já tomados a partir de uOrigem. uFase: 0 limpo, 1 mudando, 2 ruína. uLente: altura da tela em metros a um metro da câmera, invertida.
 export const u = {
   uRuido: { value: ruido }, uTempo: { value: 0 }, uAgora: { value: -1 }, uFrente: { value: -9 }, uOrigem: { value: new T.Vector3(0, 1.1, 0) }, uFase: { value: 0 },
-  uLampada: { value: 1 }, uAcesa: { value: 0 }, uPosLampada: { value: new T.Vector3() }, uResolucao: { value: new T.Vector2(1, 1) }, uLente: { value: 2.3 }, uCelulas: { value: null }, uCentros: { value: null },
+  uLampada: { value: 1 }, uAcesa: { value: 0 }, uAbajur: { value: new T.Vector3(0, -99, 0) }, uTampo: { value: new T.Box3() }, uFila: { value: new T.Box3() }, uPosLampada: { value: new T.Vector3() }, uResolucao: { value: new T.Vector2(1, 1) }, uLente: { value: 2.3 }, uCelulas: { value: null }, uCentros: { value: null },
   uLuzParede: { value: null }, uLuzPiso: { value: null }, uAssada: { value: new T.Vector2(1, 1) }
 };
 
@@ -85,7 +85,7 @@ export const TAM = leve ? .11 : .070;
 export const glslComum = /* glsl */`
 precision highp sampler3D;
 uniform sampler3D uRuido; uniform float uTempo, uFrente, uAgora; uniform vec3 uOrigem; uniform int uFase;
-uniform sampler2D uLuzParede, uLuzPiso; uniform vec2 uAssada; uniform float uAcesa; uniform vec3 uPosLampada;
+uniform sampler2D uLuzParede, uLuzPiso; uniform vec2 uAssada; uniform float uAcesa; uniform vec3 uPosLampada, uAbajur; uniform struct Bloco { vec3 min, max; } uTampo, uFila;
 vec3 luzAssada(vec3 p, bool chao, float nivel){
   vec2 c = vec2((p.x - ${DE.toFixed(2)})/${(ATE - DE).toFixed(2)}, chao ? p.z/3.2 : p.y/${ALTURA.toFixed(2)});
   c = clamp(c, vec2(.001), vec2(.999)); vec3 t;

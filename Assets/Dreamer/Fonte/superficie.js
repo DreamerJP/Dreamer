@@ -44,6 +44,15 @@ export function superficie(partes, soLimpa = false) {
           S.cor = mix(S.cor, S.cor*vec3(.30, .145, .085), mancha*.92*forca); S.cor *= 1. - .22*a; S.rug = mix(S.rug, .30, mancha*.6); S.metal *= 1. - a;
           S.n.xy += (h2(id + 3.) - .5)*.30*r; S.cor *= 1. - .60*r*smoothstep(.0022, .0004, bd);
         }
+        float tapa(float t, vec2 c, vec2 a, vec2 b){ vec2 d = max(a - c, c - b); float k = .004 + .05*t; return t <= 0. || t >= 1. ? 0. : 1. - smoothstep(-k, k, max(d.x, d.y)); }
+        // Sombra calculada, sem mapa: mesa e abajur não se mexem, e mais uma luz com mapa pesaria em todos os materiais.
+        float luzAbajur(vec3 p, out vec3 L){
+          vec3 d = uAbajur - p; float q = dot(d, d); L = d/sqrt(q); if (q > 9.) return 0.;
+          float sai = .34 + smoothstep(.68, .84, -L.y) + smoothstep(.44, .62, L.y), t = (uTampo.max.y - p.y)/d.y, z = (uFila.min.z + uFila.max.z)*.5, f = (z - p.z)/d.z;
+          if (p.y < uTampo.max.y - .008) sai *= 1. - .9*tapa(t, p.xz + d.xz*t, uTampo.min.xz, uTampo.max.xz);
+          if (p.z < uFila.min.z) sai *= 1. - tapa(f, p.xy + d.xy*f, uFila.min.xy, uFila.max.xy);
+          return sai/(q + .16)*(1. - smoothstep(4., 9., q));
+        }
         ${escreve ? glslEscrita : ''}
         ${extra}
         Sup limpo(vec2 uv, vec3 p){ Sup S = Sup(vec3(.5), vec3(0,0,1), .8, 0., 1.); ${limpo} return S; }
@@ -69,6 +78,10 @@ export function superficie(partes, soLimpa = false) {
       .replace('#include <normal_fragment_maps>', 'normal = normalize(base(-vViewPosition, normal, vMetro) * S.n);')
       .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += brilho;')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+        ${soLimpa || chave === 'cupula' ? '' : `if (uAcesa > 0.) {
+          vec3 L; float forca = luzAbajur(vMundo, L)*uAcesa;
+          if (forca > .001) { directLight.color = vec3(1., .47, .17)*forca*1.4; directLight.direction = normalize((viewMatrix*vec4(L, 0.)).xyz); RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }
+        }`}
         if (uAssada.x + uAssada.y > 0.) {
           vec3 l = luzAssada(vMundo, ${chao && chave === 'piso'}, ${nivelLuz.toFixed(1)})*${ganhoLuz.toFixed(2)}, eu = normalize(cameraPosition - vMundo);
           vec3 nG = inverseTransformDirection(nonPerturbedNormal, viewMatrix), nD = inverseTransformDirection(normal, viewMatrix), nF = ${chao ? 'nG' : 'vec3(0., 0., 1.)'};

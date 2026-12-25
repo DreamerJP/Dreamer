@@ -75,18 +75,17 @@ function copo(mat, cheio) {
 const FORMAS = {
   async limiar(f, m, [criado]) {
     const g = new T.Group(), topo = .617; g.position.z = .32; g.add(criado); criado.rotation.y = .06;
-    const caixas = Array.from({ length: 5 }, (_, i) => caixa(.050, .076, .022, 0, 0, 0, .002).rotateY(sorte(-.05, .05)).translate(-.212 + i * .0545, topo + .039, .185));
+    const caixas = Array.from({ length: 5 }, (_, i) => caixa(.050, .076, .022, 0, 0, 0, .002).rotateY(sorte(-.05, .05)).translate(-.212 + i * .0545, topo + .039, -.02));
     const remedio = superficie({ chave: 'caixa-remedio', soDepois: true, limpo: '', ruina: `float y = p.y - ${topo.toFixed(3)}, faixa = step(.022, y)*step(y, .038); S.cor = mix(vec3(.46, .45, .41), vec3(.07, .14, .20), faixa)*(.22 + .5*texture(uRuido, p*6.).r); S.rug = .8;` });
-    poe(junta(caixas), remedio, g);
-    // Abajur aceso: a cúpula brilha por conta própria e um halo faz a luz dela na parede.
-    const perfil = pontos => new T.LatheGeometry(pontos.map(([a, b]) => new T.Vector2(a, b)), 36), ax = .125, az = -.03;
+    const fila = poe(junta(caixas), remedio, g);
+    const perfil = pontos => new T.LatheGeometry(pontos.map(([a, b]) => new T.Vector2(a, b)), 36), ax = .125, az = .06;
     poe(metros(perfil([[0, 0], [.058, 0], [.058, .010], [.030, .020], [.014, .05], [.022, .085], [.012, .12], [.007, .20], [0, .20]]).translate(ax, topo, az)), superficie({ chave: 'pe-abajur', soDepois: true, limpo: '', ruina: 'S.cor = vec3(.10, .075, .05)*(.5 + texture(uRuido, p*9.).r); S.rug = .45;' }), g);
     const cupula = new T.Mesh(perfil([[.098, 0], [.060, .130]]).translate(ax, topo + .165, az), superficie({ chave: 'cupula', soDepois: true, side: T.DoubleSide, limpo: '', ruina: 'S.cor = vec3(.30, .24, .16); S.rug = .95;', depois: `{ float y = (vMundo.y - ${(topo + .165).toFixed(3)})/.13; brilho += uAcesa*vec3(1.25, .56, .20)*(.55 + .75*exp(-pow((y - .32)*2.6, 2.)))*(.85 + .3*texture(uRuido, vMundo*11.).r); }` })); g.add(cupula);
-    const halo = new T.Mesh(new T.PlaneGeometry(1.7, 1.7).translate(ax, topo + .22, -.27), new T.ShaderMaterial({ uniforms: { uAcesa: u.uAcesa }, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'varying vec2 q; void main(){ q = uv - .5; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }', fragmentShader: 'varying vec2 q; uniform float uAcesa; void main(){ float d = length(q*vec2(1.15, 1.)); gl_FragColor = vec4(uAcesa*vec3(1., .47, .17)*pow(max(1. - d*2., 0.), 2.6)*.16, 1.); }' })); halo.renderOrder = 3; g.add(halo);
     const cartoes = Array.from({ length: 9 }, (_, i) => new T.BoxGeometry(.085, .0022, .055).rotateY(sorte(-.06, .06)).translate(.125, topo + .002 + i * .0024, .165)); cartoes.push(new T.BoxGeometry(.005, .024, .058).translate(.115, topo + .012, .165));
     poe(junta(cartoes), superficie({ chave: 'cartao', soDepois: true, limpo: '', ruina: 'S.cor = vec3(.42, .38, .30)*(.6 + .6*texture(uRuido, p*8.).r); S.rug = .9;' }), g);
-    const v = vidro(), a = copo(v, true), b = copo(v); a.position.set(-.195, topo, -.05); b.position.set(.212, topo, .10); g.add(a, b);
-    return { g, zoom: 2.5 };
+    const v = vidro(), a = copo(v, true), b = copo(v); a.position.set(-.195, topo, -.10); b.position.set(.212, topo, .10); g.add(a, b);
+    const assenta = () => { u.uAbajur.value.set(ax, topo + .225, az).applyMatrix4(g.matrixWorld); u.uTampo.value.setFromObject(criado); u.uFila.value.setFromObject(fila); };
+    return { g, zoom: 2.5, assenta };
   },
   async relogio(f) { return { g: presoNaParede(f, { w: .16, h: .27, tipo: 'recibo', tom: '#d8d2c4', giro: -.07, dobra: .03, fitas: [0] }, 1.50), zoom: 3.2 }; },
   async corredor(f, m, [fone]) { const g = new T.Group(); g.position.set(0, 1.0, .125); fone.scale.setScalar(1.12); g.add(fone); return { g, zoom: 2.3 }; },
@@ -136,9 +135,9 @@ export async function montaObjetos(textos, m, modelo) {
     // Sem o modelo do objeto, o texto continua no corredor como folha na parede.
     const modelos = await abreModelos(nomes).catch(erro => { console.error(erro); return null; });
     modelos?.forEach((o, i) => veste(o, `m-${nomes[i]}`, m, { tom: TOM[nomes[i]][0], gasto: TOM[nomes[i]][1], ruina: TOM[nomes[i]][2] }));
-    const { g, zoom, foco } = FORMAS[f.id] && modelos ? await FORMAS[f.id](f, m, modelos, modelo) : { g: presoNaParede(f, { w: .28, h: .38, tipo: f.tipo === 'registro' ? 'maquina' : 'carta' }, 1.45), zoom: 2.8 };
+    const { g, zoom, foco, assenta } = FORMAS[f.id] && modelos ? await FORMAS[f.id](f, m, modelos, modelo) : { g: presoNaParede(f, { w: .28, h: .38, tipo: f.tipo === 'registro' ? 'maquina' : 'carta' }, 1.45), zoom: 2.8 };
     g.traverse(o => { if (o.isMesh) o.receiveShadow = true; if (o.isMesh && !o.material.transparent) o.castShadow = true; });
-    const raiz = new T.Group(); raiz.visible = false; raiz.add(g); raiz.position.x = PERCURSO[0] + f.at * (PERCURSO[1] - PERCURSO[0]); cena.add(raiz); raiz.updateMatrixWorld(true);
+    const raiz = new T.Group(); raiz.visible = false; raiz.add(g); raiz.position.x = PERCURSO[0] + f.at * (PERCURSO[1] - PERCURSO[0]); cena.add(raiz); raiz.updateMatrixWorld(true); assenta?.();
     const alcance = new T.Box3().setFromObject(raiz), nele = new T.Box3().setFromObject(foco ?? raiz), meio = nele.getCenter(new T.Vector3());
     return { f, raiz, alcance, meio, base: nele.min.y, zoom };
   }));
