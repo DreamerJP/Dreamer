@@ -196,266 +196,67 @@
       z-index: 1;
     }
 
-    .hero {
+    .topo { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px 40px; align-items: end; margin: 44px 0 48px; }
+    .frase { font: 500 clamp(28px, 3.6vw, 50px)/1.24 var(--font-display); letter-spacing: -0.03em; color: var(--text-2); }
+    .frase .junto { white-space: nowrap; }
+    .frase strong { font-weight: 600; color: var(--text-1); }
+
+    .pick {
       position: relative;
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      margin-top: 24px;
-      margin-bottom: 40px;
-      min-height: 420px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 48px;
-      isolation: isolate;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url("./Assets/Musicas/musicas_background.jpg");
-      background-size: cover;
-      background-position: center;
-      z-index: -3;
-      transform: scale(1.05);
-      filter: saturate(0.9);
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      background: linear-gradient(180deg,
-          rgba(7,7,13,0.72) 0%, rgba(7,7,13,0.85) 60%, rgba(7,7,13,0.98) 100%);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: var(--holo);
-      z-index: 1;
-      filter: saturate(1.4);
-    }
-
-    .hero-glow {
-      position: absolute;
-      top: -100px; left: 50%;
-      transform: translateX(-50%);
-      width: 600px; height: 400px;
-      background: var(--holo);
-      filter: blur(120px) saturate(1.2);
-      opacity: 0.22;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(44px, 6.4vw, 88px);
-      font-weight: 600;
-      line-height: 0.95;
-      letter-spacing: -0.04em;
+      display: inline-block;
+      max-width: calc(100% - 3em);
+      white-space: normal;
       color: var(--text-1);
-      margin-bottom: 18px;
+      background: linear-gradient(90deg, #ff6db5, #b69cff, #6dd4ff, #84ffd1) 0 100% / 100% 2px no-repeat;
+      transition: background-size 0.2s ease;
     }
 
-    .hero h1 .holo-text {
-      background: var(--holo);
-      background-size: 200% 200%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: holo-shift 8s ease-in-out infinite;
-      filter: saturate(1.3);
+    .pick::after { content: ""; display: inline-block; width: 0.34em; height: 0.34em; margin: 0 0.12em 0.16em 0.26em; border: solid var(--text-3); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: border-color 0.2s ease; }
+
+    @media (hover: hover) {
+      .pick:is(:hover, :has(:focus-visible)) { background-size: 100% 4px; }
+      .pick:is(:hover, :has(:focus-visible))::after { border-color: var(--text-1); }
     }
 
-    @keyframes holo-shift {
-      0%, 100% { background-position: 0% 50%; }
-      50%      { background-position: 100% 50%; }
+    .pick.on span { background: linear-gradient(90deg, #ff8fc6, #c3aeff, #84dcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font: 500 16px var(--font-ui); letter-spacing: 0; }
+    .pick option { background: var(--bg-2); color: var(--text-1); }
+
+    @supports (appearance: base-select) {
+      @media (hover: hover) {
+        .pick select, .pick ::picker(select) { appearance: base-select; }
+        .pick ::picker(select) { max-height: min(420px, 60vh); min-width: 200px; margin-top: 10px; padding: 6px; border: 1px solid var(--border-default); border-radius: var(--radius-md); background: var(--bg-2); box-shadow: var(--shadow-3); color-scheme: dark; scrollbar-width: thin; }
+        .pick option { padding: 8px 12px; border-radius: var(--radius-sm); background: none; font-size: 15px; color: var(--text-2); }
+        .pick option:is(:hover, :focus-visible) { outline: none; background: var(--bg-3); color: var(--text-1); }
+        .pick option:checked { color: var(--accent); }
+        .pick option::checkmark { display: none; }
+      }
     }
 
-    .hero p {
-      font-size: 17px;
-      color: var(--text-2);
-      max-width: 580px;
-      margin-bottom: 36px;
-    }
+    .clear { margin: -10px 0; padding: 10px 0 10px 10px; border: none; background: none; color: var(--text-2); font: 500 max(16px, 0.5em) var(--font-display); letter-spacing: -0.01em; cursor: pointer; transition: color 0.15s ease; }
+    .clear:is(:hover, :focus-visible) { outline: none; color: var(--text-1); }
 
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-      align-items: end;
-    }
-
-    .filters {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .chip {
-      padding: 7px 14px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border-default);
-      color: var(--text-2);
-      border-radius: 999px;
-      font-family: var(--font-ui);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: color .15s, background .15s, border-color .15s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .chip:hover { color: var(--text-1); border-color: var(--border-strong); }
-
-    .chip.active {
-      background: var(--text-1);
-      color: var(--bg-0);
-      border-color: var(--text-1);
-    }
-
-    .chip .count {
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      opacity: 0.7;
-    }
-
-    .chip.active .count { opacity: 0.6; }
-
-    .input-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .field {
-      position: relative;
-      display: flex;
-      align-items: center;
-      flex: 1 1 200px;
-      min-width: 0;
-    }
-
-    .field:has(input) { flex: 2 1 280px; }
-
-    .field input,
-    .field select {
+    .field input {
       padding: 10px 14px;
-      background: rgba(255,255,255,0.05);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-default);
       border-radius: 10px;
       color: var(--text-1);
       font-family: var(--font-ui);
       font-size: 13px;
-      transition: border-color .15s, background .15s;
+      transition: border-color 0.15s ease, background 0.15s ease;
       height: 40px;
       width: 100%;
-      min-width: 0;
-    }
-
-
-
-    .field .field-icon {
-      position: absolute;
-      left: 12px;
-      width: 16px;
-      height: 16px;
-      color: var(--text-3);
-      pointer-events: none;
     }
 
     .field input::placeholder { color: var(--text-3); }
+    .field input:focus { outline: none; border-color: var(--accent); background: rgba(255, 255, 255, 0.08); }
 
-    .field input:focus,
-    .field select:focus {
-      outline: none;
-      border-color: var(--accent);
-      background: rgba(255,255,255,0.08);
-    }
-
-    .field select {
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='none' stroke='%236f6f80' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      padding-right: 30px;
-    }
-
-    .field select option { background: var(--bg-1); color: var(--text-1); }
-
-    .stats {
-      display: flex;
-      gap: 32px;
-      padding: 18px 24px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      backdrop-filter: blur(10px);
-    }
-
-    .stat { display: flex; flex-direction: column; gap: 2px; }
-
-    .stat-value {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 600;
-      line-height: 1;
-      color: var(--text-1);
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-3);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-      gap: 16px;
-    }
-
-    .section-head-left {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .section-meta {
-      font-size: 13px;
-      color: var(--text-3);
-      font-variant-numeric: tabular-nums;
-    }
+    #sectionActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    #sectionActions:empty { display: none; }
+    .topo.artist-open { justify-items: end; margin: 28px 0 0; }
+    .topo.artist-open .frase { display: none; }
+    .topo.artist-open > div { grid-column: 1 / -1; width: min(260px, 100%); }
 
     .btn {
       display: inline-flex;
@@ -1754,23 +1555,13 @@
       }
     }
 
-    @media (min-width: 769px) and (max-width: 1100px) {
-      .stats { gap: 20px; padding: 16px 20px; }
-      .field, .field:has(input) { flex: 1 1 150px; }
-    }
-
     @media (max-width: 768px) {
       .container { padding: 80px 16px 32px; }
 
-      .hero { padding: 20px 18px; min-height: 0; margin-bottom: 28px; }
-      .hero h1 { font-size: 26px; line-height: 1.15; margin-bottom: 14px; }
-      .hero h1 br, .hero p, .stats { display: none; }
-      .controls { grid-template-columns: minmax(0, 1fr); }
-      .filters { gap: 10px; }
-      .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-      .chip { flex-shrink: 0; }
-      .field { flex: 1 1 90px; }
-      .field:first-child { flex-basis: 100%; }
+      .topo { grid-template-columns: minmax(0, 1fr); margin: 16px 0 28px; }
+      .frase { font-size: min(28px, 7.4vw); }
+      .topo.artist-open { margin: 12px 0 20px; }
+      .topo.artist-open > div { width: 100%; }
 
       .nav:has(.nav-links.open) { background: var(--bg-0); }
       .nav:has(.nav-links.open)::before { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 100vh; }
@@ -1996,61 +1787,28 @@
   </nav>
 
   <main class="container" id="mainContainer">
-    <section class="hero" id="heroSection">
-      <div class="hero-bg"></div>
-      <div class="hero-overlay"></div>
-      <div class="hero-glow"></div>
-
-      <h1>
-        Minha trilha sonora<br />
-        <span class="holo-text">pessoal</span>.
+    <header class="topo" id="topo">
+      <h1 class="frase">
+        <span id="browseSentence"><strong id="artistCount"></strong> <span class="pick"><span aria-hidden="true">artistas e trilhas</span><select id="categorySelect" aria-label="Categoria" disabled>
+          <option value="todos">artistas e trilhas</option>
+        </select></span>,
+        <span class="junto"><span class="pick"><span aria-hidden="true">na ordem padrão</span><select id="sortSelect" aria-label="Ordem" disabled>
+          <option value="default">na ordem padrão</option>
+          <option value="name">de A a Z</option>
+          <option value="name-desc">de Z a A</option>
+          <option value="count">com mais faixas primeiro</option>
+          <option value="count-asc">com menos faixas primeiro</option>
+        </select></span>.</span></span>
+        <span id="searchSentence" hidden></span>
+        <button class="clear" id="clearFilters" type="button" hidden>Limpar</button>
       </h1>
-      <p>Coleção de músicas que ouvi, gostei e mantenho perto. Navegue por artista ou busque qualquer faixa.</p>
-
-      <div class="controls">
-        <div class="filters">
-          <div class="chips" id="categoryChips"></div>
-
-          <div class="input-row">
-            <div class="field">
-              <input type="search" id="searchInput" placeholder="Buscar faixa ou artista…" aria-label="Buscar" autocomplete="off" />
-            </div>
-            <div class="field">
-              <select id="sortSelect" aria-label="Ordenar por">
-                <option value="default">Ordenação padrão</option>
-                <option value="name">Nome (A→Z)</option>
-                <option value="name-desc">Nome (Z→A)</option>
-                <option value="count">Mais faixas</option>
-                <option value="count-asc">Menos faixas</option>
-              </select>
-            </div>
-          </div>
+      <div>
+        <div class="field">
+          <input type="search" id="searchInput" placeholder="Buscar faixa ou artista…" aria-label="Buscar" autocomplete="off" />
         </div>
-
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-value" id="statArtists">0</div>
-            <div class="stat-label">Artistas</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value" id="statTracks">0</div>
-            <div class="stat-label">Faixas</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value" id="statHours">0h</div>
-            <div class="stat-label">Duração</div>
-          </div>
-        </div>
+        <div id="sectionActions"></div>
       </div>
-    </section>
-
-    <div class="section-head" id="sectionHead">
-      <div class="section-head-left">
-        <h2 class="section-title" id="sectionTitle">Coleção</h2>
-        <span class="section-meta" id="sectionMeta">—</span>
-      </div>
-      <div id="sectionActions"></div>
-    </div>
+    </header>
 
     <div id="content">
       <div class="loading">
@@ -2223,18 +1981,6 @@
       img.replaceWith(ph);
     };
 
-    const estimateLibraryHours = (artists) => {
-      let mp3 = 0, flac = 0;
-      for (const a of artists) {
-        for (const f of a.files) {
-          if (/\.flac$/i.test(f)) flac++; else mp3++;
-        }
-      }
-      // Médias: mp3 ~3.5 min, flac ~4 min
-      const minutes = mp3 * 3.5 + flac * 4;
-      return Math.round(minutes / 60);
-    };
-
     const STORAGE_KEY = 'dreamer.musicas.prefs.v1';
     const Prefs = {
       load() {
@@ -2293,8 +2039,7 @@
         const data = await res.json();
         State.raw = data.musicas || data;
         buildArtistsModel();
-        renderCategoryChips();
-        renderStats();
+        populateCategories();
         openFromUrl();
       } catch (err) {
         console.error('Falha ao carregar biblioteca:', err);
@@ -2332,18 +2077,47 @@
       });
     }
 
-    function renderCategoryChips() {
-      const counts = { todos: State.artists.length };
-      for (const a of State.artists) counts[a.category] = (counts[a.category] || 0) + 1;
+    const CATEGORIES = {
+      todos: ['artista ou trilha', 'artistas e trilhas'],
+      artistas: ['artista', 'artistas'],
+      trilhas: ['trilha sonora', 'trilhas sonoras'],
+      coletanea: ['coletânea', 'coletâneas'],
+    };
 
-      const labels = { todos: 'Todos', artistas: 'Artistas', trilhas: 'Trilhas', coletanea: 'Coletânea' };
-      const order  = ['todos', 'artistas', 'trilhas', 'coletanea'].filter(c => counts[c]);
+    function populateCategories() {
+      const sel = $('categorySelect');
+      sel.length = 1;
+      for (const [value, names] of Object.entries(CATEGORIES).slice(1)) {
+        if (State.artists.some(a => a.category === value)) sel.add(new Option(names[1], value));
+      }
+      sel.value = State.currentCategory;
+      if (!sel.value) sel.value = State.currentCategory = 'todos';
+    }
 
-      $('categoryChips').innerHTML = order.map(c => `
-        <button class="chip${c === State.currentCategory ? ' active' : ''}" data-cat="${c}" type="button">
-          ${labels[c]} <span class="count">${counts[c]}</span>
-        </button>
-      `).join('');
+    function setSentence(view, count = 0) {
+      $('topo').classList.toggle('artist-open', view === 'artist');
+      $('browseSentence').hidden = view === 'search';
+      $('searchSentence').hidden = view !== 'search';
+      if (view === 'search') {
+        $('searchSentence').innerHTML = `<strong>${count || 'Nenhuma'}</strong> ${count < 2 ? 'faixa' : 'faixas'} com “${escapeHtml(State.searchQuery)}”.`;
+      } else if (view === 'home') {
+        $('artistCount').textContent = count;
+        const cat = $('categorySelect'), sort = $('sortSelect');
+        cat.previousElementSibling.textContent = CATEGORIES[State.currentCategory][count === 1 ? 0 : 1];
+        sort.previousElementSibling.textContent = sort.selectedOptions[0].textContent;
+        cat.parentElement.classList.toggle('on', State.currentCategory !== 'todos');
+        sort.parentElement.classList.toggle('on', State.currentSort !== 'default');
+        cat.disabled = sort.disabled = false;
+      }
+      $('clearFilters').hidden = view !== 'search' && State.currentCategory === 'todos' && State.currentSort === 'default';
+    }
+
+    function clearFilters() {
+      State.searchQuery = $('searchInput').value = '';
+      State.currentCategory = $('categorySelect').value = 'todos';
+      State.currentSort = $('sortSelect').value = 'default';
+      Prefs.save({ category: 'todos', sort: 'default' });
+      applyView();
     }
 
     function getFilteredArtists() {
@@ -2365,8 +2139,6 @@
       else renderHome();
     }
 
-    const isHome = () => !State.searchQuery && !State.currentArtistKey;
-
     function openFromUrl() {
       let key = null;
       try { key = decodeURIComponent(location.hash.match(/#artist=([^&]+)/)?.[1] ?? ''); } catch { /* endereço malformado: abre a lista */ }
@@ -2376,25 +2148,13 @@
       applyView();
     }
 
-    function renderStats() {
-      const totalArtists = State.artists.length;
-      const totalTracks  = State.artists.reduce((sum, a) => sum + a.count, 0);
-      const hours        = estimateLibraryHours(State.artists);
-
-      $('statArtists').textContent = totalArtists;
-      $('statTracks').textContent  = totalTracks;
-      $('statHours').textContent   = `~${hours}h`;
-    }
-
     function renderHome() {
       State.currentArtistKey = null;
 
       const list = getFilteredArtists();
       const container = $('content');
 
-      $('sectionTitle').textContent = State.currentCategory === 'todos' ? 'Coleção' :
-        ({ artistas: 'Artistas', trilhas: 'Trilhas sonoras', coletanea: 'Coletânea' })[State.currentCategory];
-      $('sectionMeta').textContent = `${list.length} ${list.length === 1 ? 'artista' : 'artistas'}`;
+      setSentence('home', list.length);
       $('sectionActions').innerHTML = `
         <button class="btn btn-ghost" id="shuffleAllBtn" type="button">
           <svg class="icon icon-stroke"><use href="#i-shuffle"/></svg> Tocar tudo aleatório
@@ -2460,8 +2220,7 @@
 
       State.currentArtistKey = key;
 
-      $('sectionTitle').textContent = '';
-      $('sectionMeta').textContent  = '';
+      setSentence('artist');
       $('sectionActions').innerHTML = '';
 
       const tracks = artist.files.map((url, i) => {
@@ -2569,8 +2328,7 @@
         }
       }
 
-      $('sectionTitle').textContent = 'Resultados';
-      $('sectionMeta').textContent  = `${all.length} ${all.length === 1 ? 'faixa' : 'faixas'} para "${State.searchQuery}"`;
+      setSentence('search', all.length);
       $('sectionActions').innerHTML = all.length
         ? `<button class="btn btn-ghost" id="playSearchBtn" type="button"><svg class="icon"><use href="#i-play"/></svg> Tocar resultados</button>
            <button class="btn btn-ghost" id="queueSearchBtn" type="button" title="Adicionar todos à fila"><svg class="icon icon-stroke"><use href="#i-list-plus"/></svg> À fila</button>`
@@ -3488,18 +3246,15 @@
       $('sortSelect').addEventListener('change', () => {
         State.currentSort = $('sortSelect').value;
         Prefs.save({ sort: State.currentSort });
-        if (isHome()) renderHome();
+        renderHome();
       });
 
-      $('categoryChips').addEventListener('click', (e) => {
-        const chip = e.target.closest('.chip');
-        if (!chip) return;
-        State.currentCategory = chip.dataset.cat;
+      $('categorySelect').addEventListener('change', () => {
+        State.currentCategory = $('categorySelect').value;
         Prefs.save({ category: State.currentCategory });
-        $$('.chip', $('categoryChips')).forEach(c => c.classList.toggle('active', c === chip));
-        if (isHome()) renderHome();
-        else goHome();
+        renderHome();
       });
+      $('clearFilters').addEventListener('click', clearFilters);
 
       document.addEventListener('keydown', (e) => {
         const tag = (e.target.tagName || '').toLowerCase();
@@ -3692,6 +3447,7 @@
       if (p.sort) {
         State.currentSort = p.sort;
         $('sortSelect').value = p.sort;
+        if (!$('sortSelect').value) $('sortSelect').value = State.currentSort = 'default';
       }
       if (p.category) State.currentCategory = p.category;
       updateVolumeUI();
