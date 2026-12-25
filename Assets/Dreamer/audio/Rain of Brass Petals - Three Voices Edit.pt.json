@@ -1,0 +1,148 @@
+{
+  "tema": "vozes",
+  "linhas": [
+    {
+      "t": 64.11,
+      "fim": 66.28,
+      "texto": "Eu sou o primeiro"
+    },
+    {
+      "t": 67.02,
+      "fim": 69.65,
+      "texto": "Uma sombra no fim"
+    },
+    {
+      "t": 69.72,
+      "fim": 73.45,
+      "texto": "Do corredor"
+    },
+    {
+      "t": 76.52,
+      "fim": 79.47,
+      "texto": "Eu giro o carrossel"
+    },
+    {
+      "t": 80.29,
+      "fim": 84.75,
+      "texto": "As risadas se afastam"
+    },
+    {
+      "t": 85.32,
+      "fim": 89.44,
+      "texto": "Meu dedo em seus lábios"
+    },
+    {
+      "t": 90.35,
+      "fim": 94.85,
+      "texto": "Roubei algo precioso"
+    },
+    {
+      "t": 117,
+      "fim": 119.8,
+      "texto": "Agora me deito para dormir",
+      "reverso": true,
+      "canto": 5
+    },
+    {
+      "t": 120,
+      "fim": 122.8,
+      "texto": "Peço ao Senhor que guarde minha alma",
+      "reverso": true,
+      "canto": 5
+    },
+    {
+      "t": 123,
+      "fim": 125.8,
+      "texto": "Se eu morrer antes de acordar",
+      "reverso": true,
+      "canto": 5
+    },
+    {
+      "t": 126,
+      "fim": 128.8,
+      "texto": "Peço ao Senhor que leve minha alma",
+      "reverso": true,
+      "canto": 5
+    },
+    {
+      "t": 151.4,
+      "fim": 155.34,
+      "texto": "Eu sou o segundo"
+    },
+    {
+      "t": 156.58,
+      "fim": 160.48,
+      "texto": "Sozinho em uma multidão sem face"
+    },
+    {
+      "t": 161.5,
+      "fim": 164.33,
+      "texto": "Alguém preso"
+    },
+    {
+      "t": 164.73,
+      "fim": 167.05,
+      "texto": "Em sonhos sem cor"
+    },
+    {
+      "t": 167.46,
+      "fim": 171.66,
+      "texto": "Eu grito para acordar"
+    },
+    {
+      "t": 172.39,
+      "fim": 178.36,
+      "texto": "Minha voz se afoga sob a terra"
+    },
+    {
+      "t": 178.41,
+      "fim": 182.24,
+      "texto": "Somente os mortos podem me ouvir"
+    },
+    {
+      "t": 182.18,
+      "fim": 186.34,
+      "texto": "E me ver"
+    },
+    {
+      "t": 237.86,
+      "fim": 240.4,
+      "texto": "Eu sou o terceiro"
+    },
+    {
+      "t": 241.02,
+      "fim": 243.02,
+      "texto": "O mestre"
+    },
+    {
+      "t": 243.56,
+      "fim": 247.48,
+      "texto": "Sentinela da vigília"
+    },
+    {
+      "t": 249.67,
+      "fim": 252.93,
+      "texto": "Seguro a verdade como uma tocha"
+    },
+    {
+      "t": 253.36,
+      "fim": 257.82,
+      "texto": "Sombras tremem diante de mim"
+    },
+    {
+      "t": 260.39,
+      "fim": 263.05,
+      "texto": "Sob as pálpebras, os olhos seguem"
+    },
+    {
+      "t": 262.96,
+      "fim": 265.15,
+      "texto": "O fio do pensamento"
+    },
+    {
+      "t": 265.18,
+      "fim": 271.55,
+      "texto": "Até que o silêncio acabe"
+    }
+  ]
+}

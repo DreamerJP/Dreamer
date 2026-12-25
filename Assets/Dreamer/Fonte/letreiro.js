@@ -71,7 +71,7 @@ export const folhaLivre = () => { const f = folhas[1 - atual]; f.pressa = f.some
 
 export function escrevePagina(blocos, { tema, espelhado, x: cx, y: cy, largura, altura, corpo }) {
   folhas[atual].alvo = 1; atual = 1 - atual;
-  const f = folhas[atual], folga = corpo * 1.1, largo = Math.max(largura + folga * 2, (altura + corpo * (espelhado ? 3 : 1)) * W / H), escala = W / largo, px = corpo * escala, dir = tema === 'vozes' ? .5 : .06;
+  const f = folhas[atual], folga = corpo * 1.1, largo = Math.max(largura + folga * 2, (altura + corpo) * W / H), escala = W / largo, px = corpo * escala, dir = tema === 'vozes' ? .5 : .06;
   x.save(); x.setTransform(1, 0, 0, 1, 0, f.topo); x.beginPath(); x.rect(0, 0, W, H); x.clip(); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
   x.font = `${px}px ${FONTES[tema] ?? FONTES.carta}${RESERVA}`; x.textBaseline = 'middle';
   const total = blocos.flat().length, passo = px * (ENTRELINHA[tema] ?? ENTRELINHA.carta), margem = (W - largura * escala) / 2;
@@ -85,7 +85,7 @@ export function escrevePagina(blocos, { tema, espelhado, x: cx, y: cy, largura, 
       for (const ch of l) {
         const lc = x.measureText(ch).width, meio = esq + lc / 2, ordem = x.createLinearGradient(x0 - meio, 0, x0 + w - meio, 0); esq += lc; if (ch === ' ') continue;
         ordem.addColorStop(0, `rgb(${CONTORNO},${antes / soma * 255},${azul})`); ordem.addColorStop(1, `rgb(${CONTORNO},${(antes + w) / soma * 255},${azul})`);
-        letras.push({ ch, lc, ordem, x: meio, y: y + (Math.random() - .5) * px * .07, gira: (Math.random() - .5) * .06, escorre: espelhado && Math.random() < .3 ? px * (.3 + Math.random() * 1.1) : 0, onde: lc * (Math.random() * .6 - .3) });
+        letras.push({ ch, lc, ordem, x: meio, y: y + (Math.random() - .5) * px * .07, gira: (Math.random() - .5) * .06 });
       }
       antes += w; y += passo;
     }
@@ -97,13 +97,11 @@ export function escrevePagina(blocos, { tema, espelhado, x: cx, y: cy, largura, 
   });
   // Desenhar e enviar a página toda de uma vez trava um quadro. As letras e depois as faixas da imagem vão aos poucos, e a escrita começa no fim.
   // Ler um ponto do quadro obriga o navegador a desenhar na hora; sem isso ele junta tudo no envio.
-  tarefas = [...cada('source-over', ({ ch, lc, ordem, escorre, onde }) => {
-    x.lineWidth = px * .26; x.lineJoin = 'round'; x.fillStyle = x.strokeStyle = ordem; x.strokeText(ch, -lc / 2, 0); x.fillText(ch, -lc / 2, 0); if (escorre) x.fillRect(onde - px * .08, 0, px * .2, escorre + px * .08);
-  }), ...cada('lighter', ({ ch, lc, escorre, onde }) => {
+  tarefas = [...cada('source-over', ({ ch, lc, ordem }) => {
+    x.lineWidth = px * .26; x.lineJoin = 'round'; x.fillStyle = x.strokeStyle = ordem; x.strokeText(ch, -lc / 2, 0); x.fillText(ch, -lc / 2, 0);
+  }), ...cada('lighter', ({ ch, lc }) => {
     x.fillStyle = '#f00'; x.fillText(ch, -lc / 2, 0);
     if (tema === 'vozes') { x.globalAlpha = .35; x.fillText(ch, -lc / 2 + px * .02, px * .02); x.globalAlpha = 1; }
-    // Tinta que escorre de algumas letras.
-    if (escorre) { const d = x.createLinearGradient(0, 0, 0, escorre); d.addColorStop(0, '#d00'); d.addColorStop(1, '#300'); x.fillStyle = d; x.fillRect(onde, 0, px * .045, escorre); }
   }), ...Array.from({ length: FAIXAS }, (_, i) => () => {
     const alto = H / FAIXAS, faixa = new T.DataTexture(x.getImageData(0, f.topo + i * alto, W, alto).data, W, alto);
     gl.copyTextureToTexture(faixa, imagem, null, new T.Vector2(0, f.topo + i * alto));

@@ -5,7 +5,7 @@ import { andaEscrita, apagaEscrita, diagrama, escrevePagina, escreveVerso, folha
 const PASTA = new URL('./audio/', import.meta.url).href, VOLUME = .5, ENTRADA = 1600, RECUO = .6, RESPIRO = 3;
 const FAIXAS = [
   { arquivo: 'Letter - From the Lost Days.mp3', letra: 'Letter - From the Lost Days.json', traducao: 'Letter - From the Lost Days.pt.json', inicio: 22 },
-  { arquivo: 'Rain of Brass Petals - Three Voices Edit.mp3', letra: 'Rain of Brass Petals - Three Voices Edit.json', inicio: 52 }
+  { arquivo: 'Rain of Brass Petals - Three Voices Edit.mp3', letra: 'Rain of Brass Petals - Three Voices Edit.json', traducao: 'Rain of Brass Petals - Three Voices Edit.pt.json', inicio: 52 }
 ];
 const endereco = nome => PASTA + encodeURIComponent(nome);
 
@@ -37,23 +37,23 @@ const TETO = 2.74;
 /* Procura parede livre à vista. "vista" traz o centro da tela, onde ela vai parar, a meia largura e os retângulos que cortariam a letra: portas, ventilador, arandelas e objetos.
    Quando nada livre cabe ao lado, a página estreita, encurta ou sobe para cima das portas. */
 function ondeEscrever(versos, vista, espelhado) {
-  const estreita = vista.meia < 1.5, corpo = (tema === 'vozes' ? .130 : .215) * (estreita ? .74 : 1) * (espelhado ? 1.15 : 1), cheia = estreita ? vista.meia * 2 - .5 : espelhado ? 3.4 : 3.2;
+  const letra = espelhado ? 'carta' : tema, estreita = vista.meia < 1.5, corpo = (letra === 'vozes' ? .130 : .215) * (estreita ? .74 : 1), cheia = estreita ? vista.meia * 2 - .5 : espelhado ? 3.4 : 3.2;
   // Com o celular em pé, a porta e a arandela só deixam livre uma coluna: a letra diminui para caber nela. À direita desce o fio que marca o andamento da música.
-  const tamanhos = [[1, 1], [.8, 1], [.64, 1], ...(estreita ? [[.46, .76], [.46, .64]] : [])], peso = estreita ? 90 : 30, borda = estreita ? .12 : .2, fio = estreita ? .13 : 0;
+  const tamanhos = [[1, 1], [.8, 1], [.64, 1], ...(estreita ? [[.46, .76], [.46, .64]] : [])], peso = estreita ? 90 : 30, borda = estreita ? .12 : .2, fio = estreita ? .13 : .25;
   let melhor = null, custo = 1e9;
   for (const [parte, reduz] of tamanhos) for (const linhas of [6, 3]) {
-    const d = diagrama(versos, tema, cheia * parte, corpo * reduz, linhas), folga = Math.max(0, vista.meia - d.largura / 2 - borda);
+    const d = diagrama(versos, letra, cheia * parte, corpo * reduz, linhas), folga = Math.max(0, vista.meia - d.largura / 2 - borda);
     for (const y of [1.6, 1.75, 1.95, TETO - d.altura / 2]) for (let k = -16; k <= 16; k++) {
       const x = vista.vai + (k > 0 ? Math.max(0, folga - fio) : folga) * k / 16, [a, b, c, e] = [x - d.largura / 2 - .06, x + d.largura / 2 + .06, y - d.altura / 2, y + d.altura / 2];
       const cobre = vista.ocupado.reduce((s, o) => s + Math.max(0, Math.min(b, o[1]) - Math.max(a, o[0])) * Math.max(0, Math.min(e, o[3]) - Math.max(c, o[2])), (b - a) * Math.max(0, e - TETO));
-      const n = cobre * peso + Math.abs(x - vista.vai) * .22 + (1 - parte) * 1.2 + (1 - reduz) * 1.5 + Math.abs(y - 1.7) * .9 + (linhas < 6 ? .5 : 0); if (n < custo) { custo = n; melhor = { ...d, x, y, corpo: corpo * reduz }; }
+      const n = cobre * peso + Math.abs(x - vista.vai) * .22 + (1 - parte) * 1.2 + (1 - reduz) * 1.5 + Math.abs(y - 1.7) * .9 + (linhas < 6 ? .5 : 0); if (n < custo) { custo = n; melhor = { ...d, tema: letra, x, y, corpo: corpo * reduz }; }
     }
   }
   return melhor;
 }
 function abrePagina(b, i, vista) {
   const lugar = ondeEscrever(b.linhas.slice(i).map(l => l.texto), vista, b.espelhado);
-  escrevePagina(lugar.blocos, { ...lugar, tema, espelhado: b.espelhado });
+  escrevePagina(lugar.blocos, { ...lugar, espelhado: b.espelhado });
   pagina = { de: i, ate: i + lugar.blocos.length, esq: lugar.x - lugar.largura / 2, dir: lugar.x + lugar.largura / 2 };
 }
 let vistaAtual = null;
