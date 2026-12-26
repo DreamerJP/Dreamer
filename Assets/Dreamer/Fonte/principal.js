@@ -1,12 +1,14 @@
 import * as T from 'three';
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
-import { abreLuz, APAGAO, FIM, FIM_DA_MUDANCA, PASTA, PERCURSO, aproxima, assaEscamas, camera, cena, frenteEm, gl, leve, limita, material, opcao, respira, semMovimento, suaviza, tela, u } from './base.js';
+import { abreLuz, ALEM, APAGAO, FIM, FIM_DA_MUDANCA, PASTA, PERCURSO, QUARTO, ULTIMO, aproxima, assaEscamas, camera, cena, frenteEm, gl, leve, limita, material, opcao, respira, semMovimento, suaviza, tela, u } from './base.js';
 import { desenha, ensaia, espelho, final, medeImagem } from './imagem.js';
+import { uFresta, uLanterna } from './fresta.js';
 import { apagaEscrita, carregaFontes, escrevePagina, escreveVerso } from './letreiro.js';
 import { adiantaObjetos, espelhoEmbacado, montaObjetos } from './objetos.js';
-import { andaPagina, avisaRapido, disponivel, estado, medeCorda, montaPagina, toque } from './pagina.js';
-import { ATE, DE, PORTAS, PORTAS_FUNDO, VENTILADOR, montaParede, montaPisoETeto } from './parede.js';
-import { ARANDELAS, FIXOS, abreModelos, adiantaMoveis, completaPecas, montaPecas } from './pecas.js';
+import { andaPagina, avisaRapido, disponivel, estado, medeCorda, montaPagina, toque, tudoLido } from './pagina.js';
+import { ATE, DE, PORTAS, PORTAS_FUNDO, TRECHOS, VENTILADOR, montaParede, montaPisoETeto } from './parede.js';
+import { ARANDELAS, FIXOS, abreModelos, adiantaMoveis, completaPecas, montaPecas, montaQuarto } from './pecas.js';
+import { montaPorta } from './porta.js';
 import { montaParticulas, mostraParticulas, particulas } from './particulas.js';
 import { andaSom, faixaDeTeste, retoma, busca } from './som.js';
 import { comInteiras, soLimpo, voltaInteiras } from './superficie.js';
@@ -42,12 +44,12 @@ function levaLuzes(x) {
     if (f) { fundo.position.set(VENTILADOR.x - .25, 2.25, -1.05); fundo.target.position.set(VENTILADOR.x + .1, .55, 1.4); } else { fundo.position.set(1.4, 2.7, -3.3); fundo.target.position.set(-.5, .3, -1.6); }
   }
 }
-const LUMINARIAS = 1.6, ARANDELA = 9.5;
+const LUMINARIAS = 1.6, ARANDELA = 9.5, FRESTA = 4.8;
 let pecas, objetos = [], piso, inicio = null, assentou = false, anterior = 0, comeco = 0;
 const mira = new T.Vector2(.1, .1), olhar = new T.Vector2(.1, .1), raio = new T.Raycaster(), planoMira = new T.Plane(new T.Vector3(0, 0, 1), -.1), ponto = new T.Vector3(), alvo = new T.Vector3(0, 1.3, 0);
 let destino = 0, lugar = 0, passo = 0, ritmo = 4.2, porta = 0, trocou = false, viagem = null;
 const ESPERA = .35, LONGE = 8.5, OLHO = 1.5, MEIO = 1.35, limites = [0, 0];
-let meia = 3, foco = 0, focado = null;
+let meia = 3, foco = 0, focado = null, alem, trancada, revelado = false, clareia = 0;
 
 // Anda em velocidade constante, com arranque e freada curtos; a roda só diz até onde ir.
 const ARRANQUE = 16, FREIO = 10;
@@ -73,8 +75,8 @@ const naTela = new T.Vector3();
 function projeta() {
   camera.updateProjectionMatrix(); const e = camera.projectionMatrix.elements; e[9] = (MEIO - OLHO) * e[5] / LONGE;
   if (foco > 0 && focado) {
-    const k = suaviza(0, 1, foco), perto = camera.aspect < 1 ? 1.15 + (focado.zoom - 1) * .62 : focado.zoom, s = 1 + (perto - 1) * k; naTela.copy(focado.meio).applyMatrix4(camera.matrixWorldInverse).applyMatrix4(camera.projectionMatrix);
-    const tx = k * ((camera.aspect < 1 ? 0 : -.46) - s * naTela.x), ty = k * ((camera.aspect < 1 ? .52 : .02) - s * naTela.y);
+    const k = suaviza(0, 1, foco), perto = camera.aspect < 1 ? focado.emPe ?? 1.15 + (focado.zoom - 1) * .62 : focado.zoom, s = 1 + (perto - 1) * k; naTela.copy(focado.meio).applyMatrix4(camera.matrixWorldInverse).applyMatrix4(camera.projectionMatrix);
+    const { centro } = focado, tx = k * ((centro || camera.aspect < 1 ? 0 : -.46) - s * naTela.x), ty = k * ((centro ? .08 : camera.aspect < 1 ? .52 : .02) - s * naTela.y);
     for (let c = 0; c < 16; c += 4) { e[c] = s * e[c] + tx * e[c + 3]; e[c + 1] = s * e[c + 1] + ty * e[c + 3]; }
   }
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert(); u.uLente.value = e[5] / 2;
@@ -90,7 +92,7 @@ function mede() {
 }
 // O trecho seguinte só existe em ruína: o corredor se abre para a direita conforme a mudança o alcança.
 function limitaDireita() {
-  const intacto = ATE - Math.min(meia, 7) - INICIO, tudo = Math.min(PERCURSO[1], FIM - meia) - INICIO, frente = u.uFase.value === 2 ? 1e9 : u.uFrente.value;
+  const intacto = ATE - Math.min(meia, 7) - INICIO, tudo = (revelado ? Math.min(ULTIMO, ALEM - meia) : Math.min(PERCURSO[1], FIM - meia)) - INICIO, frente = u.uFase.value === 2 ? 1e9 : u.uFrente.value;
   limites[1] = frente > Math.abs(ATE - u.uOrigem.value.x) + 2 ? tudo : Math.max(intacto, 0);
 }
 
@@ -126,6 +128,7 @@ function atualiza(t, dt) {
   // Os objetos da ruína entram enquanto a luz está toda apagada.
   if (mudando && q > APAGAO + .15 && !trocou) { trocou = true; pecas.depois.forEach(o => { o.visible = true; }); lampadaLuz.shadow.needsUpdate = fundo.shadow.needsUpdate = true; }
   for (const o of objetos) o.raiz.visible = trocou && disponivel(o.f);
+  if (!revelado && trocou && !estado.aberto && tudoLido()) { revelado = true; alem.revela(); }
   limitaDireita();
 
   const apagado = mudando && q > APAGAO && q < APAGAO + ESCURO, depois = mudando && q >= APAGAO + ESCURO, ruina = mudando ? suaviza(APAGAO + .5, APAGAO + 2.6, q) : 0;
@@ -151,7 +154,8 @@ function atualiza(t, dt) {
   olhar.x = aproxima(olhar.x, mira.x, dt, 9); olhar.y = aproxima(olhar.y, mira.y, dt, 9);
   if (estado.aberto) { ponto.set(estado.aberto.meio.x, estado.aberto.meio.y, .1); alvo.lerp(ponto, 1 - Math.exp(-5 * dt)); }
   else if (foco === 0) { raio.setFromCamera(olhar, camera); if (raio.ray.intersectPlane(planoMira, ponto)) alvo.copy(ponto); }
-  lanterna.position.set(x + .75, OLHO - .45, LONGE - .4); lanterna.target.position.copy(alvo);
+  // Quase na altura do olho, a sombra do que está no chão fica escondida atrás de quem a faz: para ler ali, a lanterna desce e vem de lado.
+  const baixa = focado?.centro ? suaviza(0, 1, foco) : 0; lanterna.position.set(x + .75 + 1.45 * baixa, OLHO - .45 - .5 * baixa, LONGE - .4); uLanterna.value.set(...lanterna.position, baixa); lanterna.target.position.copy(alvo);
   const perto = 1 - limita(Math.abs(alvo.x + .2) / 1.1), abre = ruina * (.16 + .95 * suaviza(.1, .9, perto) * suaviza(9, 11, q));
   const era = porta; porta = aproxima(porta, abre, dt, 1.5);
   pecas.folhas[0].rotation.y = -porta * 1.15; pecas.folhas[1].rotation.y = ruina * .035;
@@ -161,8 +165,10 @@ function atualiza(t, dt) {
   const vapor = objetos.find(o => o.f.id === 'espelho'); if (vapor) espelhoEmbacado.value = aproxima(espelhoEmbacado.value, Math.hypot(alvo.x - vapor.meio.x, alvo.y - vapor.meio.y) < .8 ? 1 : 0, dt, .9);
   andaSom(dt, { x, vai: INICIO + destino, meia, ocupado }, semMovimento);
   const achou = andaPagina(dt, { x, meia, alvo, ruina: mudando && q > APAGAO + 2, paraTela, fracao: limita((x - PERCURSO[0]) / (PERCURSO[1] - PERCURSO[0])) });
+  let porPerto = achou;
+  if (revelado) { const p = trancada.anda(dt, { x, meia, alvo, paraTela }); porPerto ??= p.perto; clareia = limita(clareia + dt / 3); uFresta.uLuzQuarto.value.y = FRESTA * suaviza(0, 1, clareia) * volta * p.forca; }
   // No toque não há ponteiro: solto o dedo, a lanterna procura o objeto mais próximo.
-  if (toque && !dedo && achou && !estado.aberto) { naTela.copy(achou.meio).project(camera); mira.set(naTela.x, naTela.y); }
+  if (toque && !dedo && porPerto && !estado.aberto) { naTela.copy(porPerto.meio).project(camera); mira.set(naTela.x, naTela.y); }
 
   particulas.mLuz.value.copy(lanterna.shadow.matrix); particulas.posL.value.copy(lanterna.position); particulas.corL.value.copy(lanterna.color).multiplyScalar(lanterna.intensity * .04);
   particulas.corLampada.value.copy(lampadaLuz.color).multiplyScalar(lampadaLuz.intensity * .05); particulas.cookie.value = lanterna.map;
@@ -172,7 +178,7 @@ let ocupado = [];
 
 const imagem = () => desenha({ lanterna, lampada: lampadaLuz, escondidos: [piso] });
 if (opcao('mede') !== null) {
-  window.obj = { cena, lanterna, u, particulas, final, camera, fundo, estado, busca, faixa: faixaDeTeste, escrevePagina, escreveVerso, apagaEscrita, objetos: () => objetos, vai: x => { destino = lugar = limita(x - INICIO, ...limites); }, onde: () => ({ x: INICIO + lugar, limites, foco }) };
+  window.obj = { cena, lanterna, u, particulas, final, camera, fundo, estado, busca, porta: () => trancada.teste(), faixa: faixaDeTeste, escrevePagina, escreveVerso, apagaEscrita, objetos: () => objetos, vai: x => { destino = lugar = limita(x - INICIO, ...limites); }, onde: () => ({ x: INICIO + lugar, limites, foco }) };
   // Custo real por quadro: desenha sem esperar o monitor e força a placa a terminar.
   window.mede = (n = 200) => { const c = gl.getContext(), p = new Uint8Array(4), fim = () => { gl.setRenderTarget(null); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, p); }; for (let i = 0; i < 60; i++) imagem(); fim(); const t = performance.now(); for (let i = 0; i < n; i++) imagem(); fim(); return +((performance.now() - t) / n).toFixed(2); };
 }
@@ -235,18 +241,18 @@ try {
   const [textos, novas] = await chegada;
   for (const t of novas.flat()) { gl.initTexture(t); await respira(); }
   assaEscamas(); await respira();
-  for (const k of [0, 1, 2]) { if (k) paredes.push(montaParede(m, k)); paredes[k].assa(); await respira(); }
+  for (const k of TRECHOS.keys()) { if (k) paredes.push(montaParede(m, k)); paredes[k].assa(); await respira(); }
   await completaPecas(pecas, m); await respira();
   objetos = await montaObjetos(textos, m, pecas.modelo); await respira();
-  montaParticulas(m); mostraParticulas(false);
-  montaPagina(objetos, vaiAte);
-  ocupado = [...FIXOS, [VENTILADOR.x - VENTILADOR.m - .1, VENTILADOR.x + VENTILADOR.m + .1, VENTILADOR.de - .1, VENTILADOR.h + .1], ...[...PORTAS, ...PORTAS_FUNDO].map(p => [p.x - p.m - .12, p.x + p.m + .12, 0, p.h + .12]),
+  montaParticulas(m); mostraParticulas(false); alem = montaQuarto(pecas); await respira();
+  montaPagina(objetos, vaiAte); trancada = montaPorta(alem, vaiAte);
+  ocupado = [...FIXOS, [VENTILADOR.x - VENTILADOR.m - .1, VENTILADOR.x + VENTILADOR.m + .1, VENTILADOR.de - .1, VENTILADOR.h + .1], ...[...PORTAS, ...PORTAS_FUNDO, QUARTO].map(p => [p.x - p.m - .12, p.x + p.m + .12, 0, p.h + (p === QUARTO ? .3 : .12)]),
     ...objetos.map(({ alcance: { min, max } }) => [min.x - .06, max.x + .06, min.y - .06, max.y + .06])];
   for (const l of [lampadaLuz, fundo]) l.shadow.autoUpdate = false;
   // Prepara as três fases e o corredor inteiro fora da tela, um pedaço por quadro: a estreia de cada material trava o quadro em que acontece.
   compila();
   while (!gl.info.programs.every(p => p.isReady())) await respira();
-  const mostra = v => { for (const o of [...pecas.depois, ...objetos.map(o => o.raiz)]) o.visible = v; mostraParticulas(v); };
+  const mostra = v => { for (const o of [alem.quarto, ...pecas.depois, ...objetos.map(o => o.raiz)]) o.visible = v; mostraParticulas(v); };
   const prepara = async (x, fase, ruina) => {
     comInteiras(() => {
       mostra(true); u.uFase.value = fase; escolheLuzes(ruina);
@@ -255,7 +261,7 @@ try {
     });
     await respira();
   };
-  for (let x = PERCURSO[1]; x > 0; x -= Math.max(meia * 1.6, 2.5)) await prepara(x, 2, true);
+  for (let x = ULTIMO; x > 0; x -= Math.max(meia * 1.6, 2.5)) await prepara(x, 2, true);
   for (const [fase, r] of [[2, true], [1, true], [1, false], [0, false]]) await prepara(0, fase, r);
   voltaInteiras();
   for (const l of [lampadaLuz, fundo]) l.shadow.needsUpdate = true;

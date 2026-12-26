@@ -3,11 +3,12 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { FIM, PASTA, cena, leve, sorte, u } from './base.js';
+import { ALEM, FIM, PASTA, QUARTO, cena, leve, sorte, u } from './base.js';
+import { faixaDeLuz, glslFresta, luzFresta, medePedras, uFresta } from './fresta.js';
 import { metros, superficie } from './superficie.js';
 import { ALTURA, ATE, DE, PORTAS, PORTAS_FUNDO, VENTILADOR } from './parede.js';
 
-const TODAS = [...PORTAS, ...PORTAS_FUNDO];
+const TODAS = [...PORTAS, ...PORTAS_FUNDO, QUARTO];
 
 export const caixa = (w, h, d, x, y, z, r = .004) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w * .45, h * .45, d * .45)).translate(x, y, z);
 export const junta = gs => mergeGeometries(gs.map((g, i) => metros(g, i * .61)));
@@ -60,8 +61,8 @@ function materiais(m) {
     rodape: superficie({ chave: 'rodape', texturas: { lC: m.liso.c, lN: m.liso.n, rC: m.pisoRuim.c, rN: m.reboco.n }, limpo: 'S.cor = vec3(.040, .047, .055)*pow(lum(foto(lC, uv/1.1)), 2.5); S.n = nrm(lN, uv/.8)*vec3(1.4, 1.4, 1.); S.rug = .5;', ruina: 'S.cor = texture2D(rC, uv/1.3).rgb*.45; S.n = nrm(rN, uv/1.85); S.rug = .9;' }),
     borracha: superficie({ chave: 'borracha', soDepois: true, texturas: { rN: m.ferro.n }, limpo: '', ruina: 'S.cor = vec3(.018, .017, .016)*(.6 + texture(uRuido, p*4.).r); S.n = nrm(rN, uv*6.); S.rug = .7;' }),
     cano: superficie({ chave: 'cano', soDepois: true, texturas: tFerro, limpo: '', ruina: 'vec2 k = uv*vec2(1.6, .35); vec3 c = texture2D(rC, k).rgb; S.cor = mix(vec3(lum(c)), c, .75)*.55; S.n = nrm(rN, k)*vec3(1.4, 1.4, 1.); S.rug = .85; S.metal = .3;' }),
-    entulho: superficie({ chave: 'entulho', soDepois: true, texturas: { rC: m.reboco.c, rN: m.reboco.n, rR: m.reboco.r }, limpo: '', ruina: 'vec2 k = uv/1.1; vec3 c = texture2D(rC, k).rgb; S.cor = mix(vec3(lum(c)), c, .5)*vec3(.50, .45, .39)*(.35 + .8*texture(uRuido, p*3.).r); S.n = nrm(rN, k)*vec3(1.3, 1.3, 1.); S.rug = .95;' }),
-    papel: superficie({ chave: 'papel', soDepois: true, side: T.DoubleSide, texturas: { rC: m.mofo.c }, limpo: '', ruina: 'vec3 c = texture2D(rC, uv*.7).rgb; S.cor = vec3(.20, .17, .125)*(.35 + 1.1*lum(c)); S.rug = .95;' })
+    entulho: superficie({ chave: 'entulho', soDepois: true, texturas: { rC: m.reboco.c, rN: m.reboco.n, rR: m.reboco.r, ...uFresta }, extra: glslFresta, luzes: luzFresta, limpo: '', ruina: 'vec2 k = uv/1.1; vec3 c = texture2D(rC, k).rgb; S.cor = mix(vec3(lum(c)), c, .5)*vec3(.50, .45, .39)*(.35 + .8*texture(uRuido, p*3.).r); S.n = nrm(rN, k)*vec3(1.3, 1.3, 1.); S.rug = .95;' }),
+    papel: superficie({ chave: 'papel', soDepois: true, side: T.DoubleSide, texturas: { rC: m.mofo.c, ...uFresta }, extra: glslFresta, luzes: luzFresta, limpo: '', ruina: 'vec3 c = texture2D(rC, uv*.7).rgb; S.cor = vec3(.20, .17, .125)*(.35 + 1.1*lum(c)); S.rug = .95;' })
   };
 }
 
@@ -75,7 +76,8 @@ function esquadria(perfil, canto, lados, fecha) {
 const almofada = (w, h, cx, cy) => esquadria([[0, .0205], [.003, .0215], [.008, .019], [.013, .011], [.019, .0055], [.025, .004], [.030, .004], [.033, .0065], [.062, .0145], [.065, .0175], [.068, .0175]],
   (i, d) => [cx + (i === 0 || i === 3 ? -1 : 1) * (w / 2 - d), cy + (i < 2 ? -1 : 1) * (h / 2 - d)], 4, true);
 
-function portaDeMadeira(M, { x, h }, lado, aberta = 0) {
+// Com "gira", a alavanca da maçaneta é uma peça solta, presa pelo eixo dela.
+function portaDeMadeira(M, { x, h }, lado, aberta = 0, gira = false) {
   const L = .84, H = h - .015, z = -.075, e = .04, g = [], larg = .115, xs = [-L / 2 + larg / 2, 0, L / 2 - larg / 2], ys = [[.0, .22], [.80, .93], [H - .13, H]];
   xs.forEach(c => g.push(caixa(larg - (c ? 0 : .012), H, e, c, H / 2, 0)));
   ys.forEach(([a, b]) => g.push(caixa(L - .02, b - a, e - .002, 0, (a + b) / 2, 0)));
@@ -84,7 +86,9 @@ function portaDeMadeira(M, { x, h }, lado, aberta = 0) {
   const eixo = new T.Group(), grupo = new T.Group(); eixo.position.set(x - lado * L / 2, .008, z); grupo.position.x = lado * L / 2; eixo.rotation.y = lado * -aberta; eixo.add(grupo); cena.add(eixo);
   poe(junta(g), M.madeira, grupo);
   const mx = lado * (L / 2 - larg / 2);
-  poe(junta([caixa(.042, .235, .008, mx, .98, .024, .02), cilindro(.011, .05, mx, 1.03, .045, 'z'), caixa(.12, .018, .016, mx - lado * .052, 1.03, .068, .008), cilindro(.007, .012, mx, .93, .024, 'z')]), M.latao, grupo);
+  const placa = [caixa(.042, .235, .008, mx, .98, .024, .02), cilindro(.007, .012, mx, .93, .024, 'z')], alavanca = [cilindro(.011, .05, mx, 1.03, .045, 'z'), caixa(.12, .018, .016, mx - lado * .052, 1.03, .068, .008)];
+  poe(junta(gira ? placa : [...placa, ...alavanca]), M.latao, grupo);
+  if (gira) { const a = poe(junta(alavanca).translate(-mx, -1.03, 0), M.latao, grupo); a.position.set(mx, 1.03, 0); eixo.userData.alavanca = a; }
   return eixo;
 }
 
@@ -167,7 +171,7 @@ function quarto(m, x) {
   return poe(g, mat);
 }
 
-function entulho(M, de, ate, montes) {
+function entulho(M, de, ate, montes, cacos = leve ? 110 : 330, folhas = 26) {
   const formas = Array.from({ length: 6 }, (_, k) => {
     // Caco de reboco: contorno quebrado e faces irregulares, não pedra lapidada.
     const n = 15, estica = sorte(.5, .95), s = new T.Shape(Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, r = .5 * sorte(.52, 1); return new T.Vector2(Math.cos(a) * r, Math.sin(a) * r * estica); }));
@@ -175,7 +179,7 @@ function entulho(M, de, ate, montes) {
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, x + Math.sin(z * 31 + y * 47) * .012, y * (1 + .35 * Math.sin(x * 9 + k) * Math.cos(z * 7)) + Math.sin(x * 23 + z * 19 + k) * .010, z + Math.sin(x * 37 + y * 41) * .012); }
     g.computeVertexNormals(); return metros(g, k);
   });
-  const grupos = formas.map(g => { const o = new T.InstancedMesh(g, M.entulho, leve ? 110 : 330); o.castShadow = o.receiveShadow = true; cena.add(o); return o; });
+  const grupos = formas.map(g => { const o = new T.InstancedMesh(g, M.entulho, cacos); o.castShadow = o.receiveShadow = true; cena.add(o); return o; });
   const o = new T.Object3D();
   grupos.forEach((ins, k) => {
     for (let i = 0; i < ins.count; i++) {
@@ -190,8 +194,8 @@ function entulho(M, de, ate, montes) {
   const folha = new T.PlaneGeometry(.21, .297, 6, 8).rotateX(-Math.PI / 2), p = folha.attributes.position;
   for (let i = 0; i < p.count; i++) p.setY(i, .006 + .03 * Math.pow(Math.abs(p.getX(i) * 6.2 + p.getZ(i) * 2.2), 2.4) * .35);
   folha.computeVertexNormals();
-  const papeis = new T.InstancedMesh(folha, M.papel, 26); papeis.castShadow = papeis.receiveShadow = true;
-  for (let i = 0; i < 26; i++) { o.position.set(sorte(de, ate), .004 + i * .0004, sorte(.15, 2.3)); o.rotation.set(0, sorte(6.28), 0); o.scale.setScalar(sorte(.75, 1)); o.updateMatrix(); papeis.setMatrixAt(i, o.matrix); }
+  const papeis = new T.InstancedMesh(folha, M.papel, folhas); papeis.castShadow = papeis.receiveShadow = true;
+  for (let i = 0; i < folhas; i++) { o.position.set(sorte(de, ate), .004 + i * .0004, sorte(.15, 2.3)); o.rotation.set(0, sorte(6.28), 0); o.scale.setScalar(sorte(.75, 1)); o.updateMatrix(); papeis.setMatrixAt(i, o.matrix); }
   cena.add(papeis); for (const g of [...grupos, papeis]) g.computeBoundingSphere();
   return [...grupos, papeis];
 }
@@ -254,7 +258,7 @@ function ventilador(M) {
 function rodape(M, de, ate, portas) {
   const vaos = [de, ...portas.flatMap(p => [p.x - p.m - .085, p.x + p.m + .085]), ate], tiras = [];
   for (let i = 0; i < vaos.length; i += 2) tiras.push(caixa(vaos[i + 1] - vaos[i], .125, .02, (vaos[i] + vaos[i + 1]) / 2, .0625, .008, .005));
-  poe(junta(tiras), M.rodape);
+  return poe(junta(tiras), M.rodape);
 }
 
 // O que já se vê no corredor limpo. O resto entra em completaPecas, escondido até a mudança.
@@ -275,7 +279,7 @@ export async function completaPecas(pecas, m) {
   const { M } = pecas, [sala, carta, laudo] = PORTAS_FUNDO, antes = new Set(cena.children);
   fiacaoDaRuina(M);
   batente(M, sala, M.madeira); batente(M, carta, M.madeira); batente(M, laudo, M.branco); portaDeMadeira(M, sala, -1, 1.05); portaDeMadeira(M, carta, 1);
-  folhaDeFerro(M, -1, laudo.x); folhaDeFerro(M, 1, laudo.x); rodape(M, ATE, FIM, PORTAS_FUNDO);
+  folhaDeFerro(M, -1, laudo.x); folhaDeFerro(M, 1, laudo.x); rodape(M, ATE, ALEM, [...PORTAS_FUNDO, QUARTO]);
   pecas.helice = ventilador(M); for (const o of cena.children) if (!antes.has(o)) o.visible = false;
   const { modelo, depois } = await moveis(m);
   pecas.modelo = modelo; pecas.depois.push(...depois, quarto(m, 0), quarto(m, sala.x),
@@ -283,4 +287,25 @@ export async function completaPecas(pecas, m) {
     ...entulho(M, ATE, 21, [[8.9, .3, 1.], [11.0, .25, .8], [13.4, .3, 1.3], [16.4, .3, 1.], [19.7, .3, 1.1], [12.6, 1.9, .8], [17.6, 2., .9]]),
     ...entulho(M, 21, FIM - 1, [[20.6, .3, 1.], [24.1, .3, 1.1], [26.9, .3, .9], [30.4, .3, 1.2], [32.6, .3, 1.2], [23.0, 2., .9], [28.2, 1.9, .8]]));
   pecas.depois = cena.children.filter(o => !antes.has(o) || pecas.depois.includes(o)); for (const o of pecas.depois) o.visible = false;
+}
+
+// O trecho além do último texto é montado por último, para o sorteio não mudar a posição de nada do que vem antes.
+export function montaQuarto(pecas) {
+  const { M } = pecas, z = .022, antes = new Set(cena.children), novos = () => cena.children.filter(o => !antes.has(o));
+  const canos = [tubo([[FIM, 3.04, .62], [ALEM, 3.04, .62]], .055, .1, 18), tubo([[FIM, 3.10, 1.02], [ALEM, 3.10, 1.02]], .034, .1, 14)], fios = [], perto = [tubo([[FIM, 2.53, 3.1], [ALEM, 2.53, 3.1]], .05, .1, 12)];
+  for (let x = DE + .7; x < ALEM; x += 1.45) if (x >= FIM) canos.push(cilindro(.068, .05, x, 3.06, .62, 'x', 20), cilindro(.009, .20, x + .3, 3.15, .62));
+  for (let i = 0; i < 9; i++) { const x = sorte(FIM - .6, ALEM - .5), zf = .62 + sorte(-.05, .05), c = .25 + .8 * sorte() ** 2, v = sorte(-.12, .12); fios.push(fio([[x, 3.12, zf], [x + v * .3, 3.0 - c * .3, zf + .03], [x + v, 3.0 - c * .75, zf], [x + v * 1.6, 3.0 - c, zf + sorte(-.06, .06)]], sorte(.004, .0085))); }
+  for (let i = 0; i < 5; i++) { const x = sorte(FIM - .5, ALEM - .5), c = .12 + .5 * sorte() ** 2, v = sorte(-.08, .08); perto.push(fio([[x, 2.65, 3.3], [x + v * .3, 2.6 - c * .3, 3.32], [x + v, 2.6 - c * .75, 3.3], [x + v * 1.7, 2.6 - c, 3.31]], sorte(.003, .006))); }
+  cena.add(new T.Mesh(mergeGeometries(perto.map(g => metros(g))), new T.MeshBasicMaterial({ color: 0x010101 })));
+  poe(junta(canos), M.cano); poe(mergeGeometries(fios.map((g, i) => metros(g, i))), M.borracha); poe(metros(tubo([[FIM, 2.80, z], [ALEM, 2.80, z]], .0115)), M.cinza);
+  const cacos = entulho(M, FIM - .8, ALEM - .4, [[33.9, .3, 1.], [36.9, .3, 1.1], [38.7, .3, 1.2], [33.4, 1.9, .8], [37.6, 1.9, .9]], leve ? 45 : 130, 8);
+  const pedras = cacos.slice(0, -1); medePedras(pedras);
+  pecas.depois.push(...novos()); for (const o of novos()) { o.visible = false; antes.add(o); }
+
+  const tampa = rodape(M, QUARTO.x - QUARTO.m - .085, QUARTO.x + QUARTO.m + .085, []); antes.add(tampa); tampa.visible = false; pecas.depois.push(tampa);
+  // A única peça que continua limpa na ruína.
+  const nova = ({ userData: { partes } }, chave, fim = '') => superficie({ ...partes, chave, escreve: false, ruina: partes.limpo + fim }), tinta = nova(M.madeira, 'madeira-nova', ' S.cor *= .50; S.rug *= .62;'), pintada = { madeira: tinta, latao: nova(M.latao, 'latao-novo') };
+  batente(pintada, QUARTO, tinta); const folha = portaDeMadeira(pintada, { ...QUARTO, h: QUARTO.h - .02 }, -1, 0, true); folha.position.set(folha.position.x, .026, .018);
+  const breu = new T.Mesh(new T.PlaneGeometry(QUARTO.m * 2, QUARTO.h).translate(QUARTO.x, QUARTO.h / 2, .0165), new T.MeshBasicMaterial({ color: 0x010101 })); cena.add(breu, faixaDeLuz());
+  const quarto = new T.Group(); quarto.add(...novos()); quarto.visible = false; cena.add(quarto); return { quarto, folha, pedras, alavanca: folha.userData.alavanca, revela() { quarto.visible = true; tampa.visible = false; } };
 }

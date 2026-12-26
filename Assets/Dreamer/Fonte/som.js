@@ -9,7 +9,7 @@ const FAIXAS = [
 ];
 const endereco = nome => PASTA + encodeURIComponent(nome);
 
-let faixa = null, indice = 0, carregada = '', tocando = false, recolhido = false, pulso = 0, quebrou = false, suspensa = false;
+let faixa = null, indice = 0, carregada = '', tocando = false, recolhido = false, pulso = 0, quebrou = false, suspensa = false, abafada = false;
 let blocos = [], tema = '', bloco = -1, verso = -1, pagina = null, pedido = 0, parado = 0;
 export const som = { quer: true, traduzido: true, aoMudar() {}, aoFalhar() {}, aviso() {} };
 export const temTraducao = () => !!FAIXAS[indice].traducao;
@@ -76,7 +76,7 @@ function esmaece(alvo, ms) {
   clearInterval(pulso); const de = faixa.volume, t0 = performance.now();
   pulso = setInterval(() => { const k = limita((performance.now() - t0) / ms); faixa.volume = limita(de + (alvo - de) * k); if (k >= 1) clearInterval(pulso); }, 40);
 }
-const altura = () => recolhido ? VOLUME * RECUO : VOLUME;
+const altura = () => VOLUME * (recolhido ? RECUO : 1) * (abafada ? .4 : 1);
 const vaiPara = t => { if (faixa.readyState >= 1) faixa.currentTime = t; else faixa.addEventListener('loadedmetadata', () => { faixa.currentTime = t; }, { once: true }); };
 function falhou(erro) {
   // Pausar durante o carregamento e o bloqueio de som antes de um gesto não são defeito do arquivo.
@@ -102,6 +102,8 @@ export function volta() { if (suspensa) { suspensa = false; toca(false); } }
 export function traduz(v) { som.traduzido = v; if (faixa) abreLetra(); }
 // Enquanto se lê, nada é escrito atrás do texto; ao fechar, a letra retoma no verso que está tocando.
 export function recolhe(v) { recolhido = v; bloco = verso = -1; pagina = null; apagaEscrita(); if (tocando) esmaece(altura(), 500); }
+// A música recua enquanto algo acontece na porta.
+export function abafa(v) { if (v === abafada) return; abafada = v; if (tocando) esmaece(altura(), v ? 600 : 2500); }
 export function andamento() {
   const { inicio = 0 } = FAIXAS[indice], total = faixa && isFinite(faixa.duration) ? faixa.duration - inicio : 0;
   return { atual: faixa ? Math.max(0, faixa.currentTime - inicio) : 0, total };

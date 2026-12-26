@@ -20,9 +20,11 @@ gl.debug.onShaderError = (c, programa, v, f) => { console.error(c.getProgramInfo
 gl.shadowMap.autoUpdate = false;
 
 // Corredor em metros. Até ATE ele existe limpo e em ruína; de ATE a FIM só existe em ruína, e só se chega lá depois da mudança.
-export const ALTURA = 3.22, DE = -6.4, ATE = 8.6, FIM = 35;
+export const ALTURA = 3.22, DE = -6.4, ATE = 8.6, FIM = 35, ALEM = 40;
 // Onde a câmera está no começo e no fim do percurso; a posição de cada texto é uma fração disso.
 export const PERCURSO = [.33, 30.8];
+// Depois de FIM só se passa com todos os textos lidos. A porta é apoiada na parede, sem vão, para antes disso não haver nada ali.
+export const QUARTO = { x: 35.2, m: .44, h: 2.0 }, ULTIMO = 35.45;
 
 export const limita = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 export const suaviza = (a, b, v) => { const t = limita((v - a) / (b - a)); return t * t * (3 - 2 * t); };

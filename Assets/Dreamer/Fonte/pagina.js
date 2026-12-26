@@ -20,6 +20,8 @@ export const estado = { aberto: null, peloTeclado: false };
 let lista = [], porId = new Map(), vaiAte = () => {};
 export const disponivel = f => (f.requer ?? []).every(id => lidos.has(id));
 
+export const tudoLido = () => lista.length > 0 && lista.every(o => lidos.has(o.f.id));
+
 export function montaPagina(objetos, anda) {
   vaiAte = anda; lista = objetos.map(o => {
     const b = document.createElement('button'), marca = document.createElement('i'); b.type = 'button'; b.className = 'objeto'; b.innerHTML = '<span></span>'; b.hidden = true;
@@ -75,11 +77,19 @@ export function abre(id) {
   linhas.forEach((p, i) => p.style.setProperty('--i', i));
   const h = cria('h2', '', f.titulo); h.id = 'tituloDaFolha';
   folha.replaceChildren(h, cria('div', 'dados', [f.tipo, f.data, f.rascunho && 'rascunho', denovo && 'segunda leitura'].filter(Boolean).join(', ')), ...linhas);
-  folha.scrollTop = 0; estado.peloTeclado = !!document.activeElement?.matches(':focus-visible'); estado.aberto = o;
+  entraNaFolha(o);
+  if (!lidos.has(id)) { lidos.add(id); guarda(); renomeia(); }
+}
+// Algo que se lê no próprio objeto: a tela só chega perto dele, e o texto fica para o leitor de tela.
+export function abreFolha(o) {
+  if (estado.aberto) return;
+  const h = cria('h2', '', o.f.titulo); h.id = 'tituloDaFolha'; folha.replaceChildren(h); entraNaFolha(o); leitor.classList.add('perto');
+}
+function entraNaFolha(o) {
+  leitor.classList.remove('perto'); folha.scrollTop = 0; estado.peloTeclado = !!document.activeElement?.matches(':focus-visible'); estado.aberto = o;
   document.body.classList.add('lendo', 'leu'); for (const e of [camada, $('.topo'), corda]) e.inert = true;
   leitor.inert = false; fecha.focus({ preventScroll: true }); recolhe(true); vaiAte(o);
   if (!noHistorico()) history.pushState({ lendo: true }, '');
-  if (!lidos.has(id)) { lidos.add(id); guarda(); renomeia(); }
 }
 function fechaLeitor(devolve = true) {
   const o = estado.aberto; if (!o) return; estado.aberto = null;

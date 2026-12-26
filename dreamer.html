@@ -75,6 +75,7 @@
     .convite { padding: 14px 24px; letter-spacing: .08em; visibility: hidden; }
     .nota { position: fixed; left: 50%; bottom: 84px; z-index: 6; width: max-content; max-width: min(520px, 86vw); transform: translateX(-50%); text-align: center; text-shadow: 0 0 10px #000, 0 0 20px #000; opacity: 0; transition: opacity .5s; pointer-events: none; }
     .nota.on { opacity: 1; }
+    .lendo:has(.leitor.perto) .nota { bottom: calc(7vh + 64px); }
     .abrindo { position: fixed; inset: 0; z-index: 7; display: grid; place-items: end center; padding-bottom: calc(3.6vh + 14px); letter-spacing: .08em; background: var(--fundo); color: var(--baixa); transition: opacity .6s, visibility .6s, background-color .6s, color .6s; }
     .visivel .abrindo { background-color: transparent; color: #c9cdd4; }
 
@@ -104,6 +105,10 @@
     .elo:hover { background: var(--brasa); color: #0a0705; }
     .fecha { flex: none; height: 44px; margin-bottom: 10px; padding: 0 4px; font-size: 15px; letter-spacing: .04em; text-decoration: underline 1px var(--brasa); text-underline-offset: 7px; transition: color .25s; }
     .fecha:hover { color: var(--brasa); }
+    .leitor.perto { background: none; }
+    .leitor.perto .coluna { inset: auto 0 7vh; width: auto; max-width: none; align-items: center; transform: none; }
+    .leitor.perto .fecha { text-shadow: 0 0 6px #000, 0 0 16px #000, 0 1px 2px #000; }
+    .leitor.perto .folha { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 
     .aviso { position: fixed; inset: 0; z-index: 8; display: none; place-items: center; padding: 30px; text-align: center; background: var(--fundo); }
     .falhou .aviso { display: grid; }

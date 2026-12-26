@@ -1,5 +1,6 @@
 import * as T from 'three';
-import { ALTURA, ATE, DE, FIM, cena, gl, glslComum, leve, maximo, u, vazia } from './base.js';
+import { ALEM, ALTURA, ATE, DE, FIM, QUARTO, cena, gl, glslComum, leve, maximo, u, vazia } from './base.js';
+import { glslFresta, luzFresta, uFresta } from './fresta.js';
 import { superficie } from './superficie.js';
 
 export { ALTURA, ATE, DE };
@@ -9,7 +10,7 @@ export const PORTAS = [{ x: -2.49, m: .44, h: 2.0 }, { x: 0, m: .655, h: 2.02 },
 export const PORTAS_FUNDO = [{ x: 9.95, m: .44, h: 2.0 }, { x: 18.6, m: .44, h: 2.0 }, { x: 25.6, m: .655, h: 2.02 }];
 export const VENTILADOR = { x: 13.4, m: .60, de: 1.12, h: 2.32 };
 const VAOS = [...PORTAS, ...PORTAS_FUNDO, VENTILADOR], MEIO = (ATE + FIM) / 2;
-export const TRECHOS = [[DE, ATE], [ATE, MEIO], [MEIO, FIM]];
+export const TRECHOS = [[DE, ATE], [ATE, MEIO], [MEIO, FIM - 1], [FIM - 1, ALEM]];
 
 /* A ruína da parede é composta uma vez só, na placa de vídeo, em duas imagens do tamanho da parede inteira:
    assim nenhum trecho se repete e o custo por quadro é o de ler uma textura pronta. */
@@ -28,7 +29,7 @@ function assaRuina({ peel, reboco, mofo, ferrugem }, de, ate) {
       float n1(vec2 p, float z){ return texture(uRuido, vec3(p, z)).r; }
       float n2(vec2 p, float z){ return texture(uRuido, vec3(p, z)).g; }
       float porta(vec2 p, float x, float m, float b, float h){ vec2 d = vec2(abs(p.x - x) - m - .1, max(p.y - h - .1, b - .1 - p.y)); return length(max(d, 0.)) + min(max(d.x, d.y), 0.); }
-      float dPortas(vec2 p){ return min(${vaos.map(p => `porta(p, ${p.x.toFixed(3)}, ${p.m.toFixed(3)}, ${(p.de ?? -9).toFixed(3)}, ${p.h.toFixed(3)})`).reduce((a, b) => `min(${a}, ${b})`)}, 9.); }
+      float dPortas(vec2 p){ return ${vaos.map(p => `porta(p, ${p.x.toFixed(3)}, ${p.m.toFixed(3)}, ${(p.de ?? -9).toFixed(3)}, ${p.h.toFixed(3)})`).reduce((a, b) => `min(${a}, ${b})`, '9.')}; }
       // Positivo onde o reboco caiu; a borda segue as trincas da textura.
       float queda(vec2 p){
         float d = dPortas(p), f = (n1(p*.16, .13) - .5)*1.5 + (n2(p*.55, .4) - .5)*.95 + (n1(p*2.1, .7) - .5)*.34 + (n2(p*8., .2) - .5)*.10;
@@ -124,19 +125,21 @@ function trechoDeParede(m, de, ate) {
 export const montaParede = (m, trecho) => trechoDeParede(m, ...TRECHOS[trecho]);
 
 export function montaPisoETeto(m, espelho) {
-  const texturas = { lC: m.piso.c, lN: m.piso.n, lR: m.piso.r, rC: m.pisoRuim.c, rN: m.pisoRuim.n, rR: m.pisoRuim.r, uEspelho: espelho.imagem, uMEspelho: espelho.matriz };
+  const texturas = { lC: m.piso.c, lN: m.piso.n, lR: m.piso.r, rC: m.pisoRuim.c, rN: m.pisoRuim.n, rR: m.pisoRuim.r, uEspelho: espelho.imagem, uMEspelho: espelho.matriz, ...uFresta };
   const plano = (y, vira) => {
-    const g = new T.PlaneGeometry(FIM - DE, 10.5).rotateX(vira ? Math.PI / 2 : -Math.PI / 2).translate((DE + FIM) / 2, y, 1.65), p = g.attributes.position, c = g.attributes.uv;
+    const g = new T.PlaneGeometry(ALEM - DE, 10.5).rotateX(vira ? Math.PI / 2 : -Math.PI / 2).translate((DE + ALEM) / 2, y, 1.65), p = g.attributes.position, c = g.attributes.uv;
     for (let i = 0; i < p.count; i++) c.setXY(i, p.getX(i), vira ? p.getZ(i) : -p.getZ(i));
     return g;
   };
   const piso = new T.Mesh(plano(0), superficie({
-    chave: 'piso', chao: true, texturas, extra: 'uniform mat4 uMEspelho; float molhado = 0.;',
+    chave: 'piso', chao: true, texturas, extra: `uniform mat4 uMEspelho; float molhado = 0.; ${glslFresta}`, luzes: luzFresta,
     limpo: `vec3 c = foto(lC, uv/2.7), g = foto(lC, uv.yx/5.3 + .37); float k = lum(c), k2 = lum(g);
       S.cor = vec3(.058, .063, .069)*pow(mix(k, 1., .45), 1.3)*pow(k2, 1.5)*(.72 + .56*texture(uRuido, vec3(uv*.21, .4)).r);
       S.n = nrm(lN, uv/2.7)*vec3(.35, .35, 1.); S.rug = clamp(.30 + .55*(texture2D(lR, uv/2.7).g - .5) + .5*(1. - k2), .16, .8);`,
     ruina: `vec3 r = texture2D(rR, uv/2.6).rgb, c = texture2D(rC, uv/2.6).rgb;
       float poca = texture(uRuido, vec3(uv*.17, .62)).r*.75 + texture(uRuido, vec3(uv*.6, .1)).g*.25 - (r.b - .55)*.5;
+      // Poça não mostra sombra: diante da porta trancada o piso é seco.
+      poca -= .34*smoothstep(1.9, .7, abs(p.x - ${QUARTO.x.toFixed(2)}));
       molhado = smoothstep(.53, .60, poca)*smoothstep(-.05, .35, p.z);
       float umido = smoothstep(.38, .58, poca);
       S.cor = mix(vec3(lum(c)), c, .55)*vec3(.98, .90, .80)*.62*(.6 + .8*texture(uRuido, vec3(uv*.5, .3)).b)*mix(1., .36, umido);

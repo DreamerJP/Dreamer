@@ -6,7 +6,7 @@ import { glslEscrita, uEscrita } from './letreiro.js';
    `limpo` e `ruina` são trechos que preenchem S.cor, S.n, S.rug, S.metal e S.ao a partir de uv (metros) e p (mundo). */
 const inteiras = new Map();
 export function superficie(partes, soLimpa = false) {
-  const { limpo, ruina, texturas = {}, extra = '', depois = '', soDepois = false, vertice = '', verticePars = '', normalVert = '', fases = '', chao = false, nivelLuz = -1, ganhoLuz = 1, escreve = false, chave, ...resto } = partes;
+  const { limpo, ruina, texturas = {}, extra = '', depois = '', soDepois = false, vertice = '', verticePars = '', normalVert = '', fases = '', chao = false, nivelLuz = -1, ganhoLuz = 1, luzes = '', escreve = false, chave, ...resto } = partes;
   const m = new T.MeshStandardMaterial({ envMapIntensity: 1, ...resto });
   const uniformes = { ...u, ...(escreve ? uEscrita : {}), ...texturas };
   m.customProgramCacheKey = () => soLimpa ? `${chave}-limpa` : chave;
@@ -82,6 +82,7 @@ export function superficie(partes, soLimpa = false) {
           vec3 L; float forca = luzAbajur(vMundo, L)*uAcesa;
           if (forca > .001) { directLight.color = vec3(1., .47, .17)*forca*1.4; directLight.direction = normalize((viewMatrix*vec4(L, 0.)).xyz); RE_Direct(directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight); }
         }`}
+        ${soLimpa ? '' : luzes}
         if (uAssada.x + uAssada.y > 0.) {
           vec3 l = luzAssada(vMundo, ${chao && chave === 'piso'}, ${nivelLuz.toFixed(1)})*${ganhoLuz.toFixed(2)}, eu = normalize(cameraPosition - vMundo);
           vec3 nG = inverseTransformDirection(nonPerturbedNormal, viewMatrix), nD = inverseTransformDirection(normal, viewMatrix), nF = ${chao ? 'nG' : 'vec3(0., 0., 1.)'};
