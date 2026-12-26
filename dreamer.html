@@ -68,10 +68,12 @@
     .trilho { position: fixed; left: 50%; bottom: 34px; z-index: 2; width: min(520px, 62vw); height: 9px; margin-left: calc(min(520px, 62vw) / -2); pointer-events: none; opacity: 0; transition: opacity 1.4s var(--ritmo); --ate: 0; }
     .trilho::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: rgba(217, 211, 197, .17); }
     .trilho::after { content: ""; position: absolute; left: calc(var(--ate) * 100%); top: 4px; width: 60px; height: 1px; margin-left: -30px; background: linear-gradient(90deg, transparent, #ffd9ab, transparent); box-shadow: 0 0 9px 1px rgba(255, 158, 84, .5); }
-    .trilho i { position: absolute; top: 2px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--fundo); box-shadow: 0 0 0 1px var(--baixa); transition: background .4s, box-shadow .4s, opacity .4s; }
-    .trilho i.lido { background: var(--baixa); }
-    .trilho i.falta { opacity: .3; }
-    .trilho i.perto { background: #ffcf9c; box-shadow: 0 0 0 1px #ffcf9c; }
+    .trilho i { position: absolute; top: 0; width: 9px; height: 9px; margin-left: -4.5px; border: 1.5px solid var(--tinta); border-radius: 50%; background: var(--fundo); transition: background .4s, border-color .4s, opacity .4s, transform .4s; }
+    .trilho i.lido { border-color: var(--baixa); background: var(--baixa); transform: scale(.56); }
+    .trilho i.falta { opacity: .25; }
+    .trilho i.perto { border-color: #ffcf9c; }
+    .trilho i.lido.perto { background: #ffcf9c; transform: scale(.78); }
+    .trilho span { position: absolute; left: 50%; top: 13px; transform: translateX(-50%); white-space: nowrap; font-size: 12px; line-height: 16px; color: var(--meia); text-shadow: 0 0 6px #000, 0 1px 2px #000; }
     .dica, .convite { position: fixed; left: 50%; bottom: 3.6vh; z-index: 2; transform: translateX(-50%); white-space: nowrap; color: #c9cdd4; opacity: 0; transition: opacity .8s; }
     .dica { bottom: 56px; color: var(--meia); pointer-events: none; }
     .convite { padding: 14px 24px; letter-spacing: .08em; visibility: hidden; }
@@ -130,7 +132,7 @@
       .folha { padding: 0 24px 40px; }
       .fecha { margin: 0 20px 4px; text-shadow: 0 0 10px #000, 0 0 20px #000; }
     }
-    @media (max-height: 560px) and (min-aspect-ratio: 1/1) { .topo { padding: 6px 14px; } .corda { right: 14px; top: 50px; height: 58vh; } .trilho { bottom: 16px; } .dica { bottom: 28px; } .coluna { max-height: 96vh; } .fecha { margin-bottom: 0; } }
+    @media (max-height: 560px) and (min-aspect-ratio: 1/1) { .topo { padding: 6px 14px; } .corda { right: 14px; top: 50px; height: 58vh; } .trilho { bottom: 27px; } .dica { bottom: 41px; } .coluna { max-height: 96vh; } .fecha { margin-bottom: 0; } }
     @media (prefers-reduced-motion: reduce) { .folha p { animation: none; } * { transition-duration: .01s !important; } }
   </style>
 </head>
@@ -156,7 +158,7 @@
   </div>
 
   <div class="dica">role ou arraste para percorrer</div>
-  <div class="trilho" aria-hidden="true"></div>
+  <div class="trilho"><span></span></div>
   <div class="nota" role="status"></div>
 
   <div class="leitor" role="dialog" aria-modal="true" aria-labelledby="tituloDaFolha" inert>

@@ -38,6 +38,7 @@ function renomeia() {
     o.rotulo.textContent = lido ? o.f.titulo : o.f.tipo; o.b.setAttribute('aria-label', o.f.titulo); o.b.classList.toggle('lido', lido);
     o.marca.classList.toggle('lido', lido); o.marca.classList.toggle('falta', !ha); o.existe = ha;
   }
+  if (lista.length) trilho.querySelector('span').textContent = `${lista.filter(o => lidos.has(o.f.id)).length} de ${lista.length} lidos`;
 }
 
 /* A cada quadro: o rótulo segue o objeto e só aparece quando a luz chega nele. */
