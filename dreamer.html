@@ -31,6 +31,8 @@
     button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
     button:focus-visible, .lampada:focus-visible { outline: 1px solid var(--brasa); outline-offset: 5px; border-radius: 2px; }
     [hidden] { display: none !important; }
+    .dentro:not(.lendo) { -webkit-user-select: none; user-select: none; }
+    .arrastando, .arrastando * { cursor: grabbing !important; }
     canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 
     .topo { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 22px 30px; pointer-events: none; opacity: 0; transition: opacity 1.4s var(--ritmo); }
@@ -153,7 +155,7 @@
     </div>
   </div>
 
-  <div class="dica">role para percorrer</div>
+  <div class="dica">role ou arraste para percorrer</div>
   <div class="trilho" aria-hidden="true"></div>
   <div class="nota" role="status"></div>
 

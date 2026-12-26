@@ -204,8 +204,27 @@ addEventListener('pointermove', e => { if (opcao('mx') === null && e.pointerType
 addEventListener('wheel', e => empurra((e.deltaY + e.deltaX) * (e.deltaMode ? 33 : 1) * .0085), { passive: true });
 const naCena = e => !estado.aberto && !e.target.closest?.('.lampada');
 addEventListener('touchstart', e => { const [d] = e.touches; if (!naCena(e) || e.touches.length > 1) return; dedo = { x: d.clientX }; mira.set(d.clientX / innerWidth * 2 - 1, 1 - d.clientY / innerHeight * 2); }, { passive: true });
-addEventListener('touchmove', e => { if (!dedo) return; const [d] = e.touches; viagem = null; ritmo = 6; destino = limita(destino - (d.clientX - dedo.x) * 4.1 / innerHeight * 1.35, ...limites); dedo.x = d.clientX; }, { passive: true });
+function arrasta(x) { if (!estado.aberto) { viagem = null; ritmo = 6; destino = limita(destino - (x - dedo.x) * 4.1 / innerHeight * 1.35, ...limites); } dedo.x = x; }
+addEventListener('touchmove', e => { if (dedo) arrasta(e.touches[0].clientX); }, { passive: true });
 for (const ev of ['touchend', 'touchcancel']) addEventListener(ev, () => { dedo = null; }, { passive: true });
+
+// Os objetos andam com a cena e podem continuar sob o ponteiro ao soltar: depois de um arrasto, o clique é descartado.
+const FOLGA = 5;
+let arrastou = false;
+const solta = () => { dedo = null; corpo.classList.remove('arrastando'); };
+addEventListener('pointerdown', e => {
+  arrastou = false;
+  if (e.pointerType === 'mouse' && e.button === 0 && inicio !== null && naCena(e) && !e.target.closest?.('button:not(.objeto)')) dedo = { x: e.clientX };
+});
+addEventListener('pointermove', e => {
+  if (!dedo || e.pointerType !== 'mouse') return;
+  if (!(e.buttons & 1)) return solta();
+  if (!arrastou) { if (Math.abs(e.clientX - dedo.x) < FOLGA) return; arrastou = true; corpo.classList.add('arrastando'); dedo.x = e.clientX; }
+  arrasta(e.clientX);
+});
+for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, e => { if (e.pointerType === 'mouse') solta(); });
+// Clique vindo do teclado tem detail 0 e nunca é resto de arrasto.
+addEventListener('click', e => { if (arrastou && e.detail) { e.preventDefault(); e.stopPropagation(); } arrastou = false; }, true);
 document.querySelector('.convite').addEventListener('click', e => { e.stopPropagation(); entra(e.detail ? e.clientX : innerWidth / 2, e.detail ? e.clientY : innerHeight / 2); });
 addEventListener('click', e => { if (!e.target.closest?.('button')) entra(e.clientX, e.clientY); });
 addEventListener('keydown', e => {

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { PERCURSO, cena, gl, leve, maximo, sorte, u } from './base.js';
+import { colchaoETravesseiro } from './cama.js';
 import { abreModelos, caixa, junta, poe, veste } from './pecas.js';
 import { metros, superficie } from './superficie.js';
 
@@ -115,8 +116,7 @@ const FORMAS = {
   async carta(f) { return { g: presoNaParede(f, { w: .26, h: .36, tipo: 'carta', tom: '#ddd4bd', giro: .03, dobra: .02 }, 1.47, -.028), zoom: 2.9 }; },
   async degrau(f, m, [cama, prancheta]) {
     const g = new T.Group(); cama.rotation.y = Math.PI / 2; cama.position.z = .58; g.add(cama);
-    const pano = superficie({ chave: 'lencol', soDepois: true, texturas: { rN: m.reboco.n }, limpo: '', ruina: 'S.cor = vec3(.40, .39, .35)*(.55 + .7*texture(uRuido, p*1.7).r)*mix(vec3(1.), vec3(.62, .52, .40), smoothstep(.35, .95, texture(uRuido, p*1.6 + .3).g))*.75; S.n = nrm(rN, uv/1.4)*vec3(.35, .35, 1.); S.rug = .95;' });
-    const colchao = metros(new RoundedBoxGeometry(1.84, .15, .82, 4, .05)), almofada = new RoundedBoxGeometry(.36, .11, .56, 6, .05); poe(colchao, pano, g).position.set(0, .56, .58); poe(metros(almofada), pano, g).position.set(-.70, .68, .58);
+    g.add(colchaoETravesseiro());
     prancheta.rotation.x = Math.PI / 2; const pr = new T.Group(); prancheta.scale.setScalar(1.45); pr.add(prancheta);
     const folha = papel(f, { w: .27, h: .37, tipo: 'mao', dobra: .006 }); folha.position.set(0, -.045, .022); pr.add(folha); pr.position.set(.30, 1.42, .008); pr.rotation.z = -.03; g.add(pr);
     return { g, zoom: 1.9, foco: pr };
