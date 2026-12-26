@@ -1,5 +1,5 @@
 import { aproxima, limita, semMovimento, suaviza, u } from './base.js';
-import { alternaSom, andamento, busca, estaTocando, recolhe, retoma, som, suspende, temTraducao, traduz, volta } from './som.js';
+import { alternaSom, andamento, busca, estaTocando, recolhe, retoma, segura, solta, som, suspende, temTraducao, traduz, volta } from './som.js';
 
 const $ = s => document.querySelector(s), GUARDADO = 'dreamer.progress';
 const camada = $('.objetos'), leitor = $('.leitor'), folha = $('.folha'), fecha = $('.fecha'), trilho = $('.trilho'), nota = $('.nota'), botaoSom = $('.som'), titulo = $('.titulo'), corda = $('.corda');
@@ -126,9 +126,9 @@ function andaCorda(dt) {
   if ((atual | 0) !== dito) { dito = atual | 0; tempo.textContent = `${minutos(atual)} de ${minutos(total)}`; lampada.setAttribute('aria-valuenow', Math.round(f * 100)); lampada.setAttribute('aria-valuetext', tempo.textContent); }
 }
 const puxa = e => { const r = corda.getBoundingClientRect(); desce = limita((e.clientY - r.top - 24) / alto); busca(desce); forca += (e.movementX || 0) * .25; };
-lampada.addEventListener('pointerdown', e => { puxando = true; lampada.setPointerCapture(e.pointerId); lampada.classList.add('puxando'); });
+lampada.addEventListener('pointerdown', e => { puxando = true; segura(); lampada.setPointerCapture(e.pointerId); lampada.classList.add('puxando'); });
 lampada.addEventListener('pointermove', e => { if (puxando) puxa(e); });
-for (const ev of ['pointerup', 'pointercancel']) lampada.addEventListener(ev, () => { puxando = false; lampada.classList.remove('puxando'); });
+for (const ev of ['pointerup', 'pointercancel']) lampada.addEventListener(ev, () => { if (!puxando) return; puxando = false; lampada.classList.remove('puxando'); solta(ev === 'pointerup' && desce > .985); });
 lampada.addEventListener('keydown', e => {
   const { atual, total } = andamento(), passo = { ArrowDown: 5, ArrowRight: 5, ArrowUp: -5, ArrowLeft: -5, PageDown: 30, PageUp: -30, Home: -1e9, End: 1e9 }[e.key]; if (!passo || !total) return;
   e.preventDefault(); e.stopPropagation(); busca((atual + passo) / total);

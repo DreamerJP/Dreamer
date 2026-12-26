@@ -9,7 +9,7 @@ const FAIXAS = [
 ];
 const endereco = nome => PASTA + encodeURIComponent(nome);
 
-let faixa = null, indice = 0, carregada = '', tocando = false, recolhido = false, pulso = 0, quebrou = false, suspensa = false, abafada = false;
+let faixa = null, indice = 0, carregada = '', tocando = false, recolhido = false, pulso = 0, quebrou = false, suspensa = false, abafada = false, segurada = false;
 let blocos = [], tema = '', bloco = -1, verso = -1, pagina = null, pedido = 0, parado = 0;
 export const som = { quer: true, traduzido: true, aoMudar() {}, aoFalhar() {}, aviso() {} };
 export const temTraducao = () => !!FAIXAS[indice].traducao;
@@ -85,11 +85,15 @@ function falhou(erro) {
   if (erro?.name === 'NotAllowedError') return;
   quebrou = true; faixa.pause(); apagaEscrita(); som.aoFalhar(); som.aviso('A música não carregou. O corredor continua sem som.');
 }
-function toca(doComeco) {
-  if (!faixa) { faixa = new Audio(); faixa.preload = 'auto'; faixa.addEventListener('ended', () => { indice = (indice + 1) % FAIXAS.length; toca(true); }); faixa.addEventListener('error', falhou); }
+function prepara(doComeco) {
+  if (!faixa) { faixa = new Audio(); faixa.preload = 'auto'; faixa.addEventListener('ended', () => { if (!segurada) passa(); }); faixa.addEventListener('error', falhou); }
   const { arquivo, inicio = 0 } = FAIXAS[indice];
   if (carregada !== arquivo) { carregada = arquivo; faixa.src = endereco(arquivo); abreLetra(); doComeco = true; }
   if (doComeco) vaiPara(inicio);
+}
+function passa() { indice = (indice + 1) % FAIXAS.length; if (tocando) toca(true); else prepara(true); }
+function toca(doComeco) {
+  prepara(doComeco);
   faixa.volume = 0; tocando = true;
   faixa.play().then(() => { esmaece(altura(), ENTRADA); som.aoMudar(true); }).catch(falhou);
 }
@@ -110,7 +114,12 @@ export function andamento() {
 }
 export function busca(fracao) {
   const { total } = andamento(); if (total <= 0) return;
-  vaiPara((FAIXAS[indice].inicio ?? 0) + limita(fracao) * total); bloco = verso = -1; pagina = null; apagaEscrita();
+  if (fracao >= 1 && !segurada) return passa();
+  vaiPara((FAIXAS[indice].inicio ?? 0) + limita(fracao, 0, .995) * total); bloco = verso = -1; pagina = null; apagaEscrita();
+  if (tocando && faixa.paused) faixa.play().catch(falhou);
 }
+// Com a lâmpada na mão a faixa não troca: cada movimento seguinte levaria também a nova para o fim.
+export function segura() { segurada = true; }
+export function solta(noFim) { segurada = false; if (faixa?.ended || noFim && andamento().total > 0) passa(); }
 export function andaSom(dt, vista, semMovimento) { vistaAtual = vista; if (tocando) acompanha(dt); andaEscrita(dt, semMovimento); }
 export const faixaDeTeste = () => faixa;
