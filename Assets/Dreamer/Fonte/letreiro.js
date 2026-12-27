@@ -107,7 +107,8 @@ export function escrevePagina(blocos, { tema, espelhado, x: cx, y: cy, largura, 
   // Desenhar e enviar a página toda de uma vez trava um quadro. As letras e depois as faixas da imagem vão aos poucos, e a escrita começa no fim.
   // Ler um ponto do quadro obriga o navegador a desenhar na hora; sem isso ele junta tudo no envio.
   tarefas = [...cada('source-over', ({ ch, lc, ordem }) => {
-    x.lineWidth = px * .26; x.lineJoin = 'round'; x.fillStyle = x.strokeStyle = ordem; x.strokeText(ch, -lc / 2, 0); x.fillText(ch, -lc / 2, 0);
+    // Em volta de um pingo menor que a grossura do contorno sobra um anel sem tinta, que seria lido como do primeiro verso. Os contornos finos fecham o anel.
+    x.lineJoin = 'round'; x.fillStyle = x.strokeStyle = ordem; for (const g of [.26, .14, .06]) { x.lineWidth = px * g; x.strokeText(ch, -lc / 2, 0); } x.fillText(ch, -lc / 2, 0);
   }), ...cada('lighter', ({ ch, lc }) => {
     x.fillStyle = '#f00'; x.fillText(ch, -lc / 2, 0);
     if (tema === 'vozes') { x.globalAlpha = .35; x.fillText(ch, -lc / 2 + px * .02, px * .02); x.globalAlpha = 1; }
