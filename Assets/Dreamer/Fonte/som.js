@@ -26,7 +26,7 @@ async function abreLetra() {
   } catch (erro) { if (meu !== pedido) return; console.error(erro); blocos = []; som.aviso('A letra desta música não carregou. A música continua.'); }
   bloco = verso = -1; pagina = null; apagaEscrita();
 }
-// Estrofes são versos separados por mais de RESPIRO segundos de silêncio.
+// Estrofes são versos separados por mais de RESPIRO segundos de silêncio. "estrofe" num verso abre página nova sem essa pausa.
 function agrupa(linhas) {
   const b = [];
   for (const l of linhas) { const p = b.at(-1)?.linhas.at(-1); if (p && l.t - (p.fim ?? p.t) <= RESPIRO) b.at(-1).linhas.push(l); else b.push({ linhas: [l] }); }
@@ -53,7 +53,7 @@ function ondeEscrever(versos, vista, espelhado) {
   return melhor;
 }
 function abrePagina(b, i, vista) {
-  const lugar = ondeEscrever(b.linhas.slice(i).map(l => l.texto), vista, b.espelhado);
+  const outra = b.linhas.findIndex((l, k) => k > i && l.estrofe), lugar = ondeEscrever(b.linhas.slice(i, outra < 0 ? undefined : outra).map(l => l.texto), vista, b.espelhado);
   escrevePagina(lugar.blocos, { ...lugar, espelhado: b.espelhado });
   pagina = { de: i, ate: i + lugar.blocos.length, esq: lugar.x - lugar.largura / 2, dir: lugar.x + lugar.largura / 2 };
 }
