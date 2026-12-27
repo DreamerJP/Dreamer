@@ -4,11 +4,15 @@ import { aproxima, gl, leve, limita, maximo } from './base.js';
 /* A letra da música é escrita na própria parede. Cada página de versos vira uma imagem com três informações:
    vermelho é o traço (fraco no contorno que escurece a parede em volta), verde é a ordem em que ele aparece e azul é o verso a que pertence. */
 const W = leve ? 1024 : 1536, H = W * 5 / 8, VERSOS = 4, ENTRELINHA = { carta: 1.22, vozes: 1.62 }, FAIXAS = 16, CONTORNO = 44;
+// Frações do verso. VAO (entre palavras) tem que ser maior que MACIO (ponta da escrita), senão a palavra seguinte aparece antes da hora.
+const MACIO = .03, VAO = .035;
+// Segundos que uma página leva para sumir: sem pressa, e quando outra já vai ser escrita.
+const SUMIR = 2.2, SUMIR_LOGO = .35;
 // As duas páginas dividem uma imagem só: a parede já usa quase todas as 16 imagens que um material pode ler.
 const quadro = Object.assign(document.createElement('canvas'), { width: W, height: H * 2 }), x = quadro.getContext('2d', { willReadFrequently: true }), imagem = new T.DataTexture(new Uint8Array(W * H * 8), W, H * 2);
 Object.assign(imagem, { colorSpace: T.NoColorSpace, anisotropy: Math.min(4, maximo), magFilter: T.LinearFilter, minFilter: T.LinearMipmapLinearFilter, generateMipmaps: true, needsUpdate: true });
 x.fillStyle = '#000'; x.fillRect(0, 0, W, H * 2);
-const folhas = [0, 1].map(k => ({ topo: k * H, lugar: new T.Vector4(0, 1.7, 1, 1), escrito: new T.Vector4(), forca: new T.Vector4(), some: 1, tom: 0, alvo: 1, pronta: true, dura: [1, 1, 1, 1], ate: -1 }));
+const folhas = [0, 1].map(k => ({ topo: k * H, lugar: new T.Vector4(0, 1.7, 1, 1), escrito: new T.Vector4(), forca: new T.Vector4(), some: 1, sumir: SUMIR, tom: 0, alvo: 1, pronta: true, dura: [1, 1, 1, 1], ritmo: [], palavras: [], ate: -1 }));
 let atual = 0, tarefas = [];
 export const uEscrita = {
   uFolhas: { value: imagem }, uLugarA: { value: folhas[0].lugar }, uLugarB: { value: folhas[1].lugar },
@@ -21,7 +25,7 @@ void traco(float meio, vec4 lugar, vec4 escrito, vec4 forca, float some, float t
   vec2 c = (p.xy - lugar.xy)/lugar.zw + .5; vec3 k = texture2D(uFolhas, vec2(clamp(c.x, .001, .999), clamp(1. - c.y, .004, .996)*.5 + meio)).rgb;
   if (some >= 1. || k.r < .02 || any(greaterThan(abs(c - .5), vec2(.5)))) return;
   vec4 qual = vec4(equal(ivec4(clamp(k.b*4., 0., 3.)), ivec4(0, 1, 2, 3))); bool sangue = tom > 1.5; float grao = texture(uRuido, vec3(p.xy*3.1, .3)).r*.55 + texture(uRuido, vec3(p.xy*11., .8)).g*.45;
-  float v = smoothstep(.26, .52, k.r*(sangue ? 1.1 + .5*grao : .78 + .56*grao)), ja = smoothstep(-.02, .05, dot(escrito, qual)*1.08 - k.g)*smoothstep(some*1.25 - .25, some*1.25, grao + .001); v *= ja;
+  float v = smoothstep(.26, .52, k.r*(sangue ? 1.1 + .5*grao : .78 + .56*grao)), ja = smoothstep(0., ${MACIO}, dot(escrito, qual)*${1 + MACIO} - k.g)*smoothstep(some*1.25 - .25, some*1.25, grao + .001); v *= ja;
   vec3 tinta = sangue ? vec3(.055, .003, .002) : tom > .5 ? vec3(.50, .53, .55) : vec3(.62, .57, .47);
   cor = mix(cor*(1. - (sangue ? 0. : .62)*smoothstep(.04, .17, k.r)*ja), tinta, v*(sangue ? .92 : .86)); rug = mix(rug, sangue ? .8 : .95, v);
   brilho += sangue ? vec3(.62, .035, .02)*v*(dot(forca, qual) + .10) : tinta*v*dot(forca, qual);
@@ -67,27 +71,32 @@ export function diagrama(versos, tema, largura, corpo, maximoDeLinhas) {
 }
 
 // A folha que sai só dá lugar à próxima depois de sumir por inteiro.
-export const folhaLivre = () => { const f = folhas[1 - atual]; f.pressa = f.some < 1; return !f.pressa && !tarefas.length; };
+export const folhaLivre = () => { const f = folhas[1 - atual]; if (f.some < 1) f.sumir = Math.min(f.sumir, SUMIR_LOGO); return f.some >= 1 && !tarefas.length; };
 
 export function escrevePagina(blocos, { tema, espelhado, x: cx, y: cy, largura, altura, corpo }) {
-  folhas[atual].alvo = 1; atual = 1 - atual;
+  Object.assign(folhas[atual], { alvo: 1, sumir: Math.min(folhas[atual].sumir, SUMIR_LOGO) }); atual = 1 - atual;
   const f = folhas[atual], folga = corpo * 1.1, largo = Math.max(largura + folga * 2, (altura + corpo) * W / H), escala = W / largo, px = corpo * escala, dir = tema === 'vozes' ? .5 : .06;
   x.save(); x.setTransform(1, 0, 0, 1, 0, f.topo); x.beginPath(); x.rect(0, 0, W, H); x.clip(); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
   x.font = `${px}px ${FONTES[tema] ?? FONTES.carta}${RESERVA}`; x.textBaseline = 'middle';
   const total = blocos.flat().length, passo = px * (ENTRELINHA[tema] ?? ENTRELINHA.carta), margem = (W - largura * escala) / 2;
   if (espelhado) x.setTransform(-1, 0, 0, 1, W, f.topo);
   // Hastes de uma linha invadem a vizinha, então a ordem acompanha o contorno de cada letra e não a faixa da linha.
-  const letras = []; let y = H / 2 - passo * (total - 1) / 2;
+  const letras = [], espaco = x.measureText(' ').width; f.palavras = blocos.map(() => []); let y = H / 2 - passo * (total - 1) / 2;
   blocos.forEach((linhas, i) => {
-    const soma = linhas.reduce((s, l) => s + x.measureText(l).width, 0); let antes = 0;
+    const todas = linhas.flatMap(l => l.split(' ')), soma = todas.reduce((s, p) => s + x.measureText(p).width, 0), vaos = todas.length - 1;
+    const vao = vaos ? Math.min(Math.max(VAO, espaco / (soma + espaco * vaos)), .5 / vaos) : 0, parte = (1 - vao * vaos) / soma, azul = (i + .5) / VERSOS * 255; let a = 0;
     for (const l of linhas) {
-      const w = x.measureText(l).width, x0 = tema === 'vozes' || espelhado ? (W - w) / 2 : margem + Math.random() * px * dir, azul = (i + .5) / VERSOS * 255; let esq = x0;
-      for (const ch of l) {
-        const lc = x.measureText(ch).width, meio = esq + lc / 2, ordem = x.createLinearGradient(x0 - meio, 0, x0 + w - meio, 0); esq += lc; if (ch === ' ') continue;
-        ordem.addColorStop(0, `rgb(${CONTORNO},${antes / soma * 255},${azul})`); ordem.addColorStop(1, `rgb(${CONTORNO},${(antes + w) / soma * 255},${azul})`);
-        letras.push({ ch, lc, ordem, x: meio, y: y + (Math.random() - .5) * px * .07, gira: (Math.random() - .5) * .06 });
+      let esq = tema === 'vozes' || espelhado ? (W - x.measureText(l).width) / 2 : margem + Math.random() * px * dir;
+      for (const p of l.split(' ')) {
+        const lp = x.measureText(p).width, x0 = esq, b = a + lp * parte; f.palavras[i].push([a, b, p.length]);
+        for (const ch of p) {
+          const lc = x.measureText(ch).width, meio = esq + lc / 2, ordem = x.createLinearGradient(x0 - meio, 0, x0 + lp - meio, 0); esq += lc;
+          ordem.addColorStop(0, `rgb(${CONTORNO},${a * 255},${azul})`); ordem.addColorStop(1, `rgb(${CONTORNO},${b * 255},${azul})`);
+          letras.push({ ch, lc, ordem, x: meio, y: y + (Math.random() - .5) * px * .07, gira: (Math.random() - .5) * .06 });
+        }
+        esq += espaco; a = b + vao;
       }
-      antes += w; y += passo;
+      y += passo;
     }
   });
   const base = x.getTransform(), fonte = x.font; x.restore();
@@ -107,19 +116,27 @@ export function escrevePagina(blocos, { tema, espelhado, x: cx, y: cy, largura, 
     gl.copyTextureToTexture(faixa, imagem, null, new T.Vector2(0, f.topo + i * alto));
   }), () => { f.pronta = true; }];
   f.lugar.set(cx, cy, largo, largo * H / W); f.escrito.set(0, 0, 0, 0); f.forca.set(0, 0, 0, 0);
-  Object.assign(f, { ate: -1, alvo: 0, some: 0, pressa: false, pronta: false, tom: espelhado ? 2 : tema === 'vozes' ? 1 : 0 });
+  Object.assign(f, { ritmo: [], ate: -1, alvo: 0, some: 0, sumir: SUMIR, pronta: false, tom: espelhado ? 2 : tema === 'vozes' ? 1 : 0 });
 }
-export function escreveVerso(i, segundos) { const f = folhas[atual]; f.ate = i; f.dura[i] = Math.max(.35, segundos); }
-export function apagaEscrita() { for (const f of folhas) f.alvo = 1; }
+// "ritmo" traz o começo e o fim de cada palavra na música; sem ele, ou se não casar com o texto, o verso é escrito por igual em "segundos".
+export function escreveVerso(i, segundos, ritmo) {
+  const f = folhas[atual], palavras = f.palavras[i] ?? []; f.ate = i; f.dura[i] = Math.max(.35, segundos);
+  f.ritmo[i] = ritmo?.length === palavras.length ? ritmo.map(([de, ate], k) => { const [a, b, letras] = palavras[k]; return [de, Math.min(ate, de + .15 + letras * .08), a / (1 + MACIO), (b + MACIO) / (1 + MACIO)]; }) : null;
+}
+function escritoEm(ritmo, t) {
+  for (const [de, ate, a, b] of ritmo) { if (t < de) return a; if (t < ate) return a + (b - a) * (t - de) / (ate - de); }
+  return 1;
+}
+export function apagaEscrita(prazo = SUMIR) { for (const f of folhas) if (!f.alvo) Object.assign(f, { alvo: 1, sumir: limita(prazo, SUMIR_LOGO, SUMIR) }); }
 export const paginaAtual = () => folhas[atual];
 
-export function andaEscrita(dt, semMovimento) {
+export function andaEscrita(dt, semMovimento, tempo) {
   for (const t0 = performance.now(); tarefas.length && performance.now() - t0 < 1.5;) tarefas.shift()();
   folhas.forEach((f, k) => {
     if (!f.pronta) { uEscrita.uSome.value.setComponent(k, 1); return; }
-    f.some = f.alvo ? limita(f.some + dt / (f.pressa ? .8 : 2.2)) : 0;
+    f.some = f.alvo ? limita(f.some + dt / f.sumir) : 0;
     for (let i = 0; i < VERSOS; i++) {
-      const e = f.escrito.getComponent(i); if (i <= f.ate && e < 1) f.escrito.setComponent(i, semMovimento || i < f.ate ? limita(e + dt * 4) : limita(e + dt / f.dura[i]));
+      const e = f.escrito.getComponent(i); if (i <= f.ate && e < 1) f.escrito.setComponent(i, semMovimento || i < f.ate ? limita(e + dt * 4) : f.ritmo[i] ? Math.max(e, Math.min(escritoEm(f.ritmo[i], tempo), e + dt * 3)) : limita(e + dt / f.dura[i]));
       f.forca.setComponent(i, aproxima(f.forca.getComponent(i), i > f.ate ? 0 : i === f.ate ? .30 : .085, dt, 2.5));
     }
     uEscrita.uSome.value.setComponent(k, f.some); uEscrita.uTom.value.setComponent(k, f.tom);

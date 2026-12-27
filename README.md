@@ -42,7 +42,7 @@ A cena 3D de `dreamer.html` fica em `Assets/Dreamer`:
 - `cena.js`: arquivo que o site carrega, gerado a partir de `Fonte/`. Não editar direto.
 - `Fonte/`: código da cena. Depois de mudar algo, rodar `node Assets/Dreamer/Fonte/gerar.mjs`.
 - `fragmentos.json`: os textos. O campo `at` diz em que ponto do corredor o objeto fica; um texto novo sem objeto próprio vira uma folha presa na parede.
-- `audio/`: as músicas e o tempo de cada verso. `porta.mp3` reúne os sons da porta do fim, já cortados um a um; o instante de cada um está em `Fonte/efeitos.js`.
+- `audio/`: as músicas e o tempo de cada verso e de cada palavra. `porta.mp3` reúne os sons da porta do fim, já cortados um a um; o instante de cada um está em `Fonte/efeitos.js`.
 - `Materiais/`: superfícies e objetos (em `leve/`, as superfícies com metade do lado, usadas no celular), gerados por `python Assets/Dreamer/Fonte/materiais.py` e depois `node Assets/Dreamer/Fonte/modelos.mjs`.
 - `Materiais/luz_parede.avif` e `luz_piso.avif`: a luz do corredor antes da mudança, calculada por `node Assets/Dreamer/Fonte/luz/assar.mjs`. Só precisa ser refeita quando mudam as portas, as peças ou as medidas dele.
 - `Materiais/desenho_porta.avif`: o desenho do papel que sai por baixo da porta, gerado por `node Assets/Dreamer/Fonte/Desenho/desenho.mjs` (pede o ffmpeg).

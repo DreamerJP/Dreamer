@@ -2,39 +2,46 @@
   "tema": "vozes",
   "linhas": [
     {
-      "t": 64.11,
-      "fim": 66.28,
-      "texto": "I am the first"
+      "t": 64.86,
+      "fim": 66.96,
+      "texto": "I am the first",
+      "palavras": [[64.86, 64.98], [65.36, 65.62], [65.82, 65.94], [66.12, 66.78]]
     },
     {
-      "t": 67.02,
-      "fim": 69.65,
-      "texto": "a shadow at the end"
+      "t": 66.96,
+      "fim": 70.62,
+      "texto": "a shadow at the end",
+      "palavras": [[66.96, 67.08], [68.62, 69.34], [69.72, 69.84], [69.86, 70.0], [70.2, 70.48]]
     },
     {
-      "t": 69.72,
+      "t": 70.62,
       "fim": 73.45,
-      "texto": "of the hallway"
+      "texto": "of the hallway",
+      "palavras": [[70.62, 70.88], [71.06, 71.22], [71.32, 72.36]]
     },
     {
-      "t": 76.52,
-      "fim": 79.47,
-      "texto": "I spin the carousel"
+      "t": 77.82,
+      "fim": 79.86,
+      "texto": "I spin the carousel",
+      "palavras": [[77.82, 77.94], [78.02, 78.5], [78.86, 78.98], [79.16, 79.72]]
     },
     {
-      "t": 80.29,
-      "fim": 84.75,
-      "texto": "the laughter recedes away"
+      "t": 79.86,
+      "fim": 85.82,
+      "texto": "the laughter recedes away",
+      "palavras": [[79.86, 80.12], [81.78, 82.84], [84.2, 85.06], [85.16, 85.62]]
     },
     {
-      "t": 85.32,
-      "fim": 89.44,
-      "texto": "my finger on your lips"
+      "t": 87.3,
+      "fim": 90.12,
+      "texto": "my finger on your lips",
+      "palavras": [[87.3, 87.5], [87.66, 88.24], [88.52, 88.64], [88.68, 89.02], [89.42, 89.92]]
     },
     {
-      "t": 90.35,
+      "t": 91.38,
       "fim": 94.85,
-      "texto": "I stole something precious"
+      "texto": "I stole something precious",
+      "palavras": [[91.38, 91.5], [91.58, 92.0], [92.18, 92.84], [93.0, 94.4]]
     },
     {
       "t": 117,
@@ -65,44 +72,52 @@
       "canto": 5
     },
     {
-      "t": 151.4,
-      "fim": 155.34,
-      "texto": "I am the second"
+      "t": 153.5,
+      "fim": 156.1,
+      "texto": "I am the second",
+      "palavras": [[153.5, 153.62], [154.02, 154.26], [154.44, 154.56], [154.72, 155.9]]
     },
     {
-      "t": 156.58,
-      "fim": 160.48,
-      "texto": "alone in a faceless crowd"
+      "t": 157.6,
+      "fim": 161.32,
+      "texto": "alone in a faceless crowd",
+      "palavras": [[157.6, 158.34], [158.58, 158.7], [158.88, 159.0], [159.16, 160.04], [160.16, 161.12]]
     },
     {
-      "t": 161.5,
-      "fim": 164.33,
-      "texto": "a human caught"
+      "t": 162.84,
+      "fim": 165.26,
+      "texto": "a human caught",
+      "palavras": [[162.84, 162.96], [163.16, 164.18], [164.48, 165.06]]
     },
     {
-      "t": 164.73,
-      "fim": 167.05,
-      "texto": "in monochrome dreams"
+      "t": 165.62,
+      "fim": 167.98,
+      "texto": "in monochrome dreams",
+      "palavras": [[165.62, 165.74], [165.86, 167.04], [167.14, 167.78]]
     },
     {
-      "t": 167.46,
+      "t": 168.26,
       "fim": 171.66,
-      "texto": "I scream to wake up"
+      "texto": "I scream to wake up",
+      "palavras": [[168.26, 168.38], [168.42, 168.94], [169.1, 169.34], [169.58, 170.14], [170.56, 170.68]]
     },
     {
-      "t": 172.39,
-      "fim": 178.36,
-      "texto": "my voice drowns deep underground"
+      "t": 173.36,
+      "fim": 179.18,
+      "texto": "my voice drowns deep underground",
+      "palavras": [[173.36, 173.7], [173.96, 174.72], [174.94, 176.02], [176.64, 177.04], [177.36, 178.98]]
     },
     {
-      "t": 178.41,
-      "fim": 182.24,
-      "texto": "only the dead can hear me,"
+      "t": 179.84,
+      "fim": 182.92,
+      "texto": "only the dead can hear me,",
+      "palavras": [[179.84, 180.22], [180.42, 180.56], [180.7, 181.1], [181.22, 181.44], [182.06, 182.48], [182.6, 182.72]]
     },
     {
-      "t": 182.18,
+      "t": 183.34,
       "fim": 186.34,
-      "texto": "see me"
+      "texto": "see me",
+      "palavras": [[183.34, 184.28], [185.84, 186.0]]
     },
     {
       "t": 237.86,
@@ -115,24 +130,28 @@
       "texto": "The master"
     },
     {
-      "t": 243.56,
+      "t": 243.94,
       "fim": 247.48,
-      "texto": "a sentinel of awakeness"
+      "texto": "a sentinel of awakeness",
+      "palavras": [[243.94, 244.0], [244.0, 244.76], [244.94, 245.06], [245.18, 246.1]]
     },
     {
-      "t": 249.67,
+      "t": 249.84,
       "fim": 252.93,
-      "texto": "I hold truth like a torch"
+      "texto": "I hold truth like a torch",
+      "palavras": [[249.84, 249.96], [250.12, 250.62], [250.7, 251.02], [251.12, 251.38], [251.5, 251.62], [251.76, 252.32]]
     },
     {
-      "t": 253.36,
+      "t": 253.42,
       "fim": 257.82,
-      "texto": "shadows flicker before me"
+      "texto": "shadows flicker before me",
+      "palavras": [[253.42, 254.3], [254.72, 255.46], [255.7, 256.38], [256.52, 256.74]]
     },
     {
-      "t": 260.39,
-      "fim": 263.05,
-      "texto": "rapid eye follow the"
+      "t": 260.22,
+      "fim": 262.96,
+      "texto": "rapid eye follow the",
+      "palavras": [[260.22, 260.68], [260.9, 261.38], [261.56, 262.28], [262.6, 262.72]]
     },
     {
       "t": 262.96,
@@ -140,9 +159,10 @@
       "texto": "chain of thought"
     },
     {
-      "t": 265.18,
+      "t": 265.36,
       "fim": 271.55,
-      "texto": "until the silence ends"
+      "texto": "until the silence ends",
+      "palavras": [[265.36, 265.96], [266.66, 266.78], [266.94, 268.22], [269.66, 270.04]]
     }
   ]
 }

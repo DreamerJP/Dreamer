@@ -2,179 +2,214 @@
   "tema": "carta",
   "linhas": [
     {
-      "t": 29.12,
+      "t": 29.38,
       "fim": 32.65,
-      "texto": "A letter to my future self"
+      "texto": "A letter to my future self",
+      "palavras": [[29.38, 29.5], [29.58, 30.44], [30.68, 30.86], [31.08, 31.22], [31.34, 31.92], [32.0, 32.32]]
     },
     {
-      "t": 32.82,
+      "t": 33.36,
       "fim": 36.43,
-      "texto": "Am I still happy? I began"
+      "texto": "Am I still happy? I began",
+      "palavras": [[33.36, 33.48], [33.64, 33.76], [33.82, 34.06], [34.14, 34.7], [34.88, 35.0], [35.02, 35.88]]
     },
     {
-      "t": 36.35,
+      "t": 36.88,
       "fim": 39.78,
-      "texto": "Have I grown up pretty?"
+      "texto": "Have I grown up pretty?",
+      "palavras": [[36.88, 37.24], [37.38, 37.5], [37.52, 38.12], [38.38, 38.5], [38.58, 39.44]]
     },
     {
-      "t": 39.85,
+      "t": 40.62,
       "fim": 43.45,
-      "texto": "Is daddy still a good man?"
+      "texto": "Is daddy still a good man?",
+      "palavras": [[40.62, 40.74], [40.82, 41.2], [41.38, 41.8], [41.98, 42.06], [42.06, 42.24], [42.38, 42.9]]
     },
     {
-      "t": 43.76,
+      "t": 44.38,
       "fim": 47.13,
-      "texto": "Am I still friends with Colleen?"
+      "texto": "Am I still friends with Colleen?",
+      "palavras": [[44.38, 44.5], [44.64, 44.76], [44.78, 45.06], [45.18, 45.54], [45.6, 45.74], [45.84, 46.86]]
     },
     {
-      "t": 47.32,
+      "t": 47.84,
       "fim": 50.91,
-      "texto": "I'm sure that I'm still laughing"
+      "texto": "I'm sure that I'm still laughing",
+      "palavras": [[47.84, 48.0], [48.14, 48.4], [48.46, 48.66], [48.76, 48.9], [49.02, 49.34], [49.42, 50.46]]
     },
     {
-      "t": 51.01,
+      "t": 51.98,
       "fim": 57.84,
-      "texto": "Aren't I? Aren't I?"
+      "texto": "Aren't I? Aren't I?",
+      "palavras": [[51.98, 52.2], [52.66, 52.78], [55.16, 55.38], [56.52, 56.64]]
     },
     {
-      "t": 65.79,
+      "t": 65.9,
       "fim": 69.23,
-      "texto": "Hey there to my future self"
+      "texto": "Hey there to my future self",
+      "palavras": [[65.9, 66.34], [66.52, 66.92], [67.12, 67.28], [67.52, 67.68], [67.82, 68.3], [68.44, 68.74]]
     },
     {
-      "t": 69.44,
+      "t": 69.74,
       "fim": 72.78,
-      "texto": "If you forget how to smile"
+      "texto": "If you forget how to smile",
+      "palavras": [[69.74, 69.86], [69.94, 70.06], [70.32, 70.8], [70.98, 71.2], [71.26, 71.38], [71.44, 72.18]]
     },
     {
-      "t": 73.01,
+      "t": 73.54,
       "fim": 76.48,
-      "texto": "I have this to tell you"
+      "texto": "I have this to tell you",
+      "palavras": [[73.54, 73.66], [73.78, 74.04], [74.18, 74.4], [74.6, 74.72], [74.82, 75.38], [75.54, 75.84]]
     },
     {
-      "t": 76.5,
+      "t": 76.7,
       "fim": 79.9,
-      "texto": "Remember it once in a while"
+      "texto": "Remember it once in a while",
+      "palavras": [[76.7, 77.54], [77.7, 77.82], [78.02, 78.18], [78.42, 78.54], [78.62, 78.74], [78.74, 79.46]]
     },
     {
-      "t": 80.14,
-      "fim": 83.31,
-      "texto": "Ten years ago your past self"
+      "t": 80.5,
+      "fim": 83.4,
+      "texto": "Ten years ago your past self",
+      "palavras": [[80.5, 80.76], [80.9, 81.22], [81.34, 81.66], [81.86, 82.02], [82.12, 82.66], [82.84, 83.2]]
     },
     {
-      "t": 83.66,
-      "fim": 87.61,
-      "texto": "Prayed for your happiness"
+      "t": 84.2,
+      "fim": 87.7,
+      "texto": "Prayed for your happiness",
+      "palavras": [[84.2, 84.78], [84.86, 85.02], [85.16, 85.86], [85.98, 87.5]]
     },
     {
-      "t": 87.56,
+      "t": 87.74,
       "fim": 94.43,
-      "texto": "Please don't lose hope"
+      "texto": "Please don't lose hope",
+      "palavras": [[87.74, 88.92], [89.18, 89.6], [91.08, 91.82], [91.98, 93.22]]
     },
     {
-      "t": 94.85,
+      "t": 95.1,
       "fim": 101.42,
-      "texto": "Oh, oh what a pair, me and you"
+      "texto": "Oh, oh what a pair, me and you",
+      "palavras": [[95.1, 96.4], [96.78, 97.9], [98.44, 98.94], [98.98, 99.1], [99.12, 99.64], [100.12, 100.3], [100.44, 100.56], [100.62, 100.88]]
     },
     {
-      "t": 101.48,
-      "fim": 108.7,
-      "texto": "Put here to feel joy, not be blue"
+      "t": 101.94,
+      "fim": 108.76,
+      "texto": "Put here to feel joy, not be blue",
+      "palavras": [[101.94, 102.64], [102.82, 103.88], [105.1, 105.24], [105.56, 106.26], [106.42, 107.04], [107.38, 107.56], [107.66, 107.82], [108.1, 108.56]]
     },
     {
-      "t": 108.88,
+      "t": 109.18,
       "fim": 116.17,
-      "texto": "Sad times and bad times, see them through"
+      "texto": "Sad times and bad times, see them through",
+      "palavras": [[109.18, 110.2], [110.34, 111.82], [112.48, 112.6], [112.86, 113.6], [113.74, 114.44], [114.58, 114.9], [114.98, 115.14], [115.3, 115.74]]
     },
     {
-      "t": 116.63,
+      "t": 116.94,
       "fim": 122.63,
-      "texto": "Soon we will know if it's for real"
+      "texto": "Soon we will know if it's for real",
+      "palavras": [[116.94, 117.32], [117.42, 117.58], [117.82, 118.06], [118.14, 118.9], [120.7, 120.82], [120.98, 121.12], [121.28, 121.54], [121.76, 122.12]]
     },
     {
-      "t": 123.28,
+      "t": 123.76,
       "fim": 130.96,
-      "texto": "What we both feel"
+      "texto": "What we both feel",
+      "palavras": [[123.76, 124.38], [124.66, 125.44], [127.4, 127.68], [128.3, 128.72]]
     },
     {
-      "t": 138.28,
+      "t": 137.84,
       "fim": 142.72,
-      "texto": "Though I can't know for sure how things worked out for us"
+      "texto": "Though I can't know for sure how things worked out for us",
+      "palavras": [[137.84, 138.12], [138.48, 138.6], [138.66, 138.86], [138.94, 139.12], [139.26, 139.38], [139.42, 139.64], [140.16, 140.28], [140.42, 140.76], [140.84, 141.1], [141.2, 141.32], [141.58, 141.76], [141.82, 141.94]]
     },
     {
-      "t": 143,
+      "t": 143.5,
       "fim": 148.45,
-      "texto": "No matter how hard it gets you have to realize"
+      "texto": "No matter how hard it gets you have to realize",
+      "palavras": [[143.5, 143.62], [143.64, 143.9], [143.98, 144.1], [144.26, 144.5], [144.6, 144.7], [144.7, 145.04], [146.18, 146.3], [146.38, 146.52], [146.62, 146.74], [146.78, 147.6]]
     },
     {
-      "t": 148.64,
+      "t": 149.02,
       "fim": 153.53,
-      "texto": "We weren't put on this earth to suffer, and cry"
+      "texto": "We weren't put on this earth to suffer, and cry",
+      "palavras": [[149.02, 149.14], [149.16, 149.42], [149.52, 149.68], [149.8, 149.92], [149.94, 150.08], [150.2, 150.52], [150.6, 150.72], [150.82, 151.2], [152.22, 152.36], [152.46, 153.04]]
     },
     {
-      "t": 153.54,
+      "t": 154.16,
       "fim": 159.93,
-      "texto": "We were made for being happy, so be happy"
+      "texto": "We were made for being happy, so be happy",
+      "palavras": [[154.16, 154.28], [154.32, 154.44], [154.5, 154.8], [155.02, 155.14], [155.22, 155.54], [155.58, 155.86], [157.4, 157.58], [158.66, 158.78], [159.06, 159.4]]
     },
     {
-      "t": 159.93,
+      "t": 160.46,
       "fim": 161.78,
-      "texto": "For me"
+      "texto": "For me",
+      "palavras": [[160.46, 160.6], [160.7, 160.86]]
     },
     {
-      "t": 161.68,
+      "t": 162.58,
       "fim": 164.11,
-      "texto": "For you"
+      "texto": "For you",
+      "palavras": [[162.58, 162.72], [162.82, 162.94]]
     },
     {
-      "t": 164.04,
+      "t": 164.9,
       "fim": 167.31,
-      "texto": "Please"
+      "texto": "Please",
+      "palavras": [[164.9, 165.16]]
     },
     {
-      "t": 167.57,
+      "t": 167.75,
       "fim": 174.18,
-      "texto": "Oh, oh what a pair, me and you"
+      "texto": "Oh, oh what a pair, me and you",
+      "palavras": [[167.75, 168.7], [169.78, 169.96], [170.6, 171.76], [171.78, 171.88], [171.88, 172.5], [172.84, 173.02], [173.04, 173.24], [173.34, 173.62]]
     },
     {
-      "t": 174.42,
+      "t": 174.7,
       "fim": 181.52,
-      "texto": "Put here to feel joy, not be blue"
+      "texto": "Put here to feel joy, not be blue",
+      "palavras": [[174.7, 175.46], [175.58, 176.78], [177.82, 177.96], [178.3, 178.68], [179.2, 179.8], [180.12, 180.4], [180.42, 180.54], [180.74, 181.24]]
     },
     {
-      "t": 181.5,
+      "t": 182.04,
       "fim": 189.25,
-      "texto": "Sad times and bad times, see them through"
+      "texto": "Sad times and bad times, see them through",
+      "palavras": [[182.04, 183.12], [183.22, 184.64], [185.28, 185.42], [185.62, 186.34], [186.46, 187.2], [187.34, 187.64], [187.7, 187.86], [188.04, 188.74]]
     },
     {
-      "t": 189.3,
+      "t": 189.64,
       "fim": 195.86,
-      "texto": "Soon we will know if it's for real"
+      "texto": "Soon we will know if it's for real",
+      "palavras": [[189.64, 190.02], [190.12, 190.24], [190.36, 190.6], [190.7, 191.58], [193.36, 193.54], [193.78, 193.92], [194.06, 194.32], [194.46, 195.12]]
     },
     {
-      "t": 196.07,
+      "t": 196.48,
       "fim": 204.05,
-      "texto": "What we both feel"
+      "texto": "What we both feel",
+      "palavras": [[196.48, 197.12], [197.38, 198.94], [199.66, 200.56], [201.04, 202.08]]
     },
     {
-      "t": 203.95,
+      "t": 204.22,
       "fim": 210.94,
-      "texto": "We were put here on this earth, put here to feel joy"
+      "texto": "We were put here on this earth, put here to feel joy",
+      "palavras": [[204.22, 204.34], [204.5, 204.7], [204.76, 205.0], [205.12, 205.42], [205.6, 205.72], [205.76, 205.94], [206.2, 206.32], [206.98, 207.14], [207.26, 207.52], [207.6, 207.72], [207.76, 209.4], [209.64, 210.26]]
     },
     {
-      "t": 210.84,
+      "t": 211.46,
       "fim": 218.4,
-      "texto": "We were put here on this earth, put here to feel joy"
+      "texto": "We were put here on this earth, put here to feel joy",
+      "palavras": [[211.46, 211.6], [211.78, 211.98], [212.06, 212.22], [212.42, 212.68], [212.86, 212.98], [213.02, 213.26], [213.46, 213.64], [214.24, 214.38], [214.54, 214.82], [214.9, 215.02], [215.04, 216.68], [216.92, 217.64]]
     },
     {
-      "t": 218.34,
+      "t": 218.76,
       "fim": 225.41,
-      "texto": "We were put here on this earth, put here to feel joy"
+      "texto": "We were put here on this earth, put here to feel joy",
+      "palavras": [[218.76, 218.88], [219.04, 219.22], [219.3, 219.46], [219.62, 219.94], [220.1, 220.22], [220.26, 220.52], [220.66, 220.8], [221.52, 221.64], [221.78, 222.04], [222.1, 222.22], [222.3, 223.7], [224.14, 224.62]]
     },
     {
-      "t": 225.38,
+      "t": 226.16,
       "fim": 233.38,
-      "texto": "We were put here on this earth, put here to feel joy"
+      "texto": "We were put here on this earth, put here to feel joy",
+      "palavras": [[226.16, 226.28], [226.36, 226.5], [226.64, 226.82], [226.88, 227.0], [227.02, 227.1], [227.1, 227.26], [227.28, 227.46], [228.9, 229.02], [229.1, 229.38], [229.42, 229.54], [229.66, 231.16], [231.46, 232.1]]
     }
   ]
 }

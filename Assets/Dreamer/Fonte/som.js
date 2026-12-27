@@ -1,11 +1,12 @@
 import { limita } from './base.js';
 import { andaEscrita, apagaEscrita, diagrama, escrevePagina, escreveVerso, folhaLivre } from './letreiro.js';
 
-/* Faixas em ciclo. "inicio" pula a introdução sem tocar no arquivo: os tempos da letra continuam absolutos. */
+/* Faixas em ciclo. "inicio" pula a introdução sem tocar no arquivo: os tempos da letra continuam absolutos. "ganho" iguala o volume de uma gravação mais alta que as outras. */
 const PASTA = new URL('./audio/', import.meta.url).href, VOLUME = .5, ENTRADA = 1600, RECUO = .6, RESPIRO = 3;
 const FAIXAS = [
   { arquivo: 'Letter - From the Lost Days.mp3', letra: 'Letter - From the Lost Days.json', traducao: 'Letter - From the Lost Days.pt.json', inicio: 22 },
-  { arquivo: 'Rain of Brass Petals - Three Voices Edit.mp3', letra: 'Rain of Brass Petals - Three Voices Edit.json', traducao: 'Rain of Brass Petals - Three Voices Edit.pt.json', inicio: 52 }
+  { arquivo: 'Rain of Brass Petals - Three Voices Edit.mp3', letra: 'Rain of Brass Petals - Three Voices Edit.json', traducao: 'Rain of Brass Petals - Three Voices Edit.pt.json', inicio: 52 },
+  { arquivo: 'I Want Love (Studio Mix).mp3', letra: 'I Want Love (Studio Mix).json', traducao: 'I Want Love (Studio Mix).pt.json', ganho: .7 }
 ];
 const endereco = nome => PASTA + encodeURIComponent(nome);
 
@@ -61,22 +62,27 @@ function acompanha(dt) {
   if (!faixa || !vistaAtual || recolhido) return;
   const v = vistaAtual, t = faixa.currentTime, novo = blocos.findIndex(b => t >= b.t - .3 && t <= b.fim + 1.6);
   parado = Math.abs(v.vai - v.x) < .1 ? parado + dt : 0;
-  if (novo !== bloco) { bloco = novo; verso = -1; pagina = null; if (novo < 0) apagaEscrita(); }
+  if (novo !== bloco) { bloco = novo; verso = -1; pagina = null; if (novo < 0) apagaEscrita((blocos.find(b => b.t > t)?.t ?? Infinity) - t); }
   if (bloco < 0) return;
   const { linhas } = blocos[bloco], i = linhas.findLastIndex(l => l.t <= t + .12); if (i < 0) return;
   const l = linhas[i], fim = l.fim ?? linhas[i + 1]?.t ?? l.t + 3, cortada = pagina && (pagina.esq < v.vai - v.meia + .1 || pagina.dir > v.vai + v.meia - .1);
+  const proximo = linhas[i + 1], ultima = l.palavras?.at(-1);
+  if (pagina && proximo && i === verso && i === pagina.ate - 1) {
+    const escrito = ultima ? Math.min(ultima[1], ultima[0] + 1) : l.t + Math.min((fim - l.t) * .82, 4.5);
+    if (t > Math.min(Math.max(escrito + .1, proximo.t - .9), Math.max(ultima ? ultima[0] + .5 : escrito, proximo.t - .4))) apagaEscrita(proximo.t - t);
+  }
   // Quem andou deixa a página para trás: ela recomeça inteira onde a pessoa parou, no verso que está sendo cantado.
   const abre = !pagina || i < pagina.de || i >= pagina.ate || cortada && (i !== verso || parado > .25 && fim - t > .8);
   if (i === verso && !abre || abre && !folhaLivre()) return;
   if (abre) abrePagina(blocos[bloco], i, v);
-  verso = i; escreveVerso(i - pagina.de, Math.max(.7, Math.min((fim - l.t) * .82, 4.5) - Math.max(0, t - l.t)));
+  verso = i; escreveVerso(i - pagina.de, Math.max(.7, Math.min((fim - l.t) * .82, 4.5) - Math.max(0, t - l.t)), l.palavras);
 }
 
 function esmaece(alvo, ms) {
   clearInterval(pulso); const de = faixa.volume, t0 = performance.now();
   pulso = setInterval(() => { const k = limita((performance.now() - t0) / ms); faixa.volume = limita(de + (alvo - de) * k); if (k >= 1) clearInterval(pulso); }, 40);
 }
-const altura = () => VOLUME * (recolhido ? RECUO : 1) * (abafada ? .4 : 1);
+const altura = () => VOLUME * (FAIXAS[indice].ganho ?? 1) * (recolhido ? RECUO : 1) * (abafada ? .4 : 1);
 const vaiPara = t => { if (faixa.readyState >= 1) faixa.currentTime = t; else faixa.addEventListener('loadedmetadata', () => { faixa.currentTime = t; }, { once: true }); };
 function falhou(erro) {
   // Pausar durante o carregamento e o bloqueio de som antes de um gesto não são defeito do arquivo.
@@ -121,5 +127,5 @@ export function busca(fracao) {
 // Com a lâmpada na mão a faixa não troca: cada movimento seguinte levaria também a nova para o fim.
 export function segura() { segurada = true; }
 export function solta(noFim) { segurada = false; if (faixa?.ended || noFim && andamento().total > 0) passa(); }
-export function andaSom(dt, vista, semMovimento) { vistaAtual = vista; if (tocando) acompanha(dt); andaEscrita(dt, semMovimento); }
+export function andaSom(dt, vista, semMovimento) { vistaAtual = vista; if (tocando) acompanha(dt); andaEscrita(dt, semMovimento, faixa?.currentTime ?? 0); }
 export const faixaDeTeste = () => faixa;

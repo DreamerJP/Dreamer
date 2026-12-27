@@ -2,39 +2,46 @@
   "tema": "vozes",
   "linhas": [
     {
-      "t": 64.11,
-      "fim": 66.28,
-      "texto": "Eu sou o primeiro"
+      "t": 64.86,
+      "fim": 66.96,
+      "texto": "Eu sou o primeiro",
+      "palavras": [[64.86, 65.41], [65.41, 65.85], [65.85, 65.9], [65.9, 66.78]]
     },
     {
-      "t": 67.02,
-      "fim": 69.65,
-      "texto": "Uma sombra no fim"
+      "t": 66.96,
+      "fim": 70.62,
+      "texto": "Uma sombra no fim",
+      "palavras": [[66.96, 67.08], [68.62, 69.81], [69.81, 69.96], [69.96, 70.48]]
     },
     {
-      "t": 69.72,
+      "t": 70.62,
       "fim": 73.45,
-      "texto": "Do corredor"
+      "texto": "Do corredor",
+      "palavras": [[70.62, 71.09], [71.09, 72.36]]
     },
     {
-      "t": 76.52,
-      "fim": 79.47,
-      "texto": "Eu giro o carrossel"
+      "t": 77.82,
+      "fim": 79.86,
+      "texto": "Eu giro o carrossel",
+      "palavras": [[77.82, 78.12], [78.12, 78.89], [78.89, 78.95], [78.95, 79.72]]
     },
     {
-      "t": 80.29,
-      "fim": 84.75,
-      "texto": "As risadas se afastam"
+      "t": 79.86,
+      "fim": 85.82,
+      "texto": "As risadas se afastam",
+      "palavras": [[79.86, 80.12], [81.78, 82.84], [84.2, 84.55], [84.55, 85.62]]
     },
     {
-      "t": 85.32,
-      "fim": 89.44,
-      "texto": "Meu dedo em seus lábios"
+      "t": 87.3,
+      "fim": 90.12,
+      "texto": "Meu dedo em seus lábios",
+      "palavras": [[87.3, 87.73], [87.73, 88.12], [88.12, 88.57], [88.57, 88.89], [88.89, 89.92]]
     },
     {
-      "t": 90.35,
+      "t": 91.38,
       "fim": 94.85,
-      "texto": "Roubei algo precioso"
+      "texto": "Roubei algo precioso",
+      "palavras": [[91.38, 92.27], [92.27, 92.67], [92.67, 94.4]]
     },
     {
       "t": 117,
@@ -65,44 +72,52 @@
       "canto": 5
     },
     {
-      "t": 151.4,
-      "fim": 155.34,
-      "texto": "Eu sou o segundo"
+      "t": 153.5,
+      "fim": 156.1,
+      "texto": "Eu sou o segundo",
+      "palavras": [[153.5, 154.1], [154.1, 154.49], [154.49, 154.54], [154.54, 155.9]]
     },
     {
-      "t": 156.58,
-      "fim": 160.48,
-      "texto": "Sozinho em uma multidão sem face"
+      "t": 157.6,
+      "fim": 161.32,
+      "texto": "Sozinho em uma multidão sem face",
+      "palavras": [[157.6, 158.6], [158.6, 158.69], [158.69, 159.26], [159.26, 159.95], [159.95, 160.5], [160.5, 161.12]]
     },
     {
-      "t": 161.5,
-      "fim": 164.33,
-      "texto": "Alguém preso"
+      "t": 162.84,
+      "fim": 165.26,
+      "texto": "Alguém preso",
+      "palavras": [[162.84, 164.5], [164.5, 165.06]]
     },
     {
-      "t": 164.73,
-      "fim": 167.05,
-      "texto": "Em sonhos sem cor"
+      "t": 165.62,
+      "fim": 167.98,
+      "texto": "Em sonhos sem cor",
+      "palavras": [[165.62, 165.92], [165.92, 166.81], [166.81, 167.36], [167.36, 167.78]]
     },
     {
-      "t": 167.46,
+      "t": 168.26,
       "fim": 171.66,
-      "texto": "Eu grito para acordar"
+      "texto": "Eu grito para acordar",
+      "palavras": [[168.26, 168.47], [168.47, 168.86], [168.86, 169.64], [169.64, 170.68]]
     },
     {
-      "t": 172.39,
-      "fim": 178.36,
-      "texto": "Minha voz se afoga sob a terra"
+      "t": 173.36,
+      "fim": 179.18,
+      "texto": "Minha voz se afoga sob a terra",
+      "palavras": [[173.36, 174.56], [174.56, 175.49], [175.49, 176.02], [176.64, 177.49], [177.49, 177.99], [177.99, 178.21], [178.21, 178.98]]
     },
     {
-      "t": 178.41,
-      "fim": 182.24,
-      "texto": "Somente os mortos podem me ouvir"
+      "t": 179.84,
+      "fim": 182.92,
+      "texto": "Somente os mortos podem me ouvir",
+      "palavras": [[179.84, 180.46], [180.46, 180.53], [180.53, 181.06], [181.06, 181.44], [182.06, 182.27], [182.27, 182.72]]
     },
     {
-      "t": 182.18,
+      "t": 183.34,
       "fim": 186.34,
-      "texto": "E me ver"
+      "texto": "E me ver",
+      "palavras": [[183.34, 183.7], [183.7, 184.28], [185.84, 186.0]]
     },
     {
       "t": 237.86,
@@ -115,24 +130,28 @@
       "texto": "O mestre"
     },
     {
-      "t": 243.56,
+      "t": 243.94,
       "fim": 247.48,
-      "texto": "Sentinela da vigília"
+      "texto": "Sentinela da vigília",
+      "palavras": [[243.94, 244.97], [244.97, 245.28], [245.28, 246.1]]
     },
     {
-      "t": 249.67,
+      "t": 249.84,
       "fim": 252.93,
-      "texto": "Seguro a verdade como uma tocha"
+      "texto": "Seguro a verdade como uma tocha",
+      "palavras": [[249.84, 250.52], [250.52, 250.72], [250.72, 251.17], [251.17, 251.37], [251.37, 251.87], [251.87, 252.32]]
     },
     {
-      "t": 253.36,
+      "t": 253.42,
       "fim": 257.82,
-      "texto": "Sombras tremem diante de mim"
+      "texto": "Sombras tremem diante de mim",
+      "palavras": [[253.42, 254.22], [254.22, 255.23], [255.23, 256.07], [256.07, 256.31], [256.31, 256.74]]
     },
     {
-      "t": 260.39,
-      "fim": 263.05,
-      "texto": "Sob as pálpebras, os olhos seguem"
+      "t": 260.22,
+      "fim": 262.96,
+      "texto": "Sob as pálpebras, os olhos seguem",
+      "palavras": [[260.22, 260.41], [260.41, 260.54], [260.54, 261.65], [261.65, 261.83], [261.83, 262.22], [262.22, 262.72]]
     },
     {
       "t": 262.96,
@@ -140,9 +159,10 @@
       "texto": "O fio do pensamento"
     },
     {
-      "t": 265.18,
+      "t": 265.36,
       "fim": 271.55,
-      "texto": "Até que o silêncio acabe"
+      "texto": "Até que o silêncio acabe",
+      "palavras": [[265.36, 265.66], [265.66, 265.96], [266.66, 266.72], [266.72, 268.22], [269.66, 270.04]]
     }
   ]
 }
