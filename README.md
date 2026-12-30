@@ -19,10 +19,6 @@ Explore cada seção como se caminhasse pelas ruas desertas de uma cidade que ex
 
 **Acesse:** [dreamerjp.github.io](https://dreamerjp.github.io/)
 
-O site fica na raiz do endereço porque o repositório se chama `dreamerjp.github.io`. Links antigos, com `/Dreamer/` ou `/dreamer/`, são levados por `404.html` para a mesma página no endereço atual.
-
-`Dreamer/Assets/Filmes/minha_lista_filmes.json` é um atalho (link simbólico) para a lista em `Assets/Filmes`. O DreamerTV lê a lista por esse endereço: não apagar.
-
 ---
 
 ## 🛰️ Página inicial
