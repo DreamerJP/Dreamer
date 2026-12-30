@@ -7,11 +7,6 @@
   <title>404 · Dreamer</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#000000">
-  <script>
-    // Links com o prefixo /Dreamer/ seguem para a mesma página na raiz. Aceita qualquer grafia, porque o GitHub diferencia maiúsculas no caminho.
-    const antigo = location.pathname.match(/^\/dreamer(?:\/+(.*))?$/i);
-    if (antigo) { document.documentElement.hidden = true; location.replace('/' + (antigo[1] ?? '') + location.search + location.hash); }
-  </script>
   <!-- Caminhos a partir da raiz do site: o GitHub entrega esta página no endereço errado que o visitante digitou, e caminho relativo quebraria. -->
   <link rel="icon" href="/Assets/Home/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
